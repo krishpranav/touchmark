@@ -1,0 +1,13 @@
+{
+  "name": "touchmark",
+  "version": "0.1.0",
+  "description": "Design skill for mobile app screens that look made, not generated. SwiftUI, UIKit, Jetpack Compose, Android Views, Flutter and React Native.",
+  "author": {
+    "name": "krishpranav",
+    "url": "https://github.com/krishpranav"
+  },
+  "homepage": "https://github.com/krishpranav/touchmark",
+  "repository": "https://github.com/krishpranav/touchmark",
+  "license": "MIT",
+  "keywords": ["mobile", "design", "ui", "anti-ai-slop", "swiftui", "jetpack-compose", "flutter", "react-native", "ios", "android"]
+}
