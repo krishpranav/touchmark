@@ -1,0 +1,16 @@
+name: touchmark_flutter
+description: "Touchmark's checks for Flutter: renders a screen in nine conditions and measures it."
+publish_to: "none"
+version: 0.2.0
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

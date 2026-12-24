@@ -4,23 +4,50 @@ description: "Design skill for mobile app screens that look made, not generated.
 license: MIT
 metadata:
   author: krishpranav
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Touchmark
 
-Makes the mobile screens a coding assistant builds look made, not generated. Navigation and controls stay native to the platform. Personality comes from color, type, imagery, motion and one memorable element. The UI code is held to the same bar as the pixels.
+Makes the mobile screens a coding assistant builds look made, not generated. Each one shows **one real thing, big, in a layout people already know, in one confident look.** Navigation and controls stay native to the platform, and the UI code is held to the same bar as the pixels.
 
-This is an early version: the rules, the tells and the flow. It has no linter and no theme catalog yet, so never claim that either one ran.
+Paths below start at this skill's folder.
 
-## Flow
+| Framework | Guide | Looks at its own screen with |
+| --- | --- | --- |
+| Flutter | [`references/flutter/build.md`](references/flutter/build.md) | the preview tool in `scripts/flutter/` |
+| SwiftUI, UIKit, Compose, Android Views, React Native | the tables in this file | a simulator, emulator or device, see Check |
 
-1. **Read the project first.** Find the framework, minimum OS versions, theme and tokens, navigation, architecture, and any `DESIGN.md`. What exists wins over anything below.
-2. **Ask once, in one message:** who uses this screen and what they came to do, what real content it shows, and the tone. If the user says to go ahead, infer the answers and state them in one line. Never infer a fact such as a number, a review or a price.
-3. **Plan before code.** Name the screen's one job, its primary action, where it sits in the navigation, its data states, and its signature: the one element a user would remember, made from the app's real content.
-4. **Settle the look once per app.** Screens in one app must match. Reuse the project's design system. If there is none, choose colors for light and dark, type roles, spacing, corner radius and motion, then offer to save them in `DESIGN.md` so later screens follow them.
-5. **Build** in the project's own framework, architecture and file conventions.
-6. **Look at it.** Run the screen and capture it as described in Check. Fix what you see, then report what you checked and what you could not.
+| Guide | Read it |
+| --- | --- |
+| [`references/design.md`](references/design.md) | always, before planning a screen |
+| [`references/screens.md`](references/screens.md) | the entry for this kind of screen |
+| [`references/categories.md`](references/categories.md) | the row for this kind of app |
+| [`references/openings.md`](references/openings.md) and its picture | always: how the big thing sits, with fields and typefaces |
+| [`library/objects.jpg`](library/objects.jpg), [`library/places.jpg`](library/places.jpg) | always: real things and places that come with the skill |
+| [`references/looks/`](references/looks/) | when you take one of the three worked-out looks |
+| [`references/pictures.md`](references/pictures.md) | when you use a picture, need another one, or need a map |
+| [`references/review.md`](references/review.md) | once the screen has been rendered |
+
+There is no linter. Never claim that a check ran when it didn't.
+
+## Build flow
+
+1. **Read the project.** Find the framework, minimum OS versions, theme and tokens, navigation, architecture, and any `DESIGN.md`. What exists wins over anything below.
+2. **Settle the facts.** Who uses this screen, what they came to do, what real content it shows. If the request answers that, or says to go ahead, state your reading in one line and continue. Otherwise ask once, in one message. Never infer a fact such as a review, a price or a count of users.
+3. **Find the design** with [`references/design.md`](references/design.md). **Open two pictures and look at them:** `references/openings.jpg` is the level to reach, `library/objects.jpg` is what you have to reach it with. Reading about them is not enough. Then write this to the user, before the first line of code:
+
+   > **Shown big:** the one real thing, with the name of its picture
+   > **Opening:** which one, and what changes in it for this app
+   > **Look:** field, ink and typeface, where the color comes from, and what the opening's example has instead
+   > **Main action:** one verb
+
+4. **Get the real thing first.** Copy the pictures into the project's assets, or fetch and cut out your own, before the layout is written. An app about things you can photograph shows them: a count, an icon or a letter in a circle is not a stand-in. If nothing can be had, take the Wall.
+5. **Settle the look once per app.** Reuse the project's design system. If there is none, take or write a look. Screens in one app must match.
+6. **Build** with the framework's guide, in the project's own architecture and file conventions.
+7. **Look at it.** Render the screen, look, write down everything that is wrong, fix it all, and render again. The first render is never the one to ship.
+8. **Have it judged** by someone who sees only the pictures, as [`references/review.md`](references/review.md) describes. Fix what comes back, render once more and look at it.
+9. **Report** what you built, what you checked, what you could not check, what is sample data, and which pictures need a credit or are placeholders.
 
 **Redesign** keeps every action, field, route, handler and analytics event; list them before you start and confirm them at the end. **Audit** reports findings with file and line, most serious first, and changes nothing.
 
@@ -29,12 +56,12 @@ This is an early version: the rules, the tells and the flow. It has no linter an
 These bind every screen. None can be waived.
 
 1. **Touch targets** are at least 44 x 44 pt on iOS and 48 x 48 dp on Android. A small icon gets a larger hit area.
-2. **Text scales** with the system setting, and the layout survives the largest size: rows grow, labels wrap, side-by-side items stack, and pinned bars never cover content.
+2. **Text scales** with the system setting, and the layout survives the largest size: rows grow, labels wrap, side-by-side items stack, no word breaks in the middle, and pinned bars never cover content. Only type that is already 28 pt or more may grow less.
 3. **Insets are respected:** nothing important sits under the notch, status bar, home indicator, navigation bar or keyboard.
 4. **System back works:** the iOS edge swipe and Android back, including predictive back.
 5. **Every control has a name** for VoiceOver and TalkBack. Decorative images are hidden from them.
 6. **Reduced motion is honored** with a fade or no animation, without losing the feedback.
-7. **Colors come from tokens** with light and dark values. Text has 4.5:1 contrast; large text, icons and control edges have 3:1. Color is never the only signal.
+7. **Colors come from tokens** with light and dark values. Text has 4.5:1 contrast; large text, icons and control edges have 3:1. That includes text on photos, and the clock. Color is never the only signal.
 8. **Every region that loads data** has loading, empty, error and loaded states. The error says what happened and offers a way forward.
 9. **Nothing is invented:** no made-up ratings, testimonials, user counts or statistics. Sample data lives in previews and is reported as sample data.
 10. **Nothing is faked or hidden:** no success message without a real result. A paywall shows the price, the period, the renewal and a visible way out, with no plan chosen for the user.
@@ -56,12 +83,18 @@ APIs change. When the project's version is unclear, check its lockfile or build 
 
 These are the defaults that make a screen read as generated. Use one only for a reason specific to this app, and tell the user the reason.
 
+- **The poster with nothing on it:** a flat color, a large number, thin lines, one wide button. It is tidy and forgettable. Show the thing.
+- **Nothing real on the screen:** a gradient, a drawing or an abstract shape where a photo, a map or a number belongs.
+- **Data as sculpture:** a chart nobody has seen before, carved, melted or bent into an object. Use the chart people know.
+- **Fake materials:** clay, bevels, paper grain, glass panels, inner shadows.
+- **Everything pale:** soft grey, one teal, thin borders. Choose a field with a color and commit to it.
 - **Greeting header:** "Welcome back, John" with a waving hand above everything else. Open on the thing the user came for.
 - **Stat tiles:** a 2 x 2 grid of icon, number and label. Show the one figure that matters, with its context.
 - **Card soup:** every row in its own white rounded box with a shadow. Use native lists, separators and spacing; save the card for what is truly a separate object.
 - **Purple to blue gradients,** glows and frosted panels behind ordinary content.
 - **Five tabs and a floating center button.** Use three to five real destinations, and put creation where the platform puts it.
 - **The wrong platform's controls:** iOS switches and chevrons on Android, or floating action buttons and ripples on iOS.
+- **Small capitals with wide spacing** above headings, words strung together with dots, arrows stuck to labels, a pill around every word, an icon in a tinted circle in front of every row.
 - **Hand-drawn system parts:** custom back buttons, sheets, pickers and tab bars where a native one exists.
 - **Emoji as icons,** or two icon sets on one screen. Use SF Symbols, Material Symbols or the project's own set.
 - **Three swipeable onboarding slides** that explain the app. Let people do the first useful thing.
@@ -96,7 +129,9 @@ UI layer only. Follow the project's architecture, do not add a new one, and run 
 
 ## Check
 
-Capture the screen in light mode, in dark mode, and at the largest text size, on a small phone if one is available. Put the device settings back afterwards.
+**Flutter:** use the preview tool; the guide says how. It runs inside `flutter test`, so it works without a device and when the app itself can't be started.
+
+**Everything else:** capture the screen in light mode, in dark mode, and at the largest text size, on a small phone if one is available. Put the device settings back afterwards.
 
 **iOS Simulator**
 
