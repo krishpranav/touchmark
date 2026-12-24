@@ -1,0 +1,98 @@
+name: touchmark_gallery
+description: "Touchmark's Flutter examples: a sleep tracker, a food order and a run, each in its own look."
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.14.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  touchmark_flutter:
+    path: ../../skills/touchmark/scripts/flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sleep/
+    - assets/food/
+    - assets/run/
+    - assets/objects/
+    - assets/places/
+  fonts:
+    - family: InstrumentSans
+      fonts:
+        - asset: fonts/instrument_sans/InstrumentSans-400.ttf
+          weight: 400
+        - asset: fonts/instrument_sans/InstrumentSans-500.ttf
+          weight: 500
+        - asset: fonts/instrument_sans/InstrumentSans-600.ttf
+          weight: 600
+    - family: Parkinsans
+      fonts:
+        - asset: fonts/parkinsans/Parkinsans-500.ttf
+          weight: 500
+        - asset: fonts/parkinsans/Parkinsans-800.ttf
+          weight: 800
+    - family: SofiaSans
+      fonts:
+        - asset: fonts/sofia_sans/SofiaSans-500.ttf
+          weight: 500
+        - asset: fonts/sofia_sans/SofiaSans-700.ttf
+          weight: 700
+    - family: SofiaSansExtraCondensed
+      fonts:
+        - asset: fonts/sofia_sans_extra_condensed/SofiaSansExtraCondensed-900.ttf
+          weight: 900
+    - family: BigShoulders
+      fonts:
+        - asset: fonts/big_shoulders/BigShoulders-800.ttf
+          weight: 800
+    - family: Gabarito
+      fonts:
+        - asset: fonts/gabarito/Gabarito-500.ttf
+          weight: 500
+        - asset: fonts/gabarito/Gabarito-800.ttf
+          weight: 800
+    - family: FamiljenGrotesk
+      fonts:
+        - asset: fonts/familjen_grotesk/FamiljenGrotesk-500.ttf
+          weight: 500
+        - asset: fonts/familjen_grotesk/FamiljenGrotesk-700.ttf
+          weight: 700
+    - family: Unbounded
+      fonts:
+        - asset: fonts/unbounded/Unbounded-500.ttf
+          weight: 500
+        - asset: fonts/unbounded/Unbounded-700.ttf
+          weight: 700
+    - family: LeagueGothic
+      fonts:
+        - asset: fonts/league_gothic/LeagueGothic-400.ttf
+          weight: 400
+    - family: SchibstedGrotesk
+      fonts:
+        - asset: fonts/schibsted_grotesk/SchibstedGrotesk-500.ttf
+          weight: 500
+        - asset: fonts/schibsted_grotesk/SchibstedGrotesk-800.ttf
+          weight: 800
+    - family: FunnelDisplay
+      fonts:
+        - asset: fonts/funnel_display/FunnelDisplay-600.ttf
+          weight: 600
+        - asset: fonts/funnel_display/FunnelDisplay-800.ttf
+          weight: 800
+    - family: RethinkSans
+      fonts:
+        - asset: fonts/rethink_sans/RethinkSans-500.ttf
+          weight: 500
+        - asset: fonts/rethink_sans/RethinkSans-800.ttf
+          weight: 800
