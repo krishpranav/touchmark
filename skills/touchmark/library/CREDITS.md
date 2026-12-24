@@ -1,0 +1,73 @@
+# Credits for the library
+
+All of these were released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/) on Unsplash before June 2017 and are kept on Wikimedia Commons. No credit is required; the photographers deserve one. Things were cut out of their photographs, places were cropped.
+
+- `aloe`: [Cactus 1 (Unsplash)](https://commons.wikimedia.org/wiki/File:Cactus_1_%28Unsplash%29.jpg), Silvia Agrasar
+- `haworthia`: [Succulent office plants (Unsplash)](https://commons.wikimedia.org/wiki/File:Succulent_office_plants_%28Unsplash%29.jpg), Alvin Engler
+- `snake_plant`: [Bed + Snake Plant (Unsplash)](https://commons.wikimedia.org/wiki/File:Bed_%2B_Snake_Plant_%28Unsplash%29.jpg), Mark Solarski
+- `echeveria`: [Potted Succulent (Unsplash)](https://commons.wikimedia.org/wiki/File:Potted_Succulent_%28Unsplash%29.jpg), Scott Webb
+- `two_succulents`: [Potted Succulents (Unsplash)](https://commons.wikimedia.org/wiki/File:Potted_Succulents_%28Unsplash%29.jpg), Noom Peerapong
+- `plant_corner`: [Green living room corner (Unsplash)](https://commons.wikimedia.org/wiki/File:Green_living_room_corner_%28Unsplash%29.jpg), Brina Blum
+- `sunflower`: [Radiant sunflowers (Unsplash)](https://commons.wikimedia.org/wiki/File:Radiant_sunflowers_%28Unsplash%29.jpg), Ryan Waxberg
+- `rose`: [Pink American Rose (Unsplash)](https://commons.wikimedia.org/wiki/File:Pink_American_Rose_%28Unsplash%29.jpg), Alisa Olaivar
+- `pizza`: [A well garnished pizza (Unsplash)](https://commons.wikimedia.org/wiki/File:A_well_garnished_pizza_%28Unsplash%29.jpg), David Nuescheler
+- `burger_meal`: [Burger, Fries, and Juice (Unsplash)](https://commons.wikimedia.org/wiki/File:Burger,_Fries,_and_Juice_%28Unsplash%29.jpg), Javier Molina
+- `pasta_salad`: [Pesto Pasta (Unsplash)](https://commons.wikimedia.org/wiki/File:Pesto_Pasta_%28Unsplash%29.jpg), Eaters Collective
+- `tagliatelle`: [Plate of Pasta (Unsplash)](https://commons.wikimedia.org/wiki/File:Plate_of_Pasta_%28Unsplash%29.jpg), Eaters Collective
+- `salad`: [Salad Bowl (Unsplash)](https://commons.wikimedia.org/wiki/File:Salad_Bowl_%28Unsplash%29.jpg), Henrique Félix
+- `strawberries`: [Bowl of Strawberries (Unsplash)](https://commons.wikimedia.org/wiki/File:Bowl_of_Strawberries_%28Unsplash%29.jpg), Roberta Sorge
+- `pineapple`: [Pineapple on white table](https://commons.wikimedia.org/wiki/File:Pineapple_on_white_table.jpg), Julien Pianetti
+- `blood_orange`: [Basket of blood oranges (Unsplash)](https://commons.wikimedia.org/wiki/File:Basket_of_blood_oranges_%28Unsplash%29.jpg), Linh Pham
+- `avocado_toast`: [Avocado Rose Toast (Unsplash)](https://commons.wikimedia.org/wiki/File:Avocado_Rose_Toast_%28Unsplash%29.jpg), Brenda Godinez
+- `loaves`: [Bread (Unsplash)](https://commons.wikimedia.org/wiki/File:Bread_%28Unsplash%29.jpg), Kim Cruickshanks
+- `party_cake`: [Colorful Cake (Unsplash)](https://commons.wikimedia.org/wiki/File:Colorful_Cake_%28Unsplash%29.jpg), Annie Spratt
+- `chocolate_cake`: [Chocolate Cake (Unsplash)](https://commons.wikimedia.org/wiki/File:Chocolate_Cake_%28Unsplash%29.jpg), Toa Heftiba
+- `iced_tea`: [Iced tea (Unsplash)](https://commons.wikimedia.org/wiki/File:Iced_tea_%28Unsplash%29.jpg), Julia D'Alkmin
+- `coffee_cream`: [Espresso with whipped cream (Unsplash)](https://commons.wikimedia.org/wiki/File:Espresso_with_whipped_cream_%28Unsplash%29.jpg), Daniel Robert
+- `affogato`: [Black coffee cup (Unsplash)](https://commons.wikimedia.org/wiki/File:Black_coffee_cup_%28Unsplash%29.jpg), Ross Parmly
+- `teapot`: [GlassTeaPot(withYellowRoses)](https://commons.wikimedia.org/wiki/File:GlassTeaPot%28withYellowRoses%29.jpg), Vee-O
+- `mug`: [Tea cup (Unsplash)](https://commons.wikimedia.org/wiki/File:Tea_cup_%28Unsplash%29.jpg), Sylwia Bartyzel
+- `akita`: [Dog on a log (Unsplash)](https://commons.wikimedia.org/wiki/File:Dog_on_a_log_%28Unsplash%29.jpg), Christal Yuen
+- `boxer`: [Ottawa dog (Unsplash)](https://commons.wikimedia.org/wiki/File:Ottawa_dog_%28Unsplash%29.jpg), Anita Peeples
+- `hound`: [Top Dog (Unsplash)](https://commons.wikimedia.org/wiki/File:Top_Dog_%28Unsplash%29.jpg), Gabriel Jimenez
+- `white_dog`: [Blonde dog in grass (Unsplash)](https://commons.wikimedia.org/wiki/File:Blonde_dog_in_grass_%28Unsplash%29.jpg), Razvan Antonescu
+- `husky`: [Winter Dog (Unsplash)](https://commons.wikimedia.org/wiki/File:Winter_Dog_%28Unsplash%29.jpg), Melissa Chabot
+- `grey_cat`: [Cat unsplash](https://commons.wikimedia.org/wiki/File:Cat_unsplash.jpg), Photo by Mikhail Vasilyev on Unsplash
+- `persian_cat`: [Ginger long-haired cat (Unsplash) (2010; cropped 2024)](https://commons.wikimedia.org/wiki/File:Ginger_long-haired_cat_%28Unsplash%29_%282010;_cropped_2024%29.jpg), dorota dylka
+- `sphynx_cat`: [Hairless cat (Unsplash)](https://commons.wikimedia.org/wiki/File:Hairless_cat_%28Unsplash%29.jpg), Linnea Sandbakk
+- `sparrow`: [Bird on branch (Unsplash)](https://commons.wikimedia.org/wiki/File:Bird_on_branch_%28Unsplash%29.jpg), Pritiranjan Maharana
+- `bee_eater`: [Blue headed bird (Unsplash)](https://commons.wikimedia.org/wiki/File:Blue_headed_bird_%28Unsplash%29.jpg), Patrycja Polechonska
+- `lorikeet`: [Blue, red and green parrot (Unsplash)](https://commons.wikimedia.org/wiki/File:Blue,_red_and_green_parrot_%28Unsplash%29.jpg), Mikhail Vasilyev
+- `macaw`: [Macaw parrot (Unsplash)](https://commons.wikimedia.org/wiki/File:Macaw_parrot_%28Unsplash%29.jpg), Andrew Pons
+- `shell_chair`: [Black Eames Style Chair (Unsplash)](https://commons.wikimedia.org/wiki/File:Black_Eames_Style_Chair_%28Unsplash%29.jpg), Andrew Jasso
+- `floor_lamp`: [Floor lamp near a wall (Unsplash)](https://commons.wikimedia.org/wiki/File:Floor_lamp_near_a_wall_%28Unsplash%29.jpg), David van Dijk
+- `camera`: [Canon Camera (Unsplash)](https://commons.wikimedia.org/wiki/File:Canon_Camera_%28Unsplash%29.jpg), Hanson Lu
+- `headphones`: [Grado Headphones SR80e (Unsplash)](https://commons.wikimedia.org/wiki/File:Grado_Headphones_SR80e_%28Unsplash%29.jpg), Michael Mroczek
+- `typewriter`: [Vintage typewriter (Unsplash)](https://commons.wikimedia.org/wiki/File:Vintage_typewriter_%28Unsplash%29.jpg), Florian Klauer
+- `pocket_watch`: [Antique pocket watch (Unsplash)](https://commons.wikimedia.org/wiki/File:Antique_pocket_watch_%28Unsplash%29.jpg), photo-nic.co.uk nic
+- `skateboard`: [Colorful skateboard (Unsplash)](https://commons.wikimedia.org/wiki/File:Colorful_skateboard_%28Unsplash%29.jpg), Zachary Staines
+- `dumbbells`: [Pair of 8kg dumbbells (Unsplash)](https://commons.wikimedia.org/wiki/File:Pair_of_8kg_dumbbells_%28Unsplash%29.jpg), Cyril Saulnier
+- `sneaker`: [Simple Sneakers (Unsplash)](https://commons.wikimedia.org/wiki/File:Simple_Sneakers_%28Unsplash%29.jpg), Manki Kim
+- `wine_glasses`: [Wine glasses (Unsplash)](https://commons.wikimedia.org/wiki/File:Wine_glasses_%28Unsplash%29.jpg), James Harris
+- `yellow_car`: [Yellow vintage car Havana (Unsplash)](https://commons.wikimedia.org/wiki/File:Yellow_vintage_car_Havana_%28Unsplash%29.jpg), Wolf Schram
+- `motorcycle`: [Yellow BMW motorcycle (Unsplash)](https://commons.wikimedia.org/wiki/File:Yellow_BMW_motorcycle_%28Unsplash%29.jpg), Stephanie Koehler
+- `red_bicycle`: [Red bicycle (Unsplash)](https://commons.wikimedia.org/wiki/File:Red_bicycle_%28Unsplash%29.jpg), Dakota Corbin
+- `full_moon`: [Full moon over Mainz (Unsplash)](https://commons.wikimedia.org/wiki/File:Full_moon_over_Mainz_%28Unsplash%29.jpg), Fabian Oelkers
+- `half_moon`: [Moon close-up by NASA (Unsplash)](https://commons.wikimedia.org/wiki/File:Moon_close-up_by_NASA_%28Unsplash%29.jpg), NASA
+- `forest_road`: [Fog (Unsplash 7CME6Wlgrdk)](https://commons.wikimedia.org/wiki/File:Fog_%28Unsplash_7CME6Wlgrdk%29.jpg), Annie Spratt
+- `foggy_bridge`: [Foggy Brooklyn Bridge (Unsplash)](https://commons.wikimedia.org/wiki/File:Foggy_Brooklyn_Bridge_%28Unsplash%29.jpg), Emanuel Hahn
+- `frozen_lake`: [Frozen Lake Balaton (Unsplash)](https://commons.wikimedia.org/wiki/File:Frozen_Lake_Balaton_%28Unsplash%29.jpg), Paulo Ferreira
+- `winter_lake`: [Moraine Lake (Unsplash)](https://commons.wikimedia.org/wiki/File:Moraine_Lake_%28Unsplash%29.jpg), Andreea Chidu
+- `valley_lake`: [Azure lake in the tall mountains (Unsplash)](https://commons.wikimedia.org/wiki/File:Azure_lake_in_the_tall_mountains_%28Unsplash%29.jpg), Sergei Akulich
+- `misty_firs`: [Dense fog in the woods (Unsplash)](https://commons.wikimedia.org/wiki/File:Dense_fog_in_the_woods_%28Unsplash%29.jpg), Kash Goudarzi
+- `peak_in_cloud`: [Fog-shrouded mountain peak (Unsplash)](https://commons.wikimedia.org/wiki/File:Fog-shrouded_mountain_peak_%28Unsplash%29.jpg), Slawek K
+- `rocky_cove`: [Little Corona Beach sunrise (Unsplash)](https://commons.wikimedia.org/wiki/File:Little_Corona_Beach_sunrise_%28Unsplash%29.jpg), Austin Neill
+- `dusk_cove`: [Pfeiffer Beach at Dusk (Unsplash)](https://commons.wikimedia.org/wiki/File:Pfeiffer_Beach_at_Dusk_%28Unsplash%29.jpg), Kace Rodriguez
+- `snow_road`: [Snow road by the river (Unsplash)](https://commons.wikimedia.org/wiki/File:Snow_road_by_the_river_%28Unsplash%29.jpg), Ali Inay
+- `rainy_window`: [Rain on window (Unsplash)](https://commons.wikimedia.org/wiki/File:Rain_on_window_%28Unsplash%29.jpg), Francesco Gallarotti
+- `night_bridge`: [Millennium Bridge at night (Unsplash)](https://commons.wikimedia.org/wiki/File:Millennium_Bridge_at_night_%28Unsplash%29.jpg), JJ Jordan
+- `tent_and_stars`: [Amazing Stars (Unsplash)](https://commons.wikimedia.org/wiki/File:Amazing_Stars_%28Unsplash%29.jpg), Wilson Ye
+- `still_water`: [Misty Atlantic Beach (Unsplash)](https://commons.wikimedia.org/wiki/File:Misty_Atlantic_Beach_%28Unsplash%29.jpg), Erda Estremera
+- `crescent_moon`: [Crescent moon (Unsplash)](https://commons.wikimedia.org/wiki/File:Crescent_moon_%28Unsplash%29.jpg), Hugo Kemmel
+- `sea_at_sunrise`: [Seaside At Sunrise (Unsplash)](https://commons.wikimedia.org/wiki/File:Seaside_At_Sunrise_%28Unsplash%29.jpg), Good Free Photos
+- `desert_sunrise`: [Desert Sunrise (Unsplash)](https://commons.wikimedia.org/wiki/File:Desert_Sunrise_%28Unsplash%29.jpg), Red Morley Hewitt
