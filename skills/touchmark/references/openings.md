@@ -14,7 +14,7 @@ An opening is how the big thing sits on the first screen. **Open [`openings.jpg`
 | **Counter** | the thing larger than the screen, running off its side, names beside it | food, shops, anything sold by its looks | a cut-out seen from above |
 | **Route** | a map fills the screen, the figures stand on it | runs, rides, deliveries, journeys | real map data |
 
-In Flutter, each has working code to start from: `behind.dart`, `bands.dart`, `beside.dart`, `ground.dart`, `pages.dart`, `window.dart` and `wall.dart` in [`flutter/openings/`](flutter/openings/). They take all colors and type from the look, so they fit any style as they are. The cut-out, the big line of type and the pinned button are in [`parts.dart`](flutter/look/parts.dart). Read the one you take and `parts.dart`, not all of them. Counter and Route are described in [`looks/larder.md`](looks/larder.md) and [`looks/homestretch.md`](looks/homestretch.md).
+In Flutter, each has working code to start from: `behind.dart`, `bands.dart`, `beside.dart`, `ground.dart`, `pages.dart`, `window.dart` and `wall.dart` in [`flutter/openings/`](flutter/openings/). They take all colors and type from the look, so they fit any style as they are. The cut-out, the big line of type and the pinned button are in [`parts.dart`](flutter/look/parts.dart). Read the one you take and `parts.dart`, not all of them. Counter and Route have no file. They are described below.
 
 **Make it yours.** Keep the arrangement and the sizes. If you took a style, it brings the colors and the type, and you can skip the rest of this page but "What goes wrong". If you write your own look, the typeface and the first field are already taken by the example, so every app that copies them looks like every other:
 
@@ -38,6 +38,10 @@ In Flutter, each has working code to start from: `behind.dart`, `bands.dart`, `b
 - **Window:** words only where the photograph is calm. If there is no such place, take another photograph, not a dark veil.
 - **Wall:** four lines at most, and the one people came for has its own color.
 - **All:** what scrolls stops below the clock.
+
+**Counter, in measures.** The first thing is as wide as the phone and starts at 15% of the width, so it runs off the right side; its name stands above it from margin to margin. The others are two thirds as wide with a quarter off the side, words on the left. On its own screen the thing is 1.4 times the width and leaves by three sides. Two shadows, both a dark shade of the field: one wide and soft, one tight. Bold is made for it.
+
+**Route, in measures.** Real streets in two shades of the field, without names, the main water in ink. Turn the map so the route runs along the long side of its space. What is done is a line of 5 to 6, what lies ahead 2, and the person a dot of 26. Figures stand beside the route, on the field, not in a panel. Sporty is made for it.
 
 **One opening per screen.** The rest of the screen is quiet: text on the field, hairlines, one filled button. The next screen in the same app takes another opening with the same type and colors.
 

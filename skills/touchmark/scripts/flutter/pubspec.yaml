@@ -1,7 +1,7 @@
 name: touchmark_flutter
 description: "Touchmark's checks for Flutter: renders a screen in nine conditions and measures it."
 publish_to: "none"
-version: 0.3.0
+version: 0.4.0
 
 environment:
   sdk: ^3.6.0

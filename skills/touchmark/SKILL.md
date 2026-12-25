@@ -4,7 +4,7 @@ description: "Design skill for mobile app screens that look made, not generated.
 license: MIT
 metadata:
   author: krishpranav
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Touchmark
@@ -24,9 +24,8 @@ Paths below start at this skill's folder.
 | [`references/screens.md`](references/screens.md) | the entry for this kind of screen |
 | [`references/categories.md`](references/categories.md) | the row for this kind of app |
 | [`references/openings.md`](references/openings.md) and its picture | always: how the big thing sits, with fields and typefaces |
-| [`references/styles.md`](references/styles.md) and its picture | always, unless the project has a design system: minimalist, editorial, technical or playful |
+| [`references/styles.md`](references/styles.md) and its picture | always, unless the project has a design system: twelve of them, from minimalist to brutalist |
 | [`library/objects.jpg`](library/objects.jpg), [`library/places.jpg`](library/places.jpg) | always: real things and places that come with the skill |
-| [`references/looks/`](references/looks/) | when you take one of the three older looks |
 | [`references/pictures.md`](references/pictures.md) | when you use a picture, need another one, or need a map |
 | [`references/review.md`](references/review.md) | once the screen has been rendered |
 
