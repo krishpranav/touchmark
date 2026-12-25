@@ -23,17 +23,19 @@ lib/
   food/
     menu.dart          plain Dart: data, prices, sample data
     order.dart         plain Dart: what can be done with it
-    larder.dart        the look: colors, type, sizes, ThemeData
     menu_screen.dart   a screen and its small private parts
     bowl.dart          a part used by two screens
-  text_size.dart       how type grows, for the whole app
+  look/                look.dart, balanced.dart, parts.dart: copied, not rewritten
+  styles/
+    minimalist/
+      minimalist.dart  the style: colors and type, light and dark
 ```
 
 - **Data** is immutable and knows nothing about widgets, so its rules can be tested in milliseconds. Totals are computed from their parts, never typed in.
 - **State** that loads is a sealed class: loading, ready, empty, failed. The `switch` in the screen then can't forget one.
 - **Wording** lives in functions, not inside `build`. Lengths, times and plurals are where screens go wrong.
 - **Geometry** of anything painted is a pure function from data and size to shapes. The painter only draws them.
-- **The look** is one file. No hex value and no `TextStyle` with a font size outside it. Text styles and buttons are set once in its `ThemeData`.
+- **The style** is one file. No hex value and no `TextStyle` with a font size outside it. Copy it from [`styles/`](styles/) with the folder [`look/`](look/), as [`styles.md`](../styles.md) shows. `Look.of(context)` gives a screen its colors and type, and its `theme` dresses Flutter's own controls.
 - Spacing, radii and durations are named constants. A number that appears once and explains itself can stay.
 - A widget over about 80 lines becomes two. Extract a class, not a method that returns a widget.
 - An action counts as done after the store confirms it. "Saved" before the save finished is a lie.
@@ -41,8 +43,8 @@ lib/
 ## Showing the big thing
 
 - **A photo** goes in an `Image` widget, not a `DecorationImage`, so it can be waited for. Give it `semanticLabel`, or `excludeFromSemantics` when it only sets the mood. `precacheImage` the next ones in `didChangeDependencies`, with the same size settings the widget uses.
-- **The openings** are ready to adapt in [`openings/`](openings/): read `parts.dart` and the one you take. `Field` there is the whole page: one color, a pinned button, and nothing that scrolls under the clock. Their colors stand in the file so it can be read alone; in the app they move to the look's file.
-- **A cut-out** is a WebP with a transparent background, drawn by `Cutout` from `parts.dart`: its shadow has its own shape and a darker shade of the field.
+- **The openings** are ready to adapt in [`openings/`](openings/): read [`look/parts.dart`](look/parts.dart) and the one you take. `Field` there is the whole page: one color, a pinned button, and nothing that scrolls under the clock. They take every color and size from the look, so they need no change to fit a style.
+- **A cut-out** is a WebP with a transparent background, drawn by `Cutout` from `parts.dart`: its shadow has its own shape and a darker shade of the field. By night it is lit from behind instead. If it stands on a button or an edge, pass `isStanding: true`, or its shadow is cut off there in a straight line.
 - **A round thing** in an ordinary photo is a `ClipOval` inside a `DecoratedBox` that carries the shadows and the color of the empty shape.
 - **Off the edge:** a `Stack` with `clipBehavior: Clip.none` and a `Positioned` with a negative side. Sizes are shares of the width from a `LayoutBuilder`.
 - **A full-screen photo** keeps its horizon with `alignment: FractionalOffset(.5, h)`, where `h` is the horizon's height in the picture from 0 to 1. Text that belongs to a part of it goes in the same box as the photo, tied to the same edge.
@@ -67,18 +69,8 @@ lib/
 ## Text that grows
 
 - Never fix the height of something that holds text. Use a minimum height.
-- Put two functions in one file and use them everywhere:
-
-  ```dart
-  /// Whether side-by-side layouts have to stack.
-  bool isTextLarge(BuildContext context) =>
-      MediaQuery.textScalerOf(context).scale(1) > 1.5;
-
-  /// For type of 28 and up. Body text follows the setting all the way.
-  TextScaler headlineScaler(BuildContext context) =>
-      MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
-  ```
-
+- `parts.dart` has two functions for it. `isTextLarge` says whether side-by-side layouts have to stack. `headlineScaler` is for type of 28 and up; body text follows the setting all the way.
+- `Balanced` sets a headline or a short paragraph in rows of equal length, so no word is left alone on the last one.
 - `Flex` with a direction chosen by `isTextLarge`, or a `Wrap`, turns a row into a stack without a second layout.
 - A bar that stays on screen may stop at 1.4x, so it leaves room for what scrolls.
 
@@ -97,6 +89,19 @@ void main() => previewTest('home', app: (state) => MyApp(store: storeFor(state))
 ```
 
 `flutter test` renders the screen in light and dark, on a small phone and on Android, at 200% and 310% text, loading, empty, failed, and scrolled to its end. It writes the pictures and `sheet.png` to `build/touchmark/home/`, and fails on overflow, small targets, unnamed controls, low contrast, text that sinks into a photo, an unreadable clock, and words that are cut off or broken in the middle. Leave out states the screen doesn't have with `states: {PreviewState.full}`.
+
+It also measures what a designer would find with a ruler:
+
+| Rule | It found |
+| --- | --- |
+| `edge`, `baseline` | text a few points off the margin, or off the baseline of its neighbor |
+| `type-sizes`, `type-weights` | more than five sizes below 40 pt, or more than three weights |
+| `lonely-word` | one word alone on the last row: use `Balanced` |
+| `hole` | more than a quarter of the screen with nothing on it, between two things |
+| `covered-text` | text that lies under a button |
+| `cut-side`, `soft-picture`, `sunken-picture` | a thing whose straight cut side shows, a picture too small for its place, a dark thing lost on a dark field |
+
+Fix these. When one is meant, say why, and the reason is kept in the report: `allow: {'hole': 'the white is the design'}`. A reason that would fit any screen is not one.
 
 **Look cheaply.** Every picture you open costs the user some of their usage limit.
 

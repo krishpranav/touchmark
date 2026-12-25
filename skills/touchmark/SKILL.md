@@ -4,7 +4,7 @@ description: "Design skill for mobile app screens that look made, not generated.
 license: MIT
 metadata:
   author: krishpranav
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Touchmark
@@ -24,8 +24,9 @@ Paths below start at this skill's folder.
 | [`references/screens.md`](references/screens.md) | the entry for this kind of screen |
 | [`references/categories.md`](references/categories.md) | the row for this kind of app |
 | [`references/openings.md`](references/openings.md) and its picture | always: how the big thing sits, with fields and typefaces |
+| [`references/styles.md`](references/styles.md) and its picture | always, unless the project has a design system: minimalist, editorial, technical or playful |
 | [`library/objects.jpg`](library/objects.jpg), [`library/places.jpg`](library/places.jpg) | always: real things and places that come with the skill |
-| [`references/looks/`](references/looks/) | when you take one of the three worked-out looks |
+| [`references/looks/`](references/looks/) | when you take one of the three older looks |
 | [`references/pictures.md`](references/pictures.md) | when you use a picture, need another one, or need a map |
 | [`references/review.md`](references/review.md) | once the screen has been rendered |
 
@@ -39,11 +40,11 @@ There is no linter. Never claim that a check ran when it didn't.
 
    > **Shown big:** the one real thing, with the name of its picture
    > **Opening:** which one, and what changes in it for this app
-   > **Look:** field, ink and typeface, where the color comes from, and what the opening's example has instead
+   > **Style:** the one that was asked for, or the one that suits, with its color set; and one other that would suit too
    > **Main action:** one verb
 
 4. **Get the real thing first.** Copy the pictures into the project's assets, or fetch and cut out your own, before the layout is written. An app about things you can photograph shows them: a count, an icon or a letter in a circle is not a stand-in. If nothing can be had, take the Wall.
-5. **Settle the look once per app.** Reuse the project's design system. If there is none, take or write a look. Screens in one app must match.
+5. **Settle the style once per app.** Reuse the project's design system. If there is none, take the style the person named, or choose one from [`references/styles.md`](references/styles.md). Screens in one app must match.
 6. **Build** with the framework's guide, in the project's own architecture and file conventions.
 7. **Look at it.** Render the screen, look, write down everything that is wrong, fix it all, and render again. The first render is never the one to ship.
 8. **Have it judged** by someone who sees only the pictures, as [`references/review.md`](references/review.md) describes. Fix what comes back, render once more and look at it.

@@ -1,6 +1,6 @@
 # Openings
 
-An opening is how the big thing sits on the first screen. **Open [`openings.jpg`](openings.jpg) with your eyes, not this table,** and take the one that suits what you have to show. They are the level to reach. Each has its own field, ink and typeface.
+An opening is how the big thing sits on the first screen. **Open [`openings.jpg`](openings.jpg) with your eyes, not this table,** and take the one that suits what you have to show. They are the level to reach. Each wears a field, an ink and a typeface of its own there, and works in every one of the [styles](styles.md) too.
 
 | Opening | What it does | Takes well to | Needs |
 | --- | --- | --- | --- |
@@ -14,9 +14,9 @@ An opening is how the big thing sits on the first screen. **Open [`openings.jpg`
 | **Counter** | the thing larger than the screen, running off its side, names beside it | food, shops, anything sold by its looks | a cut-out seen from above |
 | **Route** | a map fills the screen, the figures stand on it | runs, rides, deliveries, journeys | real map data |
 
-In Flutter, each has working code to start from: `behind.dart`, `bands.dart`, `beside.dart`, `ground.dart`, `pages.dart`, `window.dart`, `wall.dart`, and `parts.dart` with the cut-out and its shadow, in [`flutter/openings/`](flutter/openings/). Read the one you take and `parts.dart`, not all of them. Counter and Route are described in [`looks/larder.md`](looks/larder.md) and [`looks/homestretch.md`](looks/homestretch.md).
+In Flutter, each has working code to start from: `behind.dart`, `bands.dart`, `beside.dart`, `ground.dart`, `pages.dart`, `window.dart` and `wall.dart` in [`flutter/openings/`](flutter/openings/). They take all colors and type from the look, so they fit any style as they are. The cut-out, the big line of type and the pinned button are in [`parts.dart`](flutter/look/parts.dart). Read the one you take and `parts.dart`, not all of them. Counter and Route are described in [`looks/larder.md`](looks/larder.md) and [`looks/homestretch.md`](looks/homestretch.md).
 
-**Make it yours.** Keep the arrangement and the sizes. The typeface and the first field are already taken by the example, so every app that copies them looks like every other:
+**Make it yours.** Keep the arrangement and the sizes. If you took a style, it brings the colors and the type, and you can skip the rest of this page but "What goes wrong". If you write your own look, the typeface and the first field are already taken by the example, so every app that copies them looks like every other:
 
 | Opening | Taken: choose another |
 | --- | --- |
@@ -62,7 +62,7 @@ These pairs read at the contrast given. Ink is for text, and for the filled butt
 | bottle `#0F4A34` | `#D8F5C8` | 9 |
 | oxblood `#5A0F1E` | `#FFD9C2` | 10 |
 
-**Dark mode** swaps the two: the ink becomes the field and the field becomes the ink. The thing stays as it is, with a black shadow. A Window gets a second photograph, taken at night, or the same one 45% darker with light words.
+**Dark mode** swaps the two: the ink becomes the field and the field becomes the ink. The thing stays as it is and is lit from behind instead of throwing a shadow, or a black chair is lost on a black field. A Window gets a second photograph, taken at night, or the same one 45% darker with light words.
 
 ## The typeface
 
