@@ -10,7 +10,7 @@ They are stand-ins for the user's own pictures. Say so, and say which.
 
 - Use one kind of thing per screen, lit alike. Two or three beat ten.
 - The names on the screen match the pictures: an aloe is called an aloe.
-- A thing marked as cut off at a side has a straight edge there. Put that side against the edge of the screen, a bar or the next field, never in the open.
+- A red bar in `objects.jpg` marks a side where the photo ended: the thing has a straight edge there. Put that side against the edge of the screen, a bar or the next field, never in the open.
 
 ## Making a cut-out
 

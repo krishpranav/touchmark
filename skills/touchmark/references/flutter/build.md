@@ -10,7 +10,7 @@ Read this after [`design.md`](../design.md). Checked with Flutter 3.50 and Dart 
   dart <skill folder>/scripts/flutter/bin/start.dart floor_lamp loaves
   ```
 
-  It copies the pictures, the preview tool and what the judge needs, and prints what to add to `pubspec.yaml`. Without names it copies the tools only.
+  It copies the pictures, the preview tool and what the judge needs, and prints what to add to `pubspec.yaml`. It also names the pictures that have a straight cut side, and which: heed that before you plan the layout around one. Without names it copies the tools only.
 - Read `pubspec.yaml`, the theme, one existing screen and its test. Follow the project's state management, routing and folders. Add no package that one screen could do without.
 - Import what the project imports. New projects use `package:material_ui/material_ui.dart`; older ones use `package:flutter/material.dart`. Never mix the two.
 

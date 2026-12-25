@@ -304,12 +304,31 @@ Future<void> _settle(WidgetTester tester, TargetPlatform platform) async {
   }
 }
 
-Future<void> _loadImages(WidgetTester tester) => tester.runAsync(() async {
-      final images = find.byType(Image, skipOffstage: false).evaluate();
-      for (final element in images.toList()) {
-        await precacheImage((element.widget as Image).image, element);
+/// Loads what is on screen, and then what the app only shows once that is
+/// there: many screens hold a picture back until it is decoded.
+Future<void> _loadImages(WidgetTester tester) async {
+  const rounds = 4;
+  const breath = Duration(milliseconds: 5);
+  final loaded = <ImageProvider>{};
+  for (var i = 0; i < rounds; i++) {
+    final images = find
+        .byType(Image, skipOffstage: false)
+        .evaluate()
+        .where((element) => !loaded.contains((element.widget as Image).image))
+        .toList();
+    await tester.runAsync(() async {
+      for (final element in images) {
+        final image = (element.widget as Image).image;
+        loaded.add(image);
+        await precacheImage(image, element);
       }
+      // The app's own loading needs real time too.
+      await Future<void>.delayed(breath);
     });
+    await _frame(tester);
+    if (images.isEmpty && imageCache.pendingImageCount == 0) return;
+  }
+}
 
 /// Draws a frame even when nothing asked for one, which a plain pump skips.
 Future<void> _frame(WidgetTester tester, [Duration? after]) {

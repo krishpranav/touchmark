@@ -2,7 +2,7 @@
 
 A style is what a screen is made of: its colors, typefaces, corners, lines and voice. It never says what goes where. The layout comes from [`openings.md`](openings.md), and every layout works in every style.
 
-**The person can name one.** When a request contains one of these words, "a retro burger menu", that is the style. Take it and don't argue. When no style is named, take the one that suits the subject, say so in one line, and name the next best, so they can ask for it instead.
+**The person can name one.** When a request contains one of these words, "a retro burger menu", that is the style. Take it and don't argue. The word means the style even when it could mean something else: a "swiss bike rental" is set in the Swiss style, wherever it rents its bikes. When no style is named, take the one that suits the subject, say so in one line, and name the next best, so they can ask for it instead.
 
 Open [`styles.jpg`](styles.jpg) before you choose. Then open the picture of the one you take, `styles/<name>.jpg`: two of its screens by day and by night, at the level yours should reach.
 

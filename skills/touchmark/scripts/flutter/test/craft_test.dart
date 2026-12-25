@@ -38,12 +38,18 @@ Widget _column(List<Widget> children) => Align(
       ),
     );
 
-/// A dark shape on nothing. [bleeds] runs it into the picture's right side.
-Future<ui.Image> _shape({required bool bleeds, int size = 600}) {
+/// A dark shape on nothing. [bleeds] runs it into the picture's right side, or
+/// up to [short] pixels from it, where a soft edge has faded.
+Future<ui.Image> _shape({
+  required bool bleeds,
+  int size = 600,
+  double short = 0,
+}) {
   final recorder = ui.PictureRecorder();
   final side = size.toDouble();
   Canvas(recorder).drawRect(
-    Rect.fromLTRB(side * .2, side * .2, bleeds ? side : side * .8, side * .8),
+    Rect.fromLTRB(
+        side * .2, side * .2, bleeds ? side - short : side * .8, side * .8),
     Paint()..color = _ink,
   );
   return recorder.endRecording().toImage(size, size);
@@ -276,9 +282,10 @@ void main() {
       int size = 600,
       Alignment at = Alignment.topLeft,
       double width = 200,
+      double short = 0,
     }) async {
       final image = await tester.runAsync(
-        () => _shape(bleeds: bleeds, size: size),
+        () => _shape(bleeds: bleeds, size: size, short: short),
       );
       return Align(
         alignment: at,
@@ -292,6 +299,11 @@ void main() {
     testWidgets('finds a thing with a side cut straight', (t) async {
       expect(await rules(t, await shown(t, bleeds: true)), {'cut-side'});
       expect(await rules(t, await shown(t, bleeds: false)), isEmpty);
+    });
+
+    testWidgets('finds a cut whose last pixels have faded', (t) async {
+      final screen = await shown(t, bleeds: true, short: 2);
+      expect(await rules(t, screen), contains('cut-side'));
     });
 
     testWidgets('accepts the cut at the edge of the screen', (t) async {
@@ -314,6 +326,35 @@ void main() {
         ],
       );
       expect(await rules(t, screen), isEmpty);
+    });
+
+    testWidgets('does not take the thing\'s own shadow for a line', (t) async {
+      final thing = await shown(
+        t,
+        bleeds: true,
+        at: Alignment.center,
+      );
+      final screen = Stack(
+        children: [
+          Center(
+            child: Container(
+              width: 200,
+              height: 200,
+              decoration: const BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: Color(0xCC000000),
+                    blurRadius: 34,
+                    offset: Offset(0, 14),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          thing,
+        ],
+      );
+      expect(await rules(t, screen), contains('cut-side'));
     });
 
     testWidgets('finds a dark thing on a dark ground', (t) async {

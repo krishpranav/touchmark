@@ -455,13 +455,19 @@ class _Shape {
     double share(int count, bool Function(int) test) =>
         [for (var i = 0; i < count; i++) test(i)].where((hit) => hit).length /
         count;
+    // The edge of a cut-out fades over its last pixels, a cut one too.
+    final deep = [for (var i = 0; i < _depth(image.width); i++) i];
+    final high = [for (var i = 0; i < _depth(image.height); i++) i];
     return [
-      share(image.height, (y) => _isPainted(0, y)),
-      share(image.width, (x) => _isPainted(x, 0)),
-      share(image.height, (y) => _isPainted(right, y)),
-      share(image.width, (x) => _isPainted(x, bottom)),
+      share(image.height, (y) => deep.any((d) => _isPainted(d, y))),
+      share(image.width, (x) => high.any((d) => _isPainted(x, d))),
+      share(image.height, (y) => deep.any((d) => _isPainted(right - d, y))),
+      share(image.width, (x) => high.any((d) => _isPainted(x, bottom - d))),
     ];
   }
+
+  /// How many pixels from the border still count as the border.
+  static int _depth(int length) => math.max(1, (length * .005).round());
 
   /// The outermost painted pixels, on rows and columns spread over the picture.
   List<(Offset, Offset)> get outline {
@@ -515,7 +521,7 @@ Iterable<_Problem> _cutSides(
   Rect screen,
   _Pixels pixels,
 ) sync* {
-  const tolerated = .1;
+  const tolerated = .15; // A round thing touches its border too.
   if (picture.sides.isEmpty) return;
   final place = picture.place;
   final checks = [
@@ -652,9 +658,11 @@ Iterable<_Problem> _crowdedText(
   }
 }
 
-/// Whether the ground beside the picture changes color where its side is.
+/// Whether the ground beside the picture changes color where its side is. A
+/// line does so from one point to the next, a shadow over many.
 bool _isOnLine(Rect place, Offset middle, Axis axis, _Pixels pixels) {
-  const reach = 5.0;
+  const reach = 5; // Points a thing may stand off its line.
+  const step = .03;
   final ends = switch (axis) {
     Axis.vertical => [
         Offset(place.left - 3, middle.dy),
@@ -666,10 +674,16 @@ bool _isOnLine(Rect place, Offset middle, Axis axis, _Pixels pixels) {
       ],
   };
   final across =
-      axis == Axis.vertical ? const Offset(0, reach) : const Offset(reach, 0);
+      axis == Axis.vertical ? const Offset(0, 1) : const Offset(1, 0);
   return ends.any((end) {
-    final (before, after) = (pixels.at(end - across), pixels.at(end + across));
-    return before != null && after != null && _distance(before, after) > .04;
+    final ground = [
+      for (var i = -reach; i <= reach; i++)
+        pixels.at(end + across * i.toDouble()),
+    ].nonNulls.toList();
+    return [
+      for (var i = 1; i < ground.length; i++)
+        _distance(ground[i - 1], ground[i]),
+    ].any((change) => change > step);
   });
 }
 
