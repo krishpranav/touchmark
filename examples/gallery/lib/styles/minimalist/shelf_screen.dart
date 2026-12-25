@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../look/look.dart';
@@ -93,15 +95,22 @@ class Teapot extends StatelessWidget {
 
   final String note;
 
-  static const width = 296.0;
+  static const _tallest = 336.0;
+  static const _others = 430.0; // The names, the note and the button.
+  static const _air = 36.0; // For the note beside its handle.
+  static const _sink = 3.0; // The photo ends just below the pot.
 
   @override
   Widget build(BuildContext context) {
     final look = Look.of(context);
+    final height = math.min(
+      MediaQuery.sizeOf(context).height - _others,
+      _tallest,
+    );
     final words = Text(note, style: look.body.copyWith(color: look.ink));
     final pot = Image.asset(
       'assets/objects/teapot.webp',
-      width: isTextLarge(context) ? width * .6 : width,
+      height: isTextLarge(context) ? height * .6 : height,
       filterQuality: FilterQuality.medium,
       excludeFromSemantics: true,
     );
@@ -115,11 +124,12 @@ class Teapot extends StatelessWidget {
       );
     }
     return SizedBox(
-      height: width * 1.1,
+      height: height + _air,
       child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          Positioned(left: look.margin, top: 28, child: words),
-          Positioned(right: look.margin, bottom: 0, child: pot),
+          Positioned(left: look.margin, top: 16, child: words),
+          Positioned(right: look.margin, bottom: -_sink, child: pot),
         ],
       ),
     );

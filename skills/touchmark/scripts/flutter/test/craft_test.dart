@@ -326,6 +326,54 @@ void main() {
       expect(await rules(t, on(const Color(0xFFFFC629))), isEmpty);
     });
 
+    /// Two things one above the other, the second [apart] below the first.
+    /// The shape leaves a fifth of its picture free on every side.
+    Future<Widget> pile(
+      WidgetTester tester, {
+      required double apart,
+      Color second = _paper,
+    }) async {
+      const free = 40.0;
+      final thing = await shown(tester, bleeds: false);
+      return Stack(
+        children: [
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 180,
+            bottom: 0,
+            child: ColoredBox(color: second),
+          ),
+          thing,
+          Positioned(left: 0, top: 200 - free * 2 + apart, child: thing),
+        ],
+      );
+    }
+
+    testWidgets('finds things piled on one another', (t) async {
+      expect(await rules(t, await pile(t, apart: -30)), {'crowded'});
+      expect(await rules(t, await pile(t, apart: 2)), {'crowded'});
+      expect(await rules(t, await pile(t, apart: 24)), isEmpty);
+    });
+
+    testWidgets('lets a thing lean over the edge of another color', (t) async {
+      const band = Color(0xFFFFC629);
+      final screen = await pile(t, apart: 10, second: band);
+      expect(await rules(t, screen), isEmpty);
+    });
+
+    testWidgets('finds a label that a thing nearly touches', (t) async {
+      final thing = await shown(t, bleeds: false);
+      Widget labelled(double left) => Stack(
+            children: [
+              thing,
+              Positioned(left: left, top: 80, child: _text('Done')),
+            ],
+          );
+      expect(await rules(t, labelled(162)), {'crowded'});
+      expect(await rules(t, labelled(180)), isEmpty);
+    });
+
     testWidgets('finds a picture too small for its place', (t) async {
       final screen = await shown(t, bleeds: false, size: 200, width: 300);
       expect(await rules(t, screen), {'soft-picture'});
