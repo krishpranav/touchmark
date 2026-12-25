@@ -26,7 +26,7 @@ Imagine asking an AI for a retro bakery app. Don't scroll yet. Picture it.
 
 Cream background? Boxes with borders? A row of filters, and an emoji where the bread should be?
 
-We asked Claude Haiku, a small and cheap model. Then we installed Touchmark and asked the same model for the same thing.
+We asked Claude Haiku, a small model. Then we installed Touchmark and asked the same model for the same thing.
 
 <table align="center">
   <tr>
@@ -203,7 +203,7 @@ The habit is called Strength, but the button says "Mark walk done". The agent re
 So, before you install it:
 
 - **Expect to go a round or two.** The first try isn't always the best one. On our first bakery, the bread had a cut-off edge. That's how we found a gap in our check, and the cake above is from the run after we fixed it.
-- **It takes longer and costs more.** The bakery took about five minutes and 30 cents, against two minutes and 2 cents without Touchmark.
+- **Give it a few minutes.** The bakery took about five, against two without Touchmark. Checking its own work takes time.
 - **Flutter is ready, the rest isn't.** Flutter has twelve styles, seven layouts and the checks, all as code. SwiftUI, UIKit, Compose, Android Views and React Native only get the design guide so far.
 - **The screens in the banner are ours.** We made them for this repo, to show your agent what good looks like.
 - **No physical phones yet.** Every picture here comes from Flutter's own renderer.
