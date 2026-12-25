@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'larder.dart';
+import '../look/parts.dart' show shadeOf;
+import '../look/look.dart';
 import 'menu.dart';
 
 /// A bowl seen from straight above, cut out along its rim.
@@ -12,6 +13,7 @@ class Bowl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final look = Look.of(context);
     return Hero(
       tag: dish.id,
       child: Container(
@@ -19,15 +21,15 @@ class Bowl extends StatelessWidget {
         height: diameter,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Larder.plate,
+          color: look.raised,
           boxShadow: [
             BoxShadow(
-              color: Larder.bowlShadow.withValues(alpha: .42),
+              color: shadeOf(look.field).withValues(alpha: .42),
               blurRadius: diameter * .11,
               offset: Offset(0, diameter * .06),
             ),
             BoxShadow(
-              color: Larder.bowlShadow.withValues(alpha: .38),
+              color: shadeOf(look.field).withValues(alpha: .38),
               blurRadius: diameter * .025,
               offset: Offset(0, diameter * .012),
             ),
@@ -39,7 +41,7 @@ class Bowl extends StatelessWidget {
             fit: BoxFit.cover,
             filterQuality: FilterQuality.medium,
             semanticLabel: dish.name,
-            errorBuilder: (_, _, _) => const ColoredBox(color: Larder.ink),
+            errorBuilder: (_, _, _) => ColoredBox(color: look.ink),
           ),
         ),
       ),

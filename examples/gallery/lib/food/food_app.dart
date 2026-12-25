@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'larder.dart';
+import '../styles/bold/bold.dart';
+import '../styles/style_app.dart';
 import 'menu.dart';
 import 'menu_screen.dart';
 import 'order.dart';
@@ -31,8 +32,9 @@ class _FoodAppState extends State<FoodApp> {
   }
 
   @override
-  Widget build(BuildContext context) => Theme(
-    data: Larder.theme,
+  Widget build(BuildContext context) => Dressed(
+    light: Bold.light(),
+    dark: Bold.dark(),
     child: MenuScreen(order: _order),
   );
 }

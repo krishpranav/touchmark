@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../look/parts.dart' show Balanced, headlineScaler, isTextLarge;
+import '../look/parts.dart' show Balanced, clockOn, headlineScaler, isTextLarge;
+import '../look/look.dart';
 import 'bowl.dart';
 import 'dish_screen.dart';
-import 'larder.dart';
 import 'menu.dart';
 import 'order.dart';
 import 'order_sheet.dart';
@@ -30,7 +30,7 @@ class _MenuScreenState extends State<MenuScreen> {
   void _open(Dish dish) => Navigator.of(context).push(
     MaterialPageRoute<void>(
       builder: (_) => Theme(
-        data: Larder.theme,
+        data: Theme.of(context),
         child: DishScreen(dish: dish, order: widget.order),
       ),
     ),
@@ -38,13 +38,16 @@ class _MenuScreenState extends State<MenuScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final look = Look.of(context);
     final dishes = [
       for (final dish in menu)
         if (_kind == null || dish.kind == _kind) dish,
     ];
     return AnnotatedRegion(
-      value: SystemUiOverlayStyle.dark.copyWith(
-        systemNavigationBarIconBrightness: Brightness.dark,
+      value: clockOn(look.field).copyWith(
+        systemNavigationBarIconBrightness: look.isDark
+            ? Brightness.light
+            : Brightness.dark,
       ),
       child: Scaffold(
         body: Stack(
@@ -84,7 +87,7 @@ class _MenuScreenState extends State<MenuScreen> {
               left: 0,
               right: 0,
               height: MediaQuery.paddingOf(context).top,
-              child: const ColoredBox(color: Larder.yolk),
+              child: ColoredBox(color: look.field),
             ),
             Positioned.fill(
               top: null,
@@ -105,16 +108,20 @@ class _Address extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const place = Text('14 Mill Lane', style: Larder.title);
-    const wait = Text('25 to 35 min', style: Larder.body);
+    final look = Look.of(context);
+    final place = Text('14 Mill Lane', style: look.title);
+    final wait = Text(
+      '25 to 35 min',
+      style: look.body.copyWith(color: look.soft),
+    );
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Larder.margin, 6, Larder.margin, 0),
+      padding: EdgeInsets.fromLTRB(look.margin, 6, look.margin, 0),
       child: isTextLarge(context)
-          ? const Column(
+          ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [place, wait],
             )
-          : const Row(
+          : Row(
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -131,49 +138,52 @@ class _Kinds extends StatelessWidget {
   final ValueChanged<Kind?> onSelect;
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    padding: const EdgeInsets.symmetric(horizontal: Larder.margin - 10),
-    child: Row(
-      children: [
-        for (final kind in <Kind?>[null, ...Kind.values])
-          Semantics(
-            selected: kind == selected,
-            button: true,
-            child: InkWell(
-              onTap: () => onSelect(kind),
-              borderRadius: BorderRadius.circular(Larder.radius),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 12,
-                ),
-                child: Container(
-                  padding: const EdgeInsets.only(bottom: 3),
-                  decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(
-                        width: 3,
-                        color: kind == selected
-                            ? Larder.ink
-                            : Larder.ink.withValues(alpha: 0),
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: EdgeInsets.symmetric(horizontal: look.margin - 10),
+      child: Row(
+        children: [
+          for (final kind in <Kind?>[null, ...Kind.values])
+            Semantics(
+              selected: kind == selected,
+              button: true,
+              child: InkWell(
+                onTap: () => onSelect(kind),
+                borderRadius: BorderRadius.circular(look.radius),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 12,
+                  ),
+                  child: Container(
+                    padding: const EdgeInsets.only(bottom: 3),
+                    decoration: BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          width: 3,
+                          color: kind == selected
+                              ? look.ink
+                              : look.ink.withValues(alpha: 0),
+                        ),
                       ),
                     ),
-                  ),
-                  child: Text(
-                    kind?.label ?? 'Everything',
-                    textScaler: headlineScaler(context),
-                    style: Larder.title.copyWith(
-                      color: kind == selected ? Larder.ink : Larder.inkSoft,
+                    child: Text(
+                      kind?.label ?? 'Everything',
+                      textScaler: headlineScaler(context),
+                      style: look.title.copyWith(
+                        color: kind == selected ? look.ink : look.soft,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 /// The first dish: its name across the screen, the bowl right under it.
@@ -192,79 +202,82 @@ class _FirstDish extends StatelessWidget {
   final VoidCallback onOpen;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final nameHeight = box.maxWidth * .2;
-      final diameter = box.maxWidth * .97;
-      final top = nameHeight * _bowlTop;
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          GestureDetector(
-            onTap: onOpen,
-            child: SizedBox(
-              height: top + diameter,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Positioned(
-                    left: Larder.margin - 3,
-                    right: Larder.margin,
-                    height: nameHeight,
-                    child: FittedBox(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        dish.name,
-                        style: Larder.name.copyWith(letterSpacing: -1.6),
-                        textScaler: TextScaler.noScaling,
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final nameHeight = box.maxWidth * .2;
+        final diameter = box.maxWidth * .97;
+        final top = nameHeight * _bowlTop;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            GestureDetector(
+              onTap: onOpen,
+              child: SizedBox(
+                height: top + diameter,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Positioned(
+                      left: look.margin - 3,
+                      right: look.margin,
+                      height: nameHeight,
+                      child: FittedBox(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          dish.name,
+                          style: look.headline.copyWith(letterSpacing: -1.6),
+                          textScaler: TextScaler.noScaling,
+                        ),
                       ),
                     ),
-                  ),
-                  Positioned(
-                    top: top,
-                    left: box.maxWidth * .15,
-                    child: Bowl(dish: dish, diameter: diameter),
-                  ),
-                  Positioned(
-                    left: Larder.margin,
-                    bottom: 0,
-                    child: Text(
-                      pounds(dish.pence),
-                      textScaler: headlineScaler(context),
-                      style: Larder.name.copyWith(fontSize: 26),
+                    Positioned(
+                      top: top,
+                      left: box.maxWidth * .15,
+                      child: Bowl(dish: dish, diameter: diameter),
+                    ),
+                    Positioned(
+                      left: look.margin,
+                      bottom: 0,
+                      child: Text(
+                        pounds(dish.pence),
+                        textScaler: headlineScaler(context),
+                        style: look.headline.sized(26),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(look.margin, 10, look.margin, 30),
+              child: Flex(
+                direction: isTextLarge(context)
+                    ? Axis.vertical
+                    : Axis.horizontal,
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: isTextLarge(context)
+                    ? CrossAxisAlignment.start
+                    : CrossAxisAlignment.center,
+                spacing: 20,
+                children: [
+                  Flexible(
+                    fit: isTextLarge(context) ? FlexFit.loose : FlexFit.tight,
+                    child: Balanced(
+                      dish.inside,
+                      style: look.body.copyWith(color: look.soft),
                     ),
                   ),
+                  _AddButton(dish: dish, onAdd: onAdd),
                 ],
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              Larder.margin,
-              10,
-              Larder.margin,
-              30,
-            ),
-            child: Flex(
-              direction: isTextLarge(context) ? Axis.vertical : Axis.horizontal,
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: isTextLarge(context)
-                  ? CrossAxisAlignment.start
-                  : CrossAxisAlignment.center,
-              spacing: 20,
-              children: [
-                Flexible(
-                  fit: isTextLarge(context) ? FlexFit.loose : FlexFit.tight,
-                  child: Balanced(dish.inside, style: Larder.body),
-                ),
-                _AddButton(dish: dish, onAdd: onAdd),
-              ],
-            ),
-          ),
-        ],
-      );
-    },
-  );
+          ],
+        );
+      },
+    );
+  }
 }
 
 /// Every other dish: words on the left, half a bowl coming in from the right.
@@ -284,53 +297,59 @@ class _DishBand extends StatelessWidget {
   final VoidCallback onOpen;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final diameter = box.maxWidth * _bowlShare;
-      final wordsWidth =
-          box.maxWidth * (1 - _bowlShare + _bleed) - Larder.margin - 14;
-      return GestureDetector(
-        onTap: onOpen,
-        behavior: HitTestBehavior.opaque,
-        child: Stack(
-          clipBehavior: Clip.none,
-          alignment: Alignment.centerLeft,
-          children: [
-            Positioned(
-              right: -box.maxWidth * _bleed,
-              child: Bowl(dish: dish, diameter: diameter),
-            ),
-            ConstrainedBox(
-              constraints: BoxConstraints(minHeight: diameter + 14),
-              child: Padding(
-                padding: const EdgeInsets.only(left: Larder.margin),
-                child: SizedBox(
-                  width: wordsWidth,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        dish.name,
-                        style: Larder.name,
-                        textScaler: headlineScaler(context),
-                      ),
-                      const SizedBox(height: 8),
-                      Balanced(dish.inside, style: Larder.body),
-                      const SizedBox(height: 14),
-                      Text(pounds(dish.pence), style: Larder.title),
-                      const SizedBox(height: 12),
-                      _AddButton(dish: dish, onAdd: onAdd, isQuiet: true),
-                    ],
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final diameter = box.maxWidth * _bowlShare;
+        final wordsWidth =
+            box.maxWidth * (1 - _bowlShare + _bleed) - look.margin - 14;
+        return GestureDetector(
+          onTap: onOpen,
+          behavior: HitTestBehavior.opaque,
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.centerLeft,
+            children: [
+              Positioned(
+                right: -box.maxWidth * _bleed,
+                child: Bowl(dish: dish, diameter: diameter),
+              ),
+              ConstrainedBox(
+                constraints: BoxConstraints(minHeight: diameter + 14),
+                child: Padding(
+                  padding: EdgeInsets.only(left: look.margin),
+                  child: SizedBox(
+                    width: wordsWidth,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          dish.name,
+                          style: look.headline,
+                          textScaler: headlineScaler(context),
+                        ),
+                        const SizedBox(height: 8),
+                        Balanced(
+                          dish.inside,
+                          style: look.body.copyWith(color: look.soft),
+                        ),
+                        const SizedBox(height: 14),
+                        Text(pounds(dish.pence), style: look.title),
+                        const SizedBox(height: 12),
+                        _AddButton(dish: dish, onAdd: onAdd, isQuiet: true),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
-      );
-    },
-  );
+            ],
+          ),
+        );
+      },
+    );
+  }
 }
 
 class _AddButton extends StatelessWidget {

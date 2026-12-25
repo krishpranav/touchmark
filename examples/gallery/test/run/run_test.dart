@@ -6,8 +6,13 @@ import 'package:touchmark_gallery/run/city_map.dart';
 import 'package:touchmark_gallery/run/live_screen.dart';
 import 'package:touchmark_gallery/run/run_data.dart';
 import 'package:touchmark_gallery/run/summary_screen.dart';
+import 'package:touchmark_gallery/styles/sporty/sporty.dart';
+import 'package:touchmark_gallery/styles/style_app.dart';
 
 import '../phone_view.dart';
+
+Widget _dressed(Widget screen) =>
+    Dressed(light: Sporty.light(), dark: Sporty.dark(), child: screen);
 
 void main() {
   final map = CityMap.parse(
@@ -56,7 +61,7 @@ void main() {
     var isFinished = false;
     await openOnPhone(
       tester,
-      LiveScreen(map: map, onFinish: () => isFinished = true),
+      _dressed(LiveScreen(map: map, onFinish: () => isFinished = true)),
     );
     expect(find.text('Finish'), findsNothing);
     await tester.pump(const Duration(seconds: 1));
@@ -72,7 +77,10 @@ void main() {
   });
 
   testWidgets('saves a run once', (tester) async {
-    await openOnPhone(tester, SummaryScreen(map: map, run: sampleRun));
+    await openOnPhone(
+      tester,
+      _dressed(SummaryScreen(map: map, run: sampleRun)),
+    );
     expect(find.text('Fastest'), findsOneWidget);
     await tester.tap(find.text('Save run'));
     await tester.pump();

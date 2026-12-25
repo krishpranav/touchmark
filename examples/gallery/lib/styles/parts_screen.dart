@@ -49,7 +49,7 @@ class _PartsScreenState extends State<PartsScreen> {
             field: TextField(
               controller: _day,
               decoration: const InputDecoration(
-                errorText: 'June has 30 days. Pick another date.',
+                errorText: 'June ends on the 30th.',
               ),
             ),
           ),

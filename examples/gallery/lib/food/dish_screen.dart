@@ -3,9 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../look/parts.dart' show headlineScaler, isTextLarge;
+import '../look/parts.dart' show Balanced, headlineScaler, isTextLarge;
+import '../look/look.dart';
 import 'bowl.dart';
-import 'larder.dart';
 import 'menu.dart';
 import 'order.dart';
 
@@ -42,50 +42,55 @@ class _DishScreenState extends State<DishScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => AnnotatedRegion(
-    value: SystemUiOverlayStyle.light.copyWith(
-      systemNavigationBarIconBrightness: Brightness.dark,
-    ),
-    child: Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            child: Stack(
-              children: [
-                ListView(
-                  controller: _scroll,
-                  padding: EdgeInsets.zero,
-                  children: [
-                    _BigBowl(dish: widget.dish, scroll: _scroll),
-                    _Details(line: _line, onChange: _change),
-                  ],
-                ),
-                const Positioned.fill(bottom: null, child: _ClockShade()),
-                Positioned(
-                  left: 12,
-                  top: MediaQuery.paddingOf(context).top + 2,
-                  child: IconButton.filled(
-                    style: IconButton.styleFrom(
-                      backgroundColor: Larder.white,
-                      foregroundColor: Larder.ink,
-                    ),
-                    tooltip: 'Back to the menu',
-                    onPressed: () => Navigator.of(context).maybePop(),
-                    icon: const Icon(Icons.arrow_back_rounded),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          // Stays on screen, so it leaves the room to what scrolls.
-          MediaQuery.withClampedTextScaling(
-            maxScaleFactor: 1.4,
-            child: _AddRow(line: _line, onChange: _change, onAdd: _add),
-          ),
-        ],
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return AnnotatedRegion(
+      value: SystemUiOverlayStyle.light.copyWith(
+        systemNavigationBarIconBrightness: look.isDark
+            ? Brightness.light
+            : Brightness.dark,
       ),
-    ),
-  );
+      child: Scaffold(
+        body: Column(
+          children: [
+            Expanded(
+              child: Stack(
+                children: [
+                  ListView(
+                    controller: _scroll,
+                    padding: EdgeInsets.zero,
+                    children: [
+                      _BigBowl(dish: widget.dish, scroll: _scroll),
+                      _Details(line: _line, onChange: _change),
+                    ],
+                  ),
+                  const Positioned.fill(bottom: null, child: _ClockShade()),
+                  Positioned(
+                    left: 12,
+                    top: MediaQuery.paddingOf(context).top + 2,
+                    child: IconButton.filled(
+                      style: IconButton.styleFrom(
+                        backgroundColor: look.raised,
+                        foregroundColor: look.ink,
+                      ),
+                      tooltip: 'Back to the menu',
+                      onPressed: () => Navigator.of(context).maybePop(),
+                      icon: const Icon(Icons.arrow_back_rounded),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            // Stays on screen, so it leaves the room to what scrolls.
+            MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.4,
+              child: _AddRow(line: _line, onChange: _change, onAdd: _add),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// A little shade behind the clock, so it reads on any food.
@@ -95,21 +100,22 @@ class _ClockShade extends StatelessWidget {
   static const _least = 64.0;
 
   @override
-  Widget build(BuildContext context) => IgnorePointer(
-    child: Container(
-      height: math.max(_least, MediaQuery.paddingOf(context).top * 1.7),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Larder.ink.withValues(alpha: .72),
-            Larder.ink.withValues(alpha: 0),
-          ],
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    final shade = look.isDark ? look.field : look.ink;
+    return IgnorePointer(
+      child: Container(
+        height: math.max(_least, MediaQuery.paddingOf(context).top * 1.7),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [shade.withValues(alpha: .72), shade.withValues(alpha: 0)],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// The rim runs off three sides of the screen. The bowl turns as you scroll.
@@ -166,54 +172,60 @@ class _Details extends StatelessWidget {
   final ValueChanged<OrderLine> onChange;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(Larder.margin, 0, Larder.margin, 20),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          line.dish.name,
-          textScaler: headlineScaler(context),
-          style: Larder.name.copyWith(fontSize: 50, letterSpacing: -1.8),
-        ),
-        const SizedBox(height: 8),
-        Text(line.dish.inside, style: Larder.body.copyWith(fontSize: 17)),
-        const SizedBox(height: 18),
-        Flex(
-          direction: isTextLarge(context) ? Axis.vertical : Axis.horizontal,
-          mainAxisSize: MainAxisSize.min,
-          spacing: 10,
-          children: [
-            for (final size in BowlSize.values)
-              Flexible(
-                child: SizedBox(
-                  width: double.infinity,
-                  child: _SizeChoice(
-                    dish: line.dish,
-                    size: size,
-                    isSelected: size == line.size,
-                    onTap: () => onChange(line.copyWith(size: size)),
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(look.margin, 0, look.margin, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            line.dish.name,
+            textScaler: headlineScaler(context),
+            style: look.headline.sized(50),
+          ),
+          const SizedBox(height: 8),
+          Balanced(
+            line.dish.inside,
+            style: look.body.copyWith(color: look.soft),
+          ),
+          const SizedBox(height: 18),
+          Flex(
+            direction: isTextLarge(context) ? Axis.vertical : Axis.horizontal,
+            mainAxisSize: MainAxisSize.min,
+            spacing: 10,
+            children: [
+              for (final size in BowlSize.values)
+                Flexible(
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: _SizeChoice(
+                      dish: line.dish,
+                      size: size,
+                      isSelected: size == line.size,
+                      onTap: () => onChange(line.copyWith(size: size)),
+                    ),
                   ),
                 ),
-              ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        for (final extra in Extra.values)
-          _ExtraRow(
-            extra: extra,
-            isSelected: line.extras.contains(extra),
-            onTap: () => onChange(
-              line.copyWith(
-                extras: line.extras.contains(extra)
-                    ? line.extras.difference({extra})
-                    : {...line.extras, extra},
+            ],
+          ),
+          const SizedBox(height: 20),
+          for (final extra in Extra.values)
+            _ExtraRow(
+              extra: extra,
+              isSelected: line.extras.contains(extra),
+              onTap: () => onChange(
+                line.copyWith(
+                  extras: line.extras.contains(extra)
+                      ? line.extras.difference({extra})
+                      : {...line.extras, extra},
+                ),
               ),
             ),
-          ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 class _SizeChoice extends StatelessWidget {
@@ -231,19 +243,20 @@ class _SizeChoice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isSelected ? Larder.yolk : Larder.ink;
+    final look = Look.of(context);
+    final color = isSelected ? look.onFill : look.ink;
     return Semantics(
       inMutuallyExclusiveGroup: true,
       selected: isSelected,
       child: OutlinedButton(
         style: OutlinedButton.styleFrom(
-          backgroundColor: isSelected ? Larder.ink : null,
+          backgroundColor: isSelected ? look.fill : null,
           foregroundColor: color,
-          textStyle: Larder.action,
-          minimumSize: const Size(0, Larder.controlHeight),
+          textStyle: look.button,
+          minimumSize: Size(0, look.controlHeight),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          side: const BorderSide(color: Larder.ink, width: 2),
-          shape: Larder.shape,
+          side: BorderSide(color: look.ink, width: 2),
+          shape: look.shape,
         ),
         onPressed: onTap,
         child: Text.rich(
@@ -253,7 +266,7 @@ class _SizeChoice extends StatelessWidget {
             children: [
               TextSpan(
                 text: pounds(dish.pence + size.extraPence),
-                style: Larder.body.copyWith(color: color, height: null),
+                style: look.body.copyWith(color: color, height: null),
               ),
             ],
           ),
@@ -275,45 +288,42 @@ class _ExtraRow extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: Semantics(
-      checked: isSelected,
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 52),
-          decoration: const BoxDecoration(
-            border: Border(top: BorderSide(color: Larder.hairline)),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  spacing: 12,
-                  children: [
-                    Text(
-                      extra.label,
-                      style: Larder.body.copyWith(
-                        fontSize: 17,
-                        color: Larder.ink,
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return MergeSemantics(
+      child: Semantics(
+        checked: isSelected,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 52),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: look.line)),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    spacing: 12,
+                    children: [
+                      Text(extra.label, style: look.body),
+                      Text(
+                        '+${pounds(extra.pence)}',
+                        style: look.body.copyWith(color: look.soft),
                       ),
-                    ),
-                    Text(
-                      '+${pounds(extra.pence)}',
-                      style: Larder.body.copyWith(fontSize: 17),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 16),
-              _Tick(isOn: isSelected),
-            ],
+                const SizedBox(width: 16),
+                _Tick(isOn: isSelected),
+              ],
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _Tick extends StatelessWidget {
@@ -322,19 +332,22 @@ class _Tick extends StatelessWidget {
   final bool isOn;
 
   @override
-  Widget build(BuildContext context) => AnimatedContainer(
-    duration: const Duration(milliseconds: 140),
-    width: 28,
-    height: 28,
-    decoration: BoxDecoration(
-      color: isOn ? Larder.ink : Larder.ink.withValues(alpha: 0),
-      border: Border.all(color: Larder.ink, width: 2),
-      borderRadius: BorderRadius.circular(9),
-    ),
-    child: isOn
-        ? const Icon(Icons.check_rounded, size: 20, color: Larder.yolk)
-        : null,
-  );
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 140),
+      width: 28,
+      height: 28,
+      decoration: BoxDecoration(
+        color: isOn ? look.ink : look.ink.withValues(alpha: 0),
+        border: Border.all(color: look.ink, width: 2),
+        borderRadius: BorderRadius.circular(9),
+      ),
+      child: isOn
+          ? Icon(Icons.check_rounded, size: 20, color: look.field)
+          : null,
+    );
+  }
 }
 
 class _AddRow extends StatelessWidget {
@@ -351,59 +364,62 @@ class _AddRow extends StatelessWidget {
   final VoidCallback onAdd;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      color: Larder.yolk,
-      border: Border(top: BorderSide(color: Larder.hairline)),
-    ),
-    child: SafeArea(
-      top: false,
-      minimum: const EdgeInsets.only(bottom: 14),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(10, 12, Larder.margin, 0),
-        child: Row(
-          children: [
-            IconButton(
-              tooltip: 'One fewer',
-              onPressed: line.quantity > 1
-                  ? () => onChange(line.copyWith(quantity: line.quantity - 1))
-                  : null,
-              icon: const Icon(Icons.remove_rounded),
-            ),
-            Semantics(
-              liveRegion: true,
-              child: SizedBox(
-                width: 26 * MediaQuery.textScalerOf(context).scale(1),
-                child: Text(
-                  '${line.quantity}',
-                  textAlign: TextAlign.center,
-                  style: Larder.title,
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: look.field,
+        border: Border(top: BorderSide(color: look.line)),
+      ),
+      child: SafeArea(
+        top: false,
+        minimum: const EdgeInsets.only(bottom: 14),
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(10, 12, look.margin, 0),
+          child: Row(
+            children: [
+              IconButton(
+                tooltip: 'One fewer',
+                onPressed: line.quantity > 1
+                    ? () => onChange(line.copyWith(quantity: line.quantity - 1))
+                    : null,
+                icon: const Icon(Icons.remove_rounded),
+              ),
+              Semantics(
+                liveRegion: true,
+                child: SizedBox(
+                  width: 26 * MediaQuery.textScalerOf(context).scale(1),
+                  child: Text(
+                    '${line.quantity}',
+                    textAlign: TextAlign.center,
+                    style: look.title,
+                  ),
                 ),
               ),
-            ),
-            IconButton(
-              tooltip: 'One more',
-              onPressed: line.quantity < _most
-                  ? () => onChange(line.copyWith(quantity: line.quantity + 1))
-                  : null,
-              icon: const Icon(Icons.add_rounded),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: FilledButton(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(58),
-                ),
-                onPressed: onAdd,
-                child: Text(
-                  'Add for ${pounds(line.pence)}',
-                  textAlign: TextAlign.center,
+              IconButton(
+                tooltip: 'One more',
+                onPressed: line.quantity < _most
+                    ? () => onChange(line.copyWith(quantity: line.quantity + 1))
+                    : null,
+                icon: const Icon(Icons.add_rounded),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(58),
+                  ),
+                  onPressed: onAdd,
+                  child: Text(
+                    'Add for ${pounds(line.pence)}',
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

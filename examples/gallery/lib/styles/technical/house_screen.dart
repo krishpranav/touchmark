@@ -27,7 +27,7 @@ class HouseScreen extends StatelessWidget {
                 ),
                 semanticsLabel: '${Circuit.total} watts now',
                 textScaler: TextScaler.noScaling,
-                style: look.figure.copyWith(fontSize: 88, color: look.ink),
+                style: look.figure.sized(88).copyWith(color: look.ink),
               ),
               const SizedBox(height: 6),
               Text(

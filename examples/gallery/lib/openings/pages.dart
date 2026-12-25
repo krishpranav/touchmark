@@ -135,7 +135,7 @@ class _Page extends StatelessWidget {
       ),
       Text(
         cake.price,
-        style: look.headline.copyWith(fontSize: 32, color: pair.ink),
+        style: look.headline.sized(32).copyWith(color: pair.ink),
       ),
       const SizedBox(height: 4),
       Text(cake.line, style: look.body.copyWith(color: pair.ink)),

@@ -18,5 +18,4 @@ void main() {
     dark: dark,
     screen: () => StoryScreen(onListen: () {}),
   );
-  takeLayouts('editorial', light: Editorial.light(), dark: Editorial.dark());
 }

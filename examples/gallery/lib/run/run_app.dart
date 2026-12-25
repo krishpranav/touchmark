@@ -2,7 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'city_map.dart';
-import 'homestretch.dart';
+import '../styles/sporty/sporty.dart';
+import '../styles/style_app.dart';
 import 'live_screen.dart';
 import 'run_data.dart';
 import 'summary_screen.dart';
@@ -19,8 +20,9 @@ class _RunAppState extends State<RunApp> {
   late final Future<CityMap> _map = CityMap.load(rootBundle);
 
   @override
-  Widget build(BuildContext context) => Theme(
-    data: Homestretch.theme,
+  Widget build(BuildContext context) => Dressed(
+    light: Sporty.light(),
+    dark: Sporty.dark(),
     child: FutureBuilder(
       future: _map,
       builder: (context, snapshot) => switch (snapshot) {
@@ -28,17 +30,16 @@ class _RunAppState extends State<RunApp> {
           map: data,
           onFinish: () => Navigator.of(context).pushReplacement(
             MaterialPageRoute<void>(
-              builder: (_) => Theme(
-                data: Homestretch.theme,
+              builder: (_) => Dressed(
+                light: Sporty.light(),
+                dark: Sporty.dark(),
                 child: SummaryScreen(map: data, run: sampleRun),
               ),
             ),
           ),
         ),
         AsyncSnapshot(hasError: true) => const Scaffold(
-          body: Center(
-            child: Text('The map did not load.', style: Homestretch.label),
-          ),
+          body: Center(child: Text('The map did not load.')),
         ),
         _ => const Scaffold(),
       },

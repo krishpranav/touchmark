@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../look/parts.dart' show clockOn;
+import '../look/look.dart';
+import '../styles/sporty/sporty.dart';
 import 'city_map.dart';
-import 'homestretch.dart';
 import 'map_view.dart';
 import 'run_data.dart';
 
@@ -63,53 +65,54 @@ class _LiveScreenState extends State<LiveScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => AnnotatedRegion(
-    value: SystemUiOverlayStyle.dark,
-    child: Scaffold(
-      // Glanced at mid-stride: the figures are already the height of a thumb,
-      // so large text grows the words and leaves the figures alone.
-      body: MediaQuery.withClampedTextScaling(
-        maxScaleFactor: 1.35,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            MapView(
-              map: widget.map,
-              place: _LiveLayout.placeMap,
-              metresRun: _progress.metres,
-            ),
-            SafeArea(
-              minimum: const EdgeInsets.only(bottom: 12),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: Homestretch.margin,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: _Figures(progress: _progress)),
-                    const SizedBox(height: 20),
-                    _Controls(
-                      isRunning: _isRunning,
-                      onToggle: _toggle,
-                      onFinish: widget.onFinish,
-                    ),
-                    const SizedBox(height: 8),
-                    const Center(
-                      child: Text(
-                        'Map © OpenStreetMap contributors',
-                        style: Homestretch.small,
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return AnnotatedRegion(
+      value: clockOn(look.field),
+      child: Scaffold(
+        // Glanced at mid-stride: the figures are already the height of a thumb,
+        // so large text grows the words and leaves the figures alone.
+        body: MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.35,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              MapView(
+                map: widget.map,
+                place: _LiveLayout.placeMap,
+                metresRun: _progress.metres,
+              ),
+              SafeArea(
+                minimum: const EdgeInsets.only(bottom: 12),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: look.margin),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: _Figures(progress: _progress)),
+                      const SizedBox(height: 20),
+                      _Controls(
+                        isRunning: _isRunning,
+                        onToggle: _toggle,
+                        onFinish: widget.onFinish,
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 8),
+                      Center(
+                        child: Text(
+                          'Map © OpenStreetMap contributors',
+                          style: look.label.sized(12),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// The lakes take the right of the screen and the figures the left, on every
@@ -133,11 +136,8 @@ abstract final class _LiveLayout {
   }
 
   /// How much of the width the figures may use.
-  static double figuresWidth(Size screen) =>
-      screen.width -
-      Homestretch.margin * 2 -
-      _edge -
-      _routeWidth * placeMap(screen).scale;
+  static double figuresWidth(Size screen, double margin) =>
+      screen.width - margin * 2 - _edge - _routeWidth * placeMap(screen).scale;
 }
 
 class _Figures extends StatelessWidget {
@@ -147,7 +147,10 @@ class _Figures extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: _LiveLayout.figuresWidth(MediaQuery.sizeOf(context)),
+    width: _LiveLayout.figuresWidth(
+      MediaQuery.sizeOf(context),
+      Look.of(context).margin,
+    ),
     child: LayoutBuilder(
       builder: (context, box) {
         // Everything keeps its proportions on a shorter phone.
@@ -194,28 +197,31 @@ class _Figure extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: Transform.translate(
-            // Digits carry air on their left; the words below them don't.
-            offset: Offset(size * -.02, 0),
-            child: Text(
-              value,
-              style: Homestretch.figure(size),
-              textScaler: TextScaler.noScaling,
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Transform.translate(
+              // Digits carry air on their left; the words below them don't.
+              offset: Offset(size * -.02, 0),
+              child: Text(
+                value,
+                style: Sporty.figure(size),
+                textScaler: TextScaler.noScaling,
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 4),
-        Text(label, style: Homestretch.label),
-      ],
-    ),
-  );
+          const SizedBox(height: 4),
+          Text(label, style: look.body),
+        ],
+      ),
+    );
+  }
 }
 
 class _Controls extends StatelessWidget {
@@ -230,28 +236,31 @@ class _Controls extends StatelessWidget {
   final VoidCallback onFinish;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: FilledButton(
-          onPressed: onToggle,
-          child: Text(isRunning ? 'Pause' : 'Resume'),
-        ),
-      ),
-      // Finishing takes two steps, so a stray thumb can't end a run.
-      if (!isRunning) ...[
-        const SizedBox(width: 10),
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return Row(
+      children: [
         Expanded(
           child: FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: Homestretch.white,
-              foregroundColor: Homestretch.wine,
-            ),
-            onPressed: onFinish,
-            child: const Text('Finish'),
+            onPressed: onToggle,
+            child: Text(isRunning ? 'Pause' : 'Resume'),
           ),
         ),
+        // Finishing takes two steps, so a stray thumb can't end a run.
+        if (!isRunning) ...[
+          const SizedBox(width: 10),
+          Expanded(
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: look.signal,
+                foregroundColor: look.onSignal,
+              ),
+              onPressed: onFinish,
+              child: const Text('Finish'),
+            ),
+          ),
+        ],
       ],
-    ],
-  );
+    );
+  }
 }

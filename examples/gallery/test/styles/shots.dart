@@ -12,6 +12,7 @@ void takeBoth(
   required Look light,
   required Look dark,
   required Widget Function() screen,
+  Future<void> Function(WidgetTester tester)? before,
 }) {
   for (final brightness in Brightness.values.reversed) {
     testWidgets('$name ${brightness.name}', (tester) async {
@@ -20,6 +21,7 @@ void takeBoth(
         '$name-${brightness.name}',
         StyleApp(light: light, dark: dark, home: screen()),
         brightness: brightness,
+        before: before,
       );
     });
   }

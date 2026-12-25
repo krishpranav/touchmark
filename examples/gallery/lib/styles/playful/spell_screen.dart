@@ -174,7 +174,7 @@ class _Tile extends StatelessWidget {
         child: Text(
           letter,
           textScaler: TextScaler.noScaling,
-          style: look.figure.copyWith(fontSize: width * .92, color: look.ink),
+          style: look.figure.sized(width * .92).copyWith(color: look.ink),
         ),
       ),
     );

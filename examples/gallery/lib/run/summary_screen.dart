@@ -1,13 +1,16 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../look/parts.dart' show headlineScaler;
+import '../look/parts.dart' show clockOn, headlineScaler;
+import '../look/look.dart';
+import '../styles/sporty/sporty.dart';
 import 'city_map.dart';
-import 'homestretch.dart';
 import 'map_view.dart';
 import 'run_data.dart';
 
 /// A finished run: the loop, the three figures, and every kilometre.
+///
+/// It is over, so field and ink change places below the map.
 class SummaryScreen extends StatefulWidget {
   const SummaryScreen({super.key, required this.map, required this.run});
 
@@ -29,53 +32,55 @@ class _SummaryScreenState extends State<SummaryScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => AnnotatedRegion(
-    value: SystemUiOverlayStyle.dark,
-    child: Scaffold(
-      backgroundColor: Homestretch.wine,
-      body: Column(
-        children: [
-          Expanded(
-            child: Stack(
-              children: [
-                ListView(
-                  padding: const EdgeInsets.only(bottom: _fade),
-                  children: [
-                    _Banner(map: widget.map),
-                    _Results(run: widget.run),
-                  ],
-                ),
-                const Positioned.fill(top: null, child: _Fade(height: _fade)),
-              ],
-            ),
-          ),
-          SafeArea(
-            top: false,
-            minimum: const EdgeInsets.only(bottom: 16),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                Homestretch.margin,
-                4,
-                Homestretch.margin,
-                0,
-              ),
-              child: FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: Homestretch.pink,
-                  foregroundColor: Homestretch.wine,
-                  disabledBackgroundColor: Homestretch.wineRaised,
-                  disabledForegroundColor: Homestretch.pink,
-                ),
-                onPressed: _isSaved ? null : _save,
-                child: Text(_isSaved ? 'Saved' : 'Save run'),
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return AnnotatedRegion(
+      value: clockOn(look.field),
+      child: Scaffold(
+        backgroundColor: look.ink,
+        body: Column(
+          children: [
+            Expanded(
+              child: Stack(
+                children: [
+                  ListView(
+                    padding: const EdgeInsets.only(bottom: _fade),
+                    children: [
+                      _Banner(map: widget.map),
+                      _Results(run: widget.run),
+                    ],
+                  ),
+                  const Positioned.fill(top: null, child: _Fade(height: _fade)),
+                ],
               ),
             ),
-          ),
-        ],
+            SafeArea(
+              top: false,
+              minimum: const EdgeInsets.only(bottom: 16),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(look.margin, 4, look.margin, 0),
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    minimumSize: Size.fromHeight(look.controlHeight),
+                    backgroundColor: look.field,
+                    foregroundColor: look.ink,
+                    disabledBackgroundColor: _raised(look),
+                    disabledForegroundColor: look.field,
+                  ),
+                  onPressed: _isSaved ? null : _save,
+                  child: Text(_isSaved ? 'Saved' : 'Save run'),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
+
+/// The bar of a kilometre, on the ink that fills this screen.
+Color _raised(Look look) => Color.lerp(look.ink, look.field, .16)!;
 
 /// Lets the list slip away under the button instead of being cut off.
 class _Fade extends StatelessWidget {
@@ -84,18 +89,21 @@ class _Fade extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context) => IgnorePointer(
-    child: Container(
-      height: height,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.bottomCenter,
-          end: Alignment.topCenter,
-          colors: [Homestretch.wine, Homestretch.wine.withValues(alpha: 0)],
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return IgnorePointer(
+      child: Container(
+        height: height,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.bottomCenter,
+            end: Alignment.topCenter,
+            colors: [look.ink, look.ink.withValues(alpha: 0)],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _Results extends StatelessWidget {
@@ -104,30 +112,28 @@ class _Results extends StatelessWidget {
   final Run run;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(
-      Homestretch.margin,
-      24,
-      Homestretch.margin,
-      0,
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Transform.translate(
-          offset: const Offset(-5, 0), // The 6 carries air on its left.
-          child: _Distance(metres: run.metres),
-        ),
-        const SizedBox(height: 22),
-        _Totals(run: run),
-        const SizedBox(height: 22),
-        MediaQuery.withClampedTextScaling(
-          maxScaleFactor: 1.5,
-          child: Splits(run: run),
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(look.margin, 24, look.margin, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Transform.translate(
+            offset: const Offset(-5, 0), // The 6 carries air on its left.
+            child: _Distance(metres: run.metres),
+          ),
+          const SizedBox(height: 22),
+          _Totals(run: run),
+          const SizedBox(height: 22),
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.5,
+            child: Splits(run: run),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _Banner extends StatelessWidget {
@@ -138,31 +144,38 @@ class _Banner extends StatelessWidget {
 
   final CityMap map;
 
-  static MapPlacement _place(Size size) => MapPlacement(
+  static MapPlacement _place(Size size, double margin) => MapPlacement(
     center: Offset(size.width / 2, size.height * .6),
-    scale: (size.width - Homestretch.margin * 2) / _routeLength,
+    scale: (size.width - margin * 2) / _routeLength,
     quarterTurns: -1,
   );
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    image: true,
-    label: 'Map of the run, one loop around the lakes',
-    child: SizedBox(
-      height: _height,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          MapView(map: map, place: _place, routeWidth: 5),
-          const Positioned(
-            right: Homestretch.margin,
-            bottom: 8,
-            child: Text('© OpenStreetMap', style: Homestretch.small),
-          ),
-        ],
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return Semantics(
+      image: true,
+      label: 'Map of the run, one loop around the lakes',
+      child: SizedBox(
+        height: _height,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            MapView(
+              map: map,
+              place: (size) => _place(size, look.margin),
+              routeWidth: 5,
+            ),
+            Positioned(
+              right: look.margin,
+              bottom: 8,
+              child: Text('© OpenStreetMap', style: look.label.sized(12)),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _Distance extends StatelessWidget {
@@ -171,28 +184,31 @@ class _Distance extends StatelessWidget {
   final int metres;
 
   @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: FittedBox(
-      fit: BoxFit.fitWidth,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic,
-        children: [
-          Text(
-            kilometres(metres),
-            style: Homestretch.figure(260, color: Homestretch.pink),
-            textScaler: TextScaler.noScaling,
-          ),
-          const SizedBox(width: 10),
-          Text(
-            'km',
-            style: Homestretch.figure(92, color: Homestretch.pink),
-            textScaler: TextScaler.noScaling,
-          ),
-        ],
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return MergeSemantics(
+      child: FittedBox(
+        fit: BoxFit.fitWidth,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            Text(
+              kilometres(metres),
+              style: Sporty.figure(260).copyWith(color: look.field),
+              textScaler: TextScaler.noScaling,
+            ),
+            const SizedBox(width: 10),
+            Text(
+              'km',
+              style: Sporty.figure(92).copyWith(color: look.field),
+              textScaler: TextScaler.noScaling,
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _Totals extends StatelessWidget {
@@ -220,20 +236,24 @@ class _Total extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          value,
-          style: Homestretch.figure(56, color: Homestretch.white),
-          textScaler: headlineScaler(context),
-        ),
-        const SizedBox(height: 4),
-        Text(label, style: Homestretch.label.copyWith(color: Homestretch.pink)),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            value,
+            style: Sporty.figure(56)
+                .copyWith(color: look.isDark ? look.field : look.signal),
+            textScaler: headlineScaler(context),
+          ),
+          const SizedBox(height: 4),
+          Text(label, style: look.body.copyWith(color: look.field)),
+        ],
+      ),
+    );
+  }
 }
 
 /// One bar per kilometre. Length is speed, counted from zero.
@@ -283,50 +303,47 @@ class _SplitBar extends StatelessWidget {
   final bool isFastest;
 
   @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.baseline,
-      textBaseline: TextBaseline.alphabetic,
-      children: [
-        SizedBox(
-          width: 40 * MediaQuery.textScalerOf(context).scale(1),
-          child: Text(
-            label,
-            style: Homestretch.label.copyWith(color: Homestretch.pink),
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return MergeSemantics(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          SizedBox(
+            width: 40 * MediaQuery.textScalerOf(context).scale(1),
+            child: Text(label, style: look.body.copyWith(color: look.field)),
           ),
-        ),
-        Expanded(
-          child: FractionallySizedBox(
-            alignment: Alignment.centerLeft,
-            widthFactor: share,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: isFastest ? Homestretch.pink : Homestretch.wineRaised,
-                borderRadius: const BorderRadius.all(Radius.circular(5)),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 5.5, 12, 5.5),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: [
-                    Text(
-                      clock(pace),
-                      style: Homestretch.figure(
-                        27,
-                        color: isFastest ? Homestretch.wine : Homestretch.pink,
+          Expanded(
+            child: FractionallySizedBox(
+              alignment: Alignment.centerLeft,
+              widthFactor: share,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: isFastest ? look.field : _raised(look),
+                  borderRadius: const BorderRadius.all(Radius.circular(5)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 5.5, 12, 5.5),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Text(
+                        clock(pace),
+                        style: Sporty.figure(27)
+                            .copyWith(color: isFastest ? look.ink : look.field),
                       ),
-                    ),
-                    const Spacer(),
-                    if (isFastest)
-                      const Text('Fastest', style: Homestretch.label),
-                  ],
+                      const Spacer(),
+                      if (isFastest) Text('Fastest', style: look.body),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }

@@ -28,7 +28,7 @@ void main() {
         .map((copy) => File(copy.path.replaceFirst('$skill/', 'lib/')));
 
     expect(files, isNotEmpty);
-    expect(styles, hasLength(6));
+    expect(styles, hasLength(16));
     for (final file in [...files, ...styles]) {
       final copy = file.path.replaceFirst('lib/', '$skill/');
       expect(

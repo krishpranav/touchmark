@@ -2,7 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../look/parts.dart' show headlineScaler;
-import 'daybreak.dart';
+import '../look/look.dart';
+import '../styles/atmospheric/atmospheric.dart';
 import 'fill_or_scroll.dart';
 import 'night.dart';
 import 'stage_chart.dart';
@@ -48,6 +49,7 @@ class _MorningScreenState extends State<MorningScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final look = Look.of(context);
     final night = widget.nights[_index];
     final selected = _selected;
     return AnnotatedRegion(
@@ -66,9 +68,7 @@ class _MorningScreenState extends State<MorningScreen> {
               child: SafeArea(
                 minimum: const EdgeInsets.only(bottom: 16),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Daybreak.margin,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: look.margin),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -82,7 +82,7 @@ class _MorningScreenState extends State<MorningScreen> {
                       const SizedBox(height: 14),
                       Text(
                         comparedWithUsual(night.asleep, widget.usual),
-                        style: Daybreak.body,
+                        style: look.body,
                       ),
                       const SizedBox(height: 36),
                       const Spacer(),
@@ -96,7 +96,7 @@ class _MorningScreenState extends State<MorningScreen> {
                         selected == null
                             ? wakingsOf(night)
                             : describePhase(selected),
-                        style: Daybreak.body,
+                        style: look.body,
                       ),
                       const SizedBox(height: 26),
                       FilledButton(
@@ -127,31 +127,34 @@ class _NightPicker extends StatelessWidget {
   final VoidCallback? onLater;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: Text(
-          title,
-          style: Daybreak.title,
-          textScaler: headlineScaler(context),
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            title,
+            style: look.title,
+            textScaler: headlineScaler(context),
+          ),
         ),
-      ),
-      IconButton(
-        tooltip: 'Night before',
-        onPressed: onEarlier,
-        icon: const Icon(Icons.chevron_left_rounded, size: 30),
-      ),
-      // Sets the chevron itself on the margin, not its touch area.
-      Transform.translate(
-        offset: const Offset(10, 0),
-        child: IconButton(
-          tooltip: 'Night after',
-          onPressed: onLater,
-          icon: const Icon(Icons.chevron_right_rounded, size: 30),
+        IconButton(
+          tooltip: 'Night before',
+          onPressed: onEarlier,
+          icon: const Icon(Icons.chevron_left_rounded, size: 30),
         ),
-      ),
-    ],
-  );
+        // Sets the chevron itself on the margin, not its touch area.
+        Transform.translate(
+          offset: const Offset(10, 0),
+          child: IconButton(
+            tooltip: 'Night after',
+            onPressed: onLater,
+            icon: const Icon(Icons.chevron_right_rounded, size: 30),
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 /// "7 h 20 min" across the sky: tall numerals, small units.
@@ -164,37 +167,40 @@ class TimeAsleep extends StatelessWidget {
   final Duration asleep;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: '${length(asleep)} asleep',
-    excludeSemantics: true,
-    child: FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: Alignment.centerLeft,
-      child: Text.rich(
-        TextSpan(
-          children: [
-            _part('${asleep.inHours}', _numeral),
-            _part(' h  ', _unit),
-            _part('${asleep.inMinutes % 60}', _numeral),
-            _part(' min', _unit),
-          ],
-        ),
-        maxLines: 1,
-        softWrap: false,
-        textScaler: TextScaler.noScaling,
-        strutStyle: const StrutStyle(
-          fontSize: _numeral,
-          height: .8,
-          forceStrutHeight: true,
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return Semantics(
+      label: '${length(asleep)} asleep',
+      excludeSemantics: true,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text.rich(
+          TextSpan(
+            children: [
+              _part('${asleep.inHours}', _numeral, look),
+              _part(' h  ', _unit, look),
+              _part('${asleep.inMinutes % 60}', _numeral, look),
+              _part(' min', _unit, look),
+            ],
+          ),
+          maxLines: 1,
+          softWrap: false,
+          textScaler: TextScaler.noScaling,
+          strutStyle: const StrutStyle(
+            fontSize: _numeral,
+            height: .8,
+            forceStrutHeight: true,
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 
-  static TextSpan _part(String text, double size) => TextSpan(
+  static TextSpan _part(String text, double size, Look look) => TextSpan(
     text: text,
     style: size == _numeral
-        ? Daybreak.figure(size)
-        : Daybreak.title.copyWith(fontSize: size, fontWeight: FontWeight.w500),
+        ? Atmospheric.figure(size)
+        : look.title.sized(size).copyWith(fontWeight: FontWeight.w500),
   );
 }
