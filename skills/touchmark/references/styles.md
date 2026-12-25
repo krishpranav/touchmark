@@ -44,7 +44,7 @@ The first set of each is the one in the picture, so take another, or write one: 
 
 **Minimalist** is not a screen with little on it. It is one thing done at full size.
 - The names or the figure are 44 pt and up, all in one weight. What is chosen is black, the others are grey: no boxes, no ticks.
-- One photograph, cut out, standing on the button or the edge. It is the only color.
+- One photograph, cut out, standing on the button or the edge. It is the only color. Behind, Beside and Ground suit it best. In Bands and Pages, leave clear space around every picture, so none touches the next.
 - White space lies in one place, between the words and the thing. Not a little everywhere.
 - Never: hairline type, grey on grey, a card.
 
