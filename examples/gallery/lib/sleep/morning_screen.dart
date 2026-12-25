@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../text_size.dart';
+import '../look/parts.dart' show headlineScaler;
 import 'daybreak.dart';
 import 'fill_or_scroll.dart';
 import 'night.dart';

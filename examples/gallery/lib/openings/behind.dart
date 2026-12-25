@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'parts.dart';
+import '../look/look.dart';
+import '../look/parts.dart';
 
 /// Behind: a figure as wide as the screen, with the thing standing in front.
 ///
@@ -10,26 +11,15 @@ class Behind extends StatelessWidget {
 
   final VoidCallback onAdd;
 
-  static const _field = Color(0xFFEB3F16);
-  static const _figure = Color(0xFFFFEDE3);
-  static const _ink = Color(0xFF250802);
-  static const _shadow = Color(0x99861F06);
   static const _stage = .6; // of the screen's height
 
   @override
   Widget build(BuildContext context) {
+    final look = Look.of(context);
     final size = MediaQuery.sizeOf(context);
     final height = size.height * _stage;
     return Field(
-      color: _field,
-      action: PinnedAction(
-        'Put in basket',
-        field: _field,
-        fill: _ink,
-        ink: Colors.white,
-        style: _words(19, FontWeight.w800),
-        onPressed: onAdd,
-      ),
+      action: PinnedAction('Put in basket', onPressed: onAdd),
       children: [
         const SizedBox(height: 8),
         SizedBox(
@@ -37,31 +27,23 @@ class Behind extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              const Positioned(
+              Positioned(
                 left: 14,
                 right: 14,
                 top: 0,
                 child: Poster(
                   '£340',
                   label: '340 pounds',
-                  style: TextStyle(
-                    fontFamily: 'BigShoulders',
-                    fontWeight: FontWeight.w800,
-                    fontSize: 200,
-                    height: .86,
-                    letterSpacing: -4,
-                    color: _figure,
-                  ),
+                  style: look.figure.copyWith(color: look.signal),
                 ),
               ),
               Positioned(
                 left: size.width * .1,
                 right: size.width * .02,
                 bottom: 0,
-                height: height * .74,
+                height: height * .79, // Tall enough to stand before the figure.
                 child: const Cutout(
                   AssetImage('assets/objects/shell_chair.webp'),
-                  shadow: _shadow,
                   label: 'Black shell chair with thin legs',
                 ),
               ),
@@ -69,19 +51,19 @@ class Behind extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 26, 20, 20),
+          padding: EdgeInsets.fromLTRB(look.margin, 26, look.margin, 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 'Shell chair',
                 textScaler: headlineScaler(context),
-                style: _words(44, FontWeight.w800),
+                style: look.headline.copyWith(color: look.ink),
               ),
               const SizedBox(height: 6),
-              Text(
+              Balanced(
                 'Seat 44 cm high, wipes clean. Two left, with you on Friday.',
-                style: _words(17, FontWeight.w500),
+                style: look.body.copyWith(color: look.ink),
               ),
             ],
           ),
@@ -89,13 +71,4 @@ class Behind extends StatelessWidget {
       ],
     );
   }
-
-  static TextStyle _words(double size, FontWeight weight) => TextStyle(
-    fontFamily: 'RethinkSans',
-    fontSize: size,
-    fontWeight: weight,
-    height: size > 28 ? 1.05 : 1.35,
-    letterSpacing: size > 28 ? -.6 : 0,
-    color: _ink,
-  );
 }

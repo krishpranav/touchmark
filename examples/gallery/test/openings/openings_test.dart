@@ -5,24 +5,36 @@ import 'package:material_ui/material_ui.dart';
 import 'package:touchmark_gallery/openings/bands.dart';
 import 'package:touchmark_gallery/openings/behind.dart';
 import 'package:touchmark_gallery/openings/beside.dart';
+import 'package:touchmark_gallery/openings/dress.dart';
 import 'package:touchmark_gallery/openings/ground.dart';
 import 'package:touchmark_gallery/openings/pages.dart';
 import 'package:touchmark_gallery/openings/wall.dart';
+import 'package:touchmark_gallery/styles/style_app.dart';
 
 import '../phone_view.dart';
 
 void main() {
-  test('the skill carries the same openings as the gallery', () {
-    const skill = '../../skills/touchmark/references/flutter/openings';
-    final files = Directory('lib/openings').listSync().whereType<File>();
+  test('the skill carries the same code as the gallery', () {
+    const skill = '../../skills/touchmark/references/flutter';
+    // The dress stays here, so that nobody copies its colors.
+    final files = [
+      for (final folder in ['look', 'openings'])
+        ...Directory('lib/$folder').listSync().whereType<File>(),
+    ].where((file) => !file.path.endsWith('dress.dart'));
+
+    final styles = Directory('$skill/styles')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .map((copy) => File(copy.path.replaceFirst('$skill/', 'lib/')));
 
     expect(files, isNotEmpty);
-    for (final file in files) {
-      final name = file.uri.pathSegments.last;
+    expect(styles, hasLength(6));
+    for (final file in [...files, ...styles]) {
+      final copy = file.path.replaceFirst('lib/', '$skill/');
       expect(
-        File('$skill/$name').readAsStringSync(),
+        File(copy).readAsStringSync(),
         file.readAsStringSync(),
-        reason: '$name differs; copy it from lib/openings',
+        reason: '$copy differs; copy it from ${file.path}',
       );
     }
   });
@@ -37,7 +49,7 @@ void main() {
   ]) {
     testWidgets('"$label" does something', (tester) async {
       var taps = 0;
-      await openOnPhone(tester, screen(() => taps++));
+      await openOnPhone(tester, _dressed(screen(() => taps++)));
 
       await tester.tap(find.text(label));
 
@@ -47,7 +59,7 @@ void main() {
 
   testWidgets('swiping to the next cake orders that one', (tester) async {
     final ordered = <String>[];
-    await openOnPhone(tester, Pages(onOrder: ordered.add));
+    await openOnPhone(tester, _dressed(Pages(onOrder: ordered.add)));
 
     await tester.fling(find.byType(PageView), const Offset(-300, 0), 1200);
     await tester.pumpAndSettle();
@@ -56,3 +68,6 @@ void main() {
     expect(ordered, ['Dark chocolate']);
   });
 }
+
+Widget _dressed(Widget screen) =>
+    StyleApp(light: Dress.pages, dark: Dress.pages, home: screen);

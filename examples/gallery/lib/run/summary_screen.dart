@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../text_size.dart';
+import '../look/parts.dart' show headlineScaler;
 import 'city_map.dart';
 import 'homestretch.dart';
 import 'map_view.dart';
@@ -114,7 +114,10 @@ class _Results extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Distance(metres: run.metres),
+        Transform.translate(
+          offset: const Offset(-5, 0), // The 6 carries air on its left.
+          child: _Distance(metres: run.metres),
+        ),
         const SizedBox(height: 22),
         _Totals(run: run),
         const SizedBox(height: 22),
@@ -282,6 +285,8 @@ class _SplitBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MergeSemantics(
     child: Row(
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      textBaseline: TextBaseline.alphabetic,
       children: [
         SizedBox(
           width: 40 * MediaQuery.textScalerOf(context).scale(1),
@@ -302,6 +307,8 @@ class _SplitBar extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(12, 5.5, 12, 5.5),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
                   children: [
                     Text(
                       clock(pace),
