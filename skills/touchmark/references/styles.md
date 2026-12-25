@@ -4,13 +4,15 @@ A style is what a screen is made of: its colors, typefaces, corners, lines and v
 
 **The person can name one.** When a request contains one of these words, "a retro burger menu", that is the style. Take it and don't argue. The word means the style even when it could mean something else: a "swiss bike rental" is set in the Swiss style, wherever it rents its bikes. When no style is named, take the one that suits the subject, say so in one line, and name the next best, so they can ask for it instead.
 
+**Choose by the world, not by the kind of data.** What do these people hold in their hands? A singer holds a score, a gardener a seed packet, a sailor a chart, a cyclist a race number. Take the style that lies closest to that, and let it show in the words and the big thing too. Times and places alone don't make an app Swiss: a choir's rehearsal is not a departure, and a bowling night isn't either.
+
 Open [`styles.jpg`](styles.jpg) before you choose. Then open the picture of the one you take, `styles/<name>.jpg`: two of its screens by day and by night, at the level yours should reach.
 
 | Say | It is | Takes well to | Not for |
 | --- | --- | --- | --- |
 | **minimalist** | white or black, one typeface in one weight, one thing photographed | timers, one-purpose tools, premium goods, habits | screens with many kinds of things |
 | **editorial** | colored paper, a tall narrow serif, one photograph as wide as the phone, text set to be read | news, stories, travel, recipes, journals | anything done in a hurry |
-| **swiss** | one flat red, white grotesque type, a strict grid, photographs printed in the field's color | timetables, events, museums, architecture, status boards | comfort, children |
+| **swiss** | one flat red, white grotesque type, a strict grid, photographs printed in the field's color | stations, museums, architecture, status boards | comfort, children, clubs and hobbies that happen to have a schedule |
 | **luxury** | pale stone and its darkest shade, light Roman letters in the middle, one precious thing larger than the phone | jewelry, watches, art, hotels, perfume, private service | bargains, long lists |
 | **soft** | a warm field, round letters, one large rounded sheet | pets, care, sleep, family, gentle habits | alarms, trading, sport |
 | **playful** | bright fields, soft fat letters, photographs cut out like stickers | children, learning, games, parties | money, health, bad news |
@@ -27,7 +29,13 @@ Two words at once: the second one names the color set or the mood, not a second 
 
 ## In Flutter
 
-The code is in [`flutter/styles/`](flutter/styles/), one file per style, and rests on `look.dart` and `parts.dart` in [`flutter/look/`](flutter/look/). Copy the file and that folder, keep `look/` and `styles/<name>/`, and the whole app is dressed:
+The code is in [`flutter/styles/`](flutter/styles/), one file per style, and rests on `look.dart` and `parts.dart` in [`flutter/look/`](flutter/look/). One command copies the style, that folder and the pictures into the project, and fetches the fonts:
+
+```sh
+dart <skill folder>/scripts/flutter/bin/start.dart --style minimalist floor_lamp
+```
+
+Then the whole app is dressed:
 
 ```dart
 MaterialApp(
@@ -39,7 +47,7 @@ MaterialApp(
 
 That sets Flutter's own buttons, fields, switches, tabs, sheets and rows. In a screen, `Look.of(context)` has the rest: `field`, `ink`, `soft`, `line`, `signal`, and the five sizes of type, `figure`, `headline`, `title`, `body` and `label`. Write no color and no font size in a screen.
 
-| Style | Fonts to fetch with `fonts.dart` | Color sets |
+| Style | Fonts it brings | Color sets |
 | --- | --- | --- |
 | minimalist | `"Host Grotesk" 400,500` | `black`, `blue`, `pine` |
 | editorial | `"Libre Caslon Condensed" 500` and `Newsreader 400,600` | `pink`, `sky`, `lime` |

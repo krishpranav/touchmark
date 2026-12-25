@@ -202,6 +202,53 @@ void main() {
     });
   });
 
+  group('capitals', () {
+    testWidgets('finds a label that shouts', (t) async {
+      final label = _column([_text('KIRK LANE SINGERS')]);
+      expect(await rules(t, label), {'capitals'});
+    });
+
+    testWidgets('accepts short names, codes and large type', (t) async {
+      final codes = _column([
+        _text('REM'),
+        _text('BA 2490 to LHR'),
+        _text('LUX', size: 48),
+      ]);
+      expect(await rules(t, codes), isNot(contains('capitals')));
+    });
+  });
+
+  group('margin', () {
+    Widget at(double? left, String text, {double size = 17, double? right}) =>
+        Stack(
+          children: [
+            Positioned(
+              left: left,
+              top: 80,
+              right: right,
+              child: _text(text, size: size),
+            ),
+          ],
+        );
+
+    testWidgets('finds words that touch the side of the screen', (t) async {
+      expect(await rules(t, at(0, 'Firing 2, shelf B')), {'margin'});
+      expect(await rules(t, at(4, 'Fri 10:00', size: 60)), {'margin'});
+    });
+
+    testWidgets('finds words that run up to the other side', (t) async {
+      expect(await rules(t, at(null, 'See all', right: 3)), {'margin'});
+    });
+
+    testWidgets('accepts words with room beside them', (t) async {
+      expect(await rules(t, at(20, 'Firing 2, shelf B')), isEmpty);
+    });
+
+    testWidgets('accepts a figure that runs off the screen', (t) async {
+      expect(await rules(t, at(-60, '48', size: 300)), isEmpty);
+    });
+  });
+
   group('covered text', () {
     Widget under(Color cover, {double top = 24}) => Stack(
           children: [
@@ -239,6 +286,30 @@ void main() {
             ),
           ),
           const SizedBox(height: 60, child: ColoredBox(color: _ink)),
+        ],
+      );
+      expect(await rules(t, screen), isNot(contains('covered-text')));
+    });
+
+    testWidgets('looks at the words, not at the space that ends a row',
+        (t) async {
+      const row = 'Parked at 09:55, so far.';
+      final words = _text('$row $row') as Text;
+      final painter = TextPainter(
+        text: TextSpan(text: row, style: words.style),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      addTearDown(painter.dispose);
+      final screen = Stack(
+        children: [
+          const Positioned.fill(child: ColoredBox(color: _paper)),
+          Positioned(
+            left: 24,
+            top: 80,
+            // As narrow as its words: the space after them hangs out.
+            width: painter.width + 1,
+            child: words,
+          ),
         ],
       );
       expect(await rules(t, screen), isNot(contains('covered-text')));
@@ -449,5 +520,36 @@ void main() {
       report.findings.map((finding) => finding.detail),
       contains(contains('an edge runs behind')),
     );
+  });
+
+  group('a poster', () {
+    Widget wide(String text) => SizedBox(
+          width: 345,
+          child: FittedBox(fit: BoxFit.fitWidth, child: _text(text, size: 80)),
+        );
+
+    testWidgets('is three lines that are all as wide as the screen',
+        (tester) async {
+      final found = await rules(
+        tester,
+        _column([wide('Thu 7 May'), wide('19:30'), wide('Town Hall')]),
+      );
+
+      expect(found, contains('poster'));
+    });
+
+    testWidgets('is not one wide line with ordinary type below it',
+        (tester) async {
+      final found = await rules(
+        tester,
+        _column([
+          wide('19:30'),
+          _text('Thursday 7 May', size: 28),
+          _text('Town Hall, side door', size: 20),
+        ]),
+      );
+
+      expect(found, isNot(contains('poster')));
+    });
   });
 }

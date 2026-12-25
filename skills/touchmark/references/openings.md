@@ -1,6 +1,6 @@
 # Openings
 
-An opening is how the big thing sits on the first screen. **Open [`openings.jpg`](openings.jpg) with your eyes, not this table,** and take the one that suits what you have to show. They are the level to reach. Each wears a field, an ink and a typeface of its own there, and works in every one of the [styles](styles.md) too.
+An opening is how the big thing sits on the first screen. **Open [`openings.jpg`](openings.jpg) with your eyes, not this table,** and take the one that suits what you have to show. They are the level to reach in looks. They say little, so that you see how the thing sits: your screen answers every question people come with, as [`design.md`](design.md) asks. Each wears a field, an ink and a typeface of its own there, and works in every one of the [styles](styles.md) too.
 
 | Opening | What it does | Takes well to | Needs |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ An opening is how the big thing sits on the first screen. **Open [`openings.jpg`
 | **Ground** | two fields meet, and the thing stands where they do | something in use now: parked, rented, growing, playing | a cut-out that can stand |
 | **Pages** | one thing to a page, the next one in sight | choosing one of a few by looking | two or more cut-outs |
 | **Window** | a photograph of the place from edge to edge, words where it is calm | weather, travel, rest, a time of day | a photograph with a quiet part |
-| **Wall** | three or four facts, each as wide as the screen | times, seats, scores, words: nothing to photograph | short facts |
+| **Wall** | one fact as wide as the screen, the others around it in ordinary type | times, seats, scores, words: nothing to photograph | one short fact that comes first, and three or more that help to act on it |
 | **Counter** | the thing larger than the screen, running off its side, names beside it | food, shops, anything sold by its looks | a cut-out seen from above |
 | **Route** | a map fills the screen, the figures stand on it | runs, rides, deliveries, journeys | real map data |
 
@@ -36,7 +36,7 @@ In Flutter, each has working code to start from: `behind.dart`, `bands.dart`, `b
 - **Ground:** the thing really stands: its feet or wheels are a little below the line.
 - **Pages:** the next one shows at the edge, or nobody knows there is one.
 - **Window:** words only where the photograph is calm. If there is no such place, take another photograph, not a dark veil.
-- **Wall:** four lines at most, and the one people came for has its own color.
+- **Wall:** one line at that size, never two, or it is a poster. Above it what it is, below it the facts with their names, then rows of what happens when, each with a detail that helps.
 - **All:** what scrolls stops below the clock.
 
 **Counter, in measures.** The first thing is as wide as the phone and starts at 15% of the width, so it runs off the right side; its name stands above it from margin to margin. The others are two thirds as wide with a quarter off the side, words on the left. On its own screen the thing is 1.4 times the width and leaves by three sides. Two shadows, both a dark shade of the field: one wide and soft, one tight. Bold is made for it.

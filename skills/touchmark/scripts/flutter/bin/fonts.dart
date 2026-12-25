@@ -38,20 +38,17 @@ Future<void> main(List<String> arguments) async {
   final client = HttpClient();
   try {
     final weights = weightsOf(weightList);
-    await Directory(folder).create(recursive: true);
-    for (final weight in weights) {
-      final css =
-          await _fetch(client, cssUri(family, weight, latin + rest.join()));
-      final font = await _fetch(client, fontUri(utf8.decode(css)));
-      final file = File('$folder/${fileName(family, weight)}');
-      await file.writeAsBytes(font);
-      stdout.writeln('${file.path}, ${font.length ~/ 1024} KB');
-    }
+    final lines = await download(
+      client,
+      family,
+      weights,
+      folder,
+      letters: latin + rest.join(),
+    );
+    lines.forEach(stdout.writeln);
     stdout
       ..writeln('\nAdd this under "flutter:" in pubspec.yaml:\n')
-      ..write(pubspecEntry(family, weights, folder))
-      ..writeln();
-    await _saveLicense(client, family, folder);
+      ..write(pubspecEntry({family: weights}, folder));
   } on FormatException catch (error) {
     stderr.writeln(error.message);
     exitCode = _failed;
@@ -69,9 +66,30 @@ Future<void> main(List<String> arguments) async {
   }
 }
 
+/// Saves the [weights] of [family] and its license in [folder], and says what
+/// it saved.
+Future<List<String>> download(
+  HttpClient client,
+  String family,
+  List<int> weights,
+  String folder, {
+  String? letters,
+}) async {
+  await Directory(folder).create(recursive: true);
+  final saved = <String>[];
+  for (final weight in weights) {
+    final css = await _fetch(client, cssUri(family, weight, letters ?? latin));
+    final font = await _fetch(client, fontUri(utf8.decode(css)));
+    final file = File('$folder/${fileName(family, weight)}');
+    await file.writeAsBytes(font);
+    saved.add('${file.path}, ${font.length ~/ 1024} KB');
+  }
+  return [...saved, await _saveLicense(client, family, folder)];
+}
+
 /// The fonts work without their license file, but may not be shipped without
 /// it, so a missing one is reported and does not undo the download.
-Future<void> _saveLicense(
+Future<String> _saveLicense(
   HttpClient client,
   String family,
   String folder,
@@ -79,19 +97,20 @@ Future<void> _saveLicense(
   for (final uri in licenseUris(family)) {
     try {
       final text = await _fetch(client, uri);
-      final file = File('$folder/${uri.pathSegments.last}');
+      // Two families in one folder must not share a file name.
+      final file = File(
+        '$folder/${_familyName(family)}-${uri.pathSegments.last}',
+      );
       await file.writeAsBytes(text);
-      stdout.writeln('The license is in ${file.path}. Ship it with the app.');
-      return;
+      return 'The license is in ${file.path}. Ship it with the app.';
     } on IOException {
       continue; // Each family is under one of the three.
     } on TimeoutException {
       break;
     }
   }
-  stderr.writeln(
-    'No license file found. Add the one from fonts.google.com before shipping.',
-  );
+  return 'No license file found for $family. Add the one from '
+      'fonts.google.com before shipping.';
 }
 
 List<Uri> licenseUris(String family) {
@@ -137,13 +156,16 @@ String _familyName(String family) => family.replaceAll(' ', '');
 String fileName(String family, int weight) =>
     '${_familyName(family)}-$weight.ttf';
 
-String pubspecEntry(String family, List<int> weights, String folder) => [
+/// What to add to `pubspec.yaml` for [families] and their weights.
+String pubspecEntry(Map<String, List<int>> families, String folder) => [
       '  fonts:',
-      '    - family: ${_familyName(family)}',
-      '      fonts:',
-      for (final weight in weights) ...[
-        '        - asset: $folder/${fileName(family, weight)}',
-        '          weight: $weight',
+      for (final MapEntry(key: family, value: weights) in families.entries) ...[
+        '    - family: ${_familyName(family)}',
+        '      fonts:',
+        for (final weight in weights) ...[
+          '        - asset: $folder/${fileName(family, weight)}',
+          '          weight: $weight',
+        ],
       ],
       '',
     ].join('\n');

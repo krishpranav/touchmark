@@ -200,6 +200,53 @@ void main() {
     expect(rules, containsAll(['touch-target', 'control-name', 'contrast']));
   });
 
+  testWidgets('forgives rows that fade at the end of a list', (tester) async {
+    Widget list({required int rows, Color color = _ink}) => SizedBox(
+          height: 300,
+          child: Stack(
+            children: [
+              ListView(
+                children: [
+                  for (var row = 0; row < rows; row++)
+                    SizedBox(
+                        height: 25, child: _text('Row $row', color: color)),
+                ],
+              ),
+              const Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: 40,
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0x00DFE8EB), _paper],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+    Future<Set<String>> faintIn(Widget child) async => {
+          for (final finding
+              in (await render(tester, (_) => _app(child))).findings)
+            if (finding.rule == 'contrast') finding.condition,
+        };
+
+    // Scrolled to the end nothing follows, so there the fade is in the way.
+    expect(await faintIn(list(rows: 40)), {'light-end'});
+    expect(await faintIn(list(rows: 12)), contains('light'));
+    expect(
+      await faintIn(list(rows: 40, color: const Color(0xFFB9C4C8))),
+      contains('light'),
+    );
+  });
+
   testWidgets('reports words that vanish without an ellipsis', (tester) async {
     Widget line(TextOverflow overflow) => SizedBox(
           width: 80,

@@ -18,6 +18,8 @@ Use a row to fill your lists of questions and real things, not as a list of feat
 | Shopping | does it suit me, what does it cost, is it there in my size | the product in use | delivery and returns before paying |
 | Chat | who wrote, what did they say | the words | sent, delivered and failed look different |
 | Tasks, calendar | what now, what next, what is late | the next thing, in its own words | done is one tap and can be undone |
+| Clubs, choirs, teams | when and where is the next one, how long until then, what do I bring or prepare, who is coming, do they know about me | what they come together for: the score, the ball, the book, and the next time | their own answer, with the way to change it; who to tell when late |
+| Sharing, lending, booking | when is it mine, is it free now, how long do I have, who has it before and after me | the thing that is shared, or the time that is mine | mine, taken and free look different without color; giving a slot back is as easy as taking it |
 | Learning | what do I do today, did I get it right | the word, the problem or the picture | show the right answer, not only that it was wrong |
 | Kids | what can I do here | the character or the toy, as a photo | few words, 60 pt targets, no purchases within reach |
 | Health, medicine | what do I take now, did I take it | the medicine and the time | confirm and undo; never diagnose; plain about limits |

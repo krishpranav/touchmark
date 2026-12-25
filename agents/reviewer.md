@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Judges rendered mobile screens from their pictures alone. Used by Touchmark once a screen has been built and rendered. Give it the paths of the pictures, one line on what the app is for, and the path of Touchmark's review.md.
+description: Judges rendered mobile screens from their pictures alone. Used by Touchmark once a screen has been built and rendered. Give it the paths of the pictures, one line on what the app is for, the questions people open the screen with, and the path of Touchmark's review.md.
 tools: Read
 model: sonnet
 effort: low

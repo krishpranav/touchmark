@@ -39,6 +39,18 @@ class Ground extends StatelessWidget {
             children: [
               Positioned.fill(child: ColoredBox(color: air)),
               Positioned(
+                left: size.width * .06,
+                width: size.width * 1.16,
+                bottom: -_sink,
+                child: Cutout(
+                  const AssetImage('assets/objects/yellow_car.webp'),
+                  shadow: shadeOf(floor),
+                  fall: 8,
+                  blur: 12,
+                  label: 'Yellow car from the fifties',
+                ),
+              ),
+              Positioned(
                 left: look.margin,
                 right: look.margin,
                 top: 6,
@@ -57,19 +69,15 @@ class Ground extends StatelessWidget {
                       textScaler: headlineScaler(context),
                       style: look.title.copyWith(color: look.ink),
                     ),
+                    if (!isTextLarge(context)) ...[
+                      const SizedBox(height: 12),
+                      Balanced(
+                        'Parked at 09:55, £4.20 so far. '
+                        'Three hours are the most here.',
+                        style: look.body.copyWith(color: look.ink),
+                      ),
+                    ],
                   ],
-                ),
-              ),
-              Positioned(
-                left: size.width * .06,
-                width: size.width * 1.16,
-                bottom: -_sink,
-                child: Cutout(
-                  const AssetImage('assets/objects/yellow_car.webp'),
-                  shadow: shadeOf(floor),
-                  fall: 8,
-                  blur: 12,
-                  label: 'Yellow car from the fifties',
                 ),
               ),
             ],

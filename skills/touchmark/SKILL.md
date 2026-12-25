@@ -4,7 +4,7 @@ description: "Design skill for mobile app screens that look made, not generated.
 license: MIT
 metadata:
   author: krishpranav
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Touchmark
@@ -12,6 +12,20 @@ metadata:
 Makes the mobile screens a coding assistant builds look made, not generated. Each one shows **one real thing, big, in a layout people already know, in one confident look.** Navigation and controls stay native to the platform, and the UI code is held to the same bar as the pixels.
 
 Paths below start at this skill's folder.
+
+## What people can ask for
+
+| They say | It does | Follow |
+| --- | --- | --- |
+| `flutter <what for>` | builds a screen | the Build flow below |
+| `flutter-design <the app>` | shows three looks, lets the person choose, and sets up the one they take | [`references/looks.md`](references/looks.md) |
+| `flutter-redesign <file>` | gives a screen that exists a new look and layout, and keeps everything it can do | [`references/redesign.md`](references/redesign.md) |
+| `flutter-audit <file>` | lists what is wrong with a screen, worst first, and changes nothing | the last part of [`references/redesign.md`](references/redesign.md) |
+| `flutter-preview <file>` | renders a screen in every condition and shows it | "Look at it" in [`references/flutter/build.md`](references/flutter/build.md) |
+
+As a Claude Code plugin these are commands: `/touchmark:flutter-design`. Everywhere else they are the same words after the skill's name, and plain sentences do too: "redesign the cart with Touchmark". Without a file or a purpose, ask for it and give two examples. If the project uses another framework than the one named, say so in one line and go on with the right one.
+
+## Where to look
 
 | Framework | Guide | Looks at its own screen with |
 | --- | --- | --- |
@@ -29,7 +43,7 @@ Paths below start at this skill's folder.
 | [`references/pictures.md`](references/pictures.md) | when you use a picture, need another one, or need a map |
 | [`references/review.md`](references/review.md) | once the screen has been rendered |
 
-There is no linter. Never claim that a check ran when it didn't.
+For Flutter, `scripts/flutter/` has tools that measure a rendered screen and read its code. For the other frameworks nothing checks itself. Never claim that a check ran when it didn't.
 
 ## Build flow
 
@@ -37,6 +51,7 @@ There is no linter. Never claim that a check ran when it didn't.
 2. **Settle the facts.** Who uses this screen, what they came to do, what real content it shows. If the request answers that, or says to go ahead, state your reading in one line and continue. Otherwise ask once, in one message. Never infer a fact such as a review, a price or a count of users.
 3. **Find the design** with [`references/design.md`](references/design.md). **Open two pictures and look at them:** `references/openings.jpg` is the level to reach, `library/objects.jpg` is what you have to reach it with. Reading about them is not enough. Then write this to the user, before the first line of code:
 
+   > **They want to know:** three to five questions, the most urgent first, each with the exact words that answer it on the first screen
    > **Shown big:** the one real thing, with the name of its picture
    > **Opening:** which one, and what changes in it for this app
    > **Style:** the one that was asked for, or the one that suits, with its color set; and one other that would suit too
@@ -46,10 +61,8 @@ There is no linter. Never claim that a check ran when it didn't.
 5. **Settle the style once per app.** Reuse the project's design system. If there is none, take the style the person named, or choose one from [`references/styles.md`](references/styles.md). Screens in one app must match.
 6. **Build** with the framework's guide, in the project's own architecture and file conventions.
 7. **Look at it.** Render the screen, look, write down everything that is wrong, fix it all, and render again. The first render is never the one to ship.
-8. **Have it judged** by someone who sees only the pictures, as [`references/review.md`](references/review.md) describes. Fix what comes back, render once more and look at it.
+8. **Have it judged** by someone who sees only the pictures, as [`references/review.md`](references/review.md) describes. Fix what comes back, render once more and look at it. This step is part of the work, also when every check passes.
 9. **Report** what you built, what you checked, what you could not check, what is sample data, and which pictures need a credit or are placeholders.
-
-**Redesign** keeps every action, field, route, handler and analytics event; list them before you start and confirm them at the end. **Audit** reports findings with file and line, most serious first, and changes nothing.
 
 ## The Floor
 
@@ -84,6 +97,7 @@ APIs change. When the project's version is unclear, check its lockfile or build 
 These are the defaults that make a screen read as generated. Use one only for a reason specific to this app, and tell the user the reason.
 
 - **The poster with nothing on it:** a flat color, a large number, thin lines, one wide button. It is tidy and forgettable. Show the thing.
+- **The front page:** several lines of giant type and no more facts than fit in them. It looks bold and answers nothing.
 - **Nothing real on the screen:** a gradient, a drawing or an abstract shape where a photo, a map or a number belongs.
 - **Data as sculpture:** a chart nobody has seen before, carved, melted or bent into an object. Use the chart people know.
 - **Fake materials:** clay, bevels, paper grain, glass panels, inner shadows.

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../look/look.dart';
@@ -60,7 +62,8 @@ abstract final class Dress {
     onFill: 0xFF1C2BD9,
     signal: 0xFFFF8A5C,
     figure: _type('LeagueGothic', 200, .78, 400, -2),
-    words: (size, weight) => _type('SofiaSans', size, 0, weight),
+    // Beside a figure this large, one bold is enough.
+    words: (size, weight) => _type('SofiaSans', size, 0, min(weight, 700)),
   );
 
   static final window = _look(
