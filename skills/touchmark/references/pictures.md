@@ -4,13 +4,13 @@ A large photograph carries a screen only when it is good. Look at every picture 
 
 ## The library
 
-This skill carries its own pictures, all free of conditions (CC0): 52 things cut out of their photographs in `library/objects/`, and places and skies in `library/places/`. Open `library/objects.jpg` and `library/places.jpg` to see them with their file names. Copy the ones you use into the project's assets.
+This skill carries its own pictures, all free of conditions (CC0): 56 things cut out of their photographs in `library/objects/`, and places and skies in `library/places/`. Open `library/objects.jpg` and `library/places.jpg` to see them with their file names. Copy the ones you use into the project's assets.
 
 They are stand-ins for the user's own pictures. Say so, and say which.
 
 - Use one kind of thing per screen, lit alike. Two or three beat ten.
 - The names on the screen match the pictures: an aloe is called an aloe.
-- A thing marked as cut off at a side has a straight edge there. Put that side against the edge of the screen, a bar or the next field, never in the open.
+- A red bar in `objects.jpg` marks a side where the photo ended: the thing has a straight edge there. Put that side against the edge of the screen, a bar or the next field, never in the open.
 
 ## Making a cut-out
 
@@ -36,7 +36,16 @@ It finds the main thing by itself and says at which sides it is cut off. Look at
    ```
 
    Search for the plain name of the thing. When search is busy, list a category instead (`generator=categorymembers`, `gcmtitle=Category:Ramen`, `gcmtype=file`).
-3. **Neither works, or there is no network:** make the number or the words the big thing, and tell the user which picture would lift the screen.
+3. **A museum with an open collection**, for anything old, precious or made by hand: porcelain, watches, glass, instruments, paintings. The studio photographs are sharp and the backdrops plain, so they cut out well. The Cleveland Museum of Art needs no key:
+
+   ```sh
+   curl -sG https://openaccess-api.clevelandart.org/api/artworks/ -A "photo-finder/1.0" \
+     --data-urlencode "q=teapot" -d cc0 -d has_image=1 -d limit=20 \
+     -d fields=title,creation_date,technique,measurements,url,images
+   ```
+
+   The record has the real year, maker, material and size. Use them on the screen instead of making some up. Look closely at old pieces: some show people in a way that hurts. Leave those out.
+4. **None of these works, or there is no network:** make the number or the words the big thing, and tell the user which picture would lift the screen.
 
 Never use a picture from a search engine, a shop or another app. Never draw a stand-in.
 

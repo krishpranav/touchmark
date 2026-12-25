@@ -81,9 +81,11 @@ Future<void> _save(WidgetTester tester, String name) async {
     size.height.round(),
   );
   final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-  final file = File('build/pictures/$name.png');
-  await file.create(recursive: true);
-  await file.writeAsBytes(bytes!.buffer.asUint8List());
+  // Whole or not at all: the README's banners read it from another test.
+  final draft = File('build/pictures/$name.png.part');
+  await draft.create(recursive: true);
+  await draft.writeAsBytes(bytes!.buffer.asUint8List());
+  await draft.rename('build/pictures/$name.png');
 }
 
 /// iOS colors the home indicator by what lies under it, not by what an app asks.

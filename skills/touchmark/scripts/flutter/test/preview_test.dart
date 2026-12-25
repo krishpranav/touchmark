@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -38,6 +39,38 @@ Widget _button(String label, double size) => Semantics(
         child: SizedBox.square(dimension: size, child: _text(label)),
       ),
     );
+
+/// A picture of one dark color, as a file would hold it.
+late Uint8List _drawn;
+
+/// Holds its picture back until it is decoded, as many screens do.
+class _LatePicture extends StatefulWidget {
+  const _LatePicture();
+
+  @override
+  State<_LatePicture> createState() => _LatePictureState();
+}
+
+class _LatePictureState extends State<_LatePicture> {
+  final _image = MemoryImage(_drawn);
+  bool _isReady = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    precacheImage(_image, context).then((_) {
+      if (mounted) setState(() => _isReady = true);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+        dimension: 200,
+        child: _isReady
+            ? Image(image: _image, semanticLabel: 'A dark square')
+            : null,
+      );
+}
 
 void main() {
   late Directory out;
@@ -188,6 +221,30 @@ void main() {
       (_) => _app(line(TextOverflow.ellipsis)),
     );
     expect(marked.findings, isEmpty);
+  });
+
+  testWidgets('waits for a picture that the app shows once it is ready', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      final recorder = PictureRecorder();
+      Canvas(recorder).drawColor(_ink, BlendMode.src);
+      final image = await recorder.endRecording().toImage(200, 200);
+      _drawn = (await image.toByteData(format: ImageByteFormat.png))!
+          .buffer
+          .asUint8List();
+    });
+    await render(tester, (_) => _app(const _LatePicture()));
+
+    final first = await tester.runAsync(() async {
+      final bytes = File('${out.path}/screen/light.png').readAsBytesSync();
+      final frame = await (await instantiateImageCodec(bytes)).getNextFrame();
+      final pixels = (await frame.image.toByteData())!;
+      final scale = frame.image.width / 393;
+      final (x, y) = ((100 * scale).round(), (160 * scale).round());
+      return pixels.getUint8((y * frame.image.width + x) * 4);
+    });
+    expect(first, _ink.r * 255);
   });
 
   testWidgets('writes the findings as JSON', (tester) async {

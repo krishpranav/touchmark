@@ -38,6 +38,19 @@ void main() {
     expect(report, contains('    - assets/places/'));
   });
 
+  test('warns of a side where the photo ended', () {
+    List<String> warnings(List<String> pictures) => prepare(
+          skill: skill,
+          project: project,
+          pictures: pictures,
+        ).where((line) => line.contains('cut off')).toList();
+
+    expect(warnings(['loaves', 'teapot']), [
+      allOf(contains('loaves'), contains('left, bottom')),
+    ]);
+    expect(warnings(['teapot', 'forest_road']), isEmpty);
+  });
+
   test('copies nothing when a picture is not in the library', () {
     expect(
       () => prepare(skill: skill, project: project, pictures: ['aloe', 'yak']),

@@ -56,17 +56,17 @@ class Window extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const SizedBox(height: 10),
-                        Text(
+                        Balanced(
                           'Fog until 11',
-                          textScaler: headlineScaler(context),
-                          style: large.copyWith(fontSize: 60),
+                          scaler: headlineScaler(context),
+                          style: large.sized(60),
                         ),
                         const SizedBox(height: 260),
                         const Spacer(),
                         Balanced(
                           'Then sun and 9°. Take the later ferry.',
                           scaler: headlineScaler(context),
-                          style: large.copyWith(fontSize: 30),
+                          style: large.sized(30),
                         ),
                         const SizedBox(height: 24),
                         Wrap(

@@ -1,6 +1,6 @@
 # Credits for the library
 
-All of these were released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/) on Unsplash before June 2017 and are kept on Wikimedia Commons. No credit is required; the photographers deserve one. Things were cut out of their photographs, places were cropped.
+All of these are free of conditions under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Most were released on Unsplash before June 2017 and are kept on Wikimedia Commons. The porcelain, the watch and the bottles come from the open collection of the [Cleveland Museum of Art](https://www.clevelandart.org/open-access). No credit is required; the photographers deserve one. Things were cut out of their photographs, places were cropped.
 
 - `aloe`: [Cactus 1 (Unsplash)](https://commons.wikimedia.org/wiki/File:Cactus_1_%28Unsplash%29.jpg), Silvia Agrasar
 - `haworthia`: [Succulent office plants (Unsplash)](https://commons.wikimedia.org/wiki/File:Succulent_office_plants_%28Unsplash%29.jpg), Alvin Engler
@@ -25,7 +25,11 @@ All of these were released under [CC0](https://creativecommons.org/publicdomain/
 - `iced_tea`: [Iced tea (Unsplash)](https://commons.wikimedia.org/wiki/File:Iced_tea_%28Unsplash%29.jpg), Julia D'Alkmin
 - `coffee_cream`: [Espresso with whipped cream (Unsplash)](https://commons.wikimedia.org/wiki/File:Espresso_with_whipped_cream_%28Unsplash%29.jpg), Daniel Robert
 - `affogato`: [Black coffee cup (Unsplash)](https://commons.wikimedia.org/wiki/File:Black_coffee_cup_%28Unsplash%29.jpg), Ross Parmly
-- `teapot`: [GlassTeaPot(withYellowRoses)](https://commons.wikimedia.org/wiki/File:GlassTeaPot%28withYellowRoses%29.jpg), Vee-O
+- `teapot`: [Teapot with Bamboo, 1914–46](https://clevelandart.org/art/2022.203), Cleveland Museum of Art
+- `teacup`: [Teacup from Teacups with a Hundred Sages](https://clevelandart.org/art/2022.169.1), Cleveland Museum of Art
+- `enamel_watch`: [Watch, 1813](https://clevelandart.org/art/1964.416), Cleveland Museum of Art
+- `flower_scent_bottle`: [Scent Bottle, 1700s](https://clevelandart.org/art/1916.586.a), Cleveland Museum of Art
+- `green_scent_bottle`: [Scent Bottle, 1811–1916](https://clevelandart.org/art/1916.620), Cleveland Museum of Art
 - `mug`: [Tea cup (Unsplash)](https://commons.wikimedia.org/wiki/File:Tea_cup_%28Unsplash%29.jpg), Sylwia Bartyzel
 - `akita`: [Dog on a log (Unsplash)](https://commons.wikimedia.org/wiki/File:Dog_on_a_log_%28Unsplash%29.jpg), Christal Yuen
 - `boxer`: [Ottawa dog (Unsplash)](https://commons.wikimedia.org/wiki/File:Ottawa_dog_%28Unsplash%29.jpg), Anita Peeples

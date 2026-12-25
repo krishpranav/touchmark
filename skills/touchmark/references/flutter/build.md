@@ -10,7 +10,7 @@ Read this after [`design.md`](../design.md). Checked with Flutter 3.50 and Dart 
   dart <skill folder>/scripts/flutter/bin/start.dart floor_lamp loaves
   ```
 
-  It copies the pictures, the preview tool and what the judge needs, and prints what to add to `pubspec.yaml`. Without names it copies the tools only.
+  It copies the pictures, the preview tool and what the judge needs, and prints what to add to `pubspec.yaml`. It also names the pictures that have a straight cut side, and which: heed that before you plan the layout around one. Without names it copies the tools only.
 - Read `pubspec.yaml`, the theme, one existing screen and its test. Follow the project's state management, routing and folders. Add no package that one screen could do without.
 - Import what the project imports. New projects use `package:material_ui/material_ui.dart`; older ones use `package:flutter/material.dart`. Never mix the two.
 
@@ -36,6 +36,8 @@ lib/
 - **Wording** lives in functions, not inside `build`. Lengths, times and plurals are where screens go wrong.
 - **Geometry** of anything painted is a pure function from data and size to shapes. The painter only draws them.
 - **The style** is one file. No hex value and no `TextStyle` with a font size outside it. Copy it from [`styles/`](styles/) with the folder [`look/`](look/), as [`styles.md`](../styles.md) shows. `Look.of(context)` gives a screen its colors and type, and its `theme` dresses Flutter's own controls.
+- **Another size of a type** is `look.headline.sized(60)`, not `copyWith(fontSize: 60)`: the letters move with it, or small text runs together.
+- **The signal color as type** is `look.accent`. It turns into the ink where the signal would be too faint to read. On a field that isn't the look's own, `look.fillOn(pair)` gives a button that can be seen.
 - Spacing, radii and durations are named constants. A number that appears once and explains itself can stay.
 - A widget over about 80 lines becomes two. Extract a class, not a method that returns a widget.
 - An action counts as done after the store confirms it. "Saved" before the save finished is a lie.
@@ -43,7 +45,7 @@ lib/
 ## Showing the big thing
 
 - **A photo** goes in an `Image` widget, not a `DecorationImage`, so it can be waited for. Give it `semanticLabel`, or `excludeFromSemantics` when it only sets the mood. `precacheImage` the next ones in `didChangeDependencies`, with the same size settings the widget uses.
-- **The openings** are ready to adapt in [`openings/`](openings/): read [`look/parts.dart`](look/parts.dart) and the one you take. `Field` there is the whole page: one color, a pinned button, and nothing that scrolls under the clock. They take every color and size from the look, so they need no change to fit a style.
+- **The openings** are ready to adapt in [`openings/`](openings/): read [`look/parts.dart`](look/parts.dart) and the one you take. `Field` there is the whole page: one color, a pinned button, and nothing that scrolls under the clock. They take every color and size from the look, so they need no change to fit a style. What you pass as `rest` fills the page down to the button and lies on top of what is above it.
 - **A cut-out** is a WebP with a transparent background, drawn by `Cutout` from `parts.dart`: its shadow has its own shape and a darker shade of the field. By night it is lit from behind instead. If it stands on a button or an edge, pass `isStanding: true`, or its shadow is cut off there in a straight line.
 - **A round thing** in an ordinary photo is a `ClipOval` inside a `DecoratedBox` that carries the shadows and the color of the empty shape.
 - **Off the edge:** a `Stack` with `clipBehavior: Clip.none` and a `Positioned` with a negative side. Sizes are shares of the width from a `LayoutBuilder`.
@@ -99,6 +101,7 @@ It also measures what a designer would find with a ruler:
 | `lonely-word` | one word alone on the last row: use `Balanced` |
 | `hole` | more than a quarter of the screen with nothing on it, between two things |
 | `covered-text` | text that lies under a button |
+| `crowded` | two cut-outs that nearly touch, or small text against the outline of one: give them 8 pt, or let them overlap clearly on fields of their own |
 | `cut-side`, `soft-picture`, `sunken-picture` | a thing whose straight cut side shows, a picture too small for its place, a dark thing lost on a dark field |
 
 Fix these. When one is meant, say why, and the reason is kept in the report: `allow: {'hole': 'the white is the design'}`. A reason that would fit any screen is not one.
@@ -119,6 +122,7 @@ Fix these. When one is meant, say why, and the reason is kept in the report: `al
 
 - [ ] `flutter analyze` finds nothing, and all tests pass
 - [ ] every sheet was opened after the last change
+- [ ] every word on the last picture was read again: when a name changed on the way, the button, the picture and the numbers changed with it
 - [ ] someone who saw only the pictures has judged them, and the faults are fixed
 - [ ] every control does something, with a finger and with a screen reader
 - [ ] sample data is marked as sample, pictures are credited, and what isn't connected is said out loud

@@ -124,3 +124,39 @@ flutter:
           weight: 600
         - asset: fonts/sour_gummy/SourGummy-800.ttf
           weight: 800
+    - family: Archivo
+      fonts:
+        - asset: fonts/archivo/Archivo-500.ttf
+          weight: 500
+        - asset: fonts/archivo/Archivo-700.ttf
+          weight: 700
+    - family: Bellefair
+      fonts:
+        - asset: fonts/bellefair/Bellefair-400.ttf
+          weight: 400
+    - family: DelaGothicOne
+      fonts:
+        - asset: fonts/dela_gothic_one/DelaGothicOne-400.ttf
+          weight: 400
+    - family: HankenGrotesk
+      fonts:
+        - asset: fonts/hanken_grotesk/HankenGrotesk-400.ttf
+          weight: 400
+    - family: Jost
+      fonts:
+        - asset: fonts/jost/Jost-500.ttf
+          weight: 500
+    - family: MartianMono
+      fonts:
+        - asset: fonts/martian_mono/MartianMono-400.ttf
+          weight: 400
+    - family: Shrikhand
+      fonts:
+        - asset: fonts/shrikhand/Shrikhand-400.ttf
+          weight: 400
+    - family: ZenMaruGothic
+      fonts:
+        - asset: fonts/zen_maru_gothic/ZenMaruGothic-500.ttf
+          weight: 500
+        - asset: fonts/zen_maru_gothic/ZenMaruGothic-700.ttf
+          weight: 700

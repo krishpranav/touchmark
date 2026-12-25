@@ -23,5 +23,4 @@ void main() {
       onStop: () {},
     ),
   );
-  takeLayouts('minimalist', light: Minimalist.light(), dark: Minimalist.dark());
 }

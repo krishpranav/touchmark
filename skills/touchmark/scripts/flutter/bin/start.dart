@@ -19,6 +19,8 @@ const _tools = {
   'references/openings.jpg': 'build/touchmark/openings.jpg',
 };
 
+const _sides = ['left', 'top', 'right', 'bottom'];
+
 /// The kinds of pictures, and how their files end.
 const _kinds = {'objects': 'webp', 'places': 'jpg'};
 
@@ -68,6 +70,29 @@ List<String> prepare({
       '  assets:',
       for (final folder in folders) '    - assets/$folder/',
     ],
+    ..._warnings(skill, pictures),
+  ];
+}
+
+/// Names the pictures whose photo ended before the thing did, and where. The
+/// list in library.md has it in its last column.
+List<String> _warnings(Directory skill, List<String> pictures) {
+  final row = RegExp(r'^\| `(\w+)` \|.*\| ([^|]+) \|$', multiLine: true);
+  final list = File('${skill.path}/library/library.md').readAsStringSync();
+  final sides = {
+    for (final match in row.allMatches(list)) match[1]!: match[2]!,
+  };
+  final cut = [
+    for (final name in pictures)
+      if (sides[name] case final side? when _sides.any(side.startsWith))
+        '$name is cut off straight at: $side',
+  ];
+  if (cut.isEmpty) return const [];
+  return [
+    '',
+    ...cut,
+    'Put that side against the edge of the screen, the button or the next '
+        'field. If there is none, take a whole thing instead.',
   ];
 }
 

@@ -33,7 +33,7 @@ class Wall extends StatelessWidget {
                 child: Poster(
                   fact,
                   style: look.figure.copyWith(
-                    color: index == _now ? look.signal : look.ink,
+                    color: index == _now ? look.accent : look.ink,
                   ),
                 ),
               ),

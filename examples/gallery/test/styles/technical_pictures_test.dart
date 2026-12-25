@@ -13,5 +13,4 @@ void main() {
     screen: () => PriceScreen(now: DateTime(2026, 5, 4, 9, 41), onPlan: (_) {}),
   );
   takeBoth('technical-2', light: light, dark: dark, screen: HouseScreen.new);
-  takeLayouts('technical', light: Technical.light(), dark: Technical.dark());
 }

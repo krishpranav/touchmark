@@ -17,7 +17,7 @@ abstract final class Minimalist {
     brightness: Brightness.light,
     field: const Color(0xFFFFFFFF),
     ink: ink.$1,
-    soft: Color.lerp(const Color(0xFFFFFFFF), ink.$1, .62)!,
+    soft: Color.lerp(const Color(0xFFFFFFFF), ink.$1, .74)!,
     line: Color.lerp(const Color(0xFFFFFFFF), ink.$1, .13)!,
     raised: const Color(0xFFFFFFFF),
     fault: const Color(0xFFC4220A),
@@ -27,15 +27,14 @@ abstract final class Minimalist {
     brightness: Brightness.dark,
     field: const Color(0xFF000000),
     ink: ink.$2,
-    soft: Color.lerp(const Color(0xFF000000), ink.$2, .64)!,
+    soft: Color.lerp(const Color(0xFF000000), ink.$2, .68)!,
     line: Color.lerp(const Color(0xFF000000), ink.$2, .2)!,
     raised: const Color(0xFF1B1B1B), // Black on black would have no edge.
     fault: const Color(0xFFFF8166),
   );
 
   /// Large names that are not chosen: 3 to 1, which is enough at 44 points.
-  static Color unchosen(Look look) =>
-      Color.lerp(look.field, look.ink, look.isDark ? .42 : .44)!;
+  static Color unchosen(Look look) => look.thinned(3.05);
 
   static Look _look({
     required Brightness brightness,

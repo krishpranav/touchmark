@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../styles/atmospheric/atmospheric.dart';
 import 'alarm.dart';
-import 'daybreak.dart';
 
 /// Hours and minutes to spin, the chosen time in the middle.
 class TimeWheels extends StatelessWidget {
@@ -24,12 +24,11 @@ class TimeWheels extends StatelessWidget {
   Widget build(BuildContext context) {
     final row = height / 2.35;
     // The wheel clips each row, so a line is exactly one row tall.
-    final digits = Daybreak.figure(row * _digitSize, color: Daybreak.white)
-        .copyWith(
-          height: 1 / _digitSize,
-          leadingDistribution: TextLeadingDistribution.even,
-          fontFeatures: const [FontFeature.tabularFigures()],
-        );
+    final digits = Atmospheric.figure(row * _digitSize).copyWith(
+      height: 1 / _digitSize,
+      leadingDistribution: TextLeadingDistribution.even,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
     return SizedBox(
       height: height,
       child: _FadedEnds(

@@ -15,7 +15,7 @@ class StoryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final look = Look.of(context);
-    final reading = look.body.copyWith(fontSize: 19, color: look.ink);
+    final reading = look.body.sized(19).copyWith(color: look.ink);
     Widget inset(Widget child) => Padding(
       padding: EdgeInsets.symmetric(horizontal: look.margin),
       child: child,
@@ -32,7 +32,7 @@ class StoryScreen extends StatelessWidget {
           Text(
             Issue.lead.headline,
             textScaler: headlineScaler(context),
-            style: look.headline.copyWith(fontSize: 60, color: look.ink),
+            style: look.headline.sized(60).copyWith(color: look.ink),
           ),
         ),
         const SizedBox(height: 20),
@@ -153,7 +153,7 @@ class _Facts extends StatelessWidget {
                     width: isStacked ? null : _names,
                     child: Text(
                       name,
-                      style: look.title.copyWith(fontSize: 22, color: look.ink),
+                      style: look.title.sized(22).copyWith(color: look.ink),
                     ),
                   ),
                   Flexible(

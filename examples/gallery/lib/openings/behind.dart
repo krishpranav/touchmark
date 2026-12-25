@@ -34,7 +34,7 @@ class Behind extends StatelessWidget {
                 child: Poster(
                   '£340',
                   label: '340 pounds',
-                  style: look.figure.copyWith(color: look.signal),
+                  style: look.figure.copyWith(color: look.accent),
                 ),
               ),
               Positioned(

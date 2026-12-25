@@ -57,6 +57,8 @@ class Field extends StatelessWidget {
             ?bar,
             Expanded(
               child: CustomScrollView(
+                // A picture in the rest may rise over what is above it.
+                paintOrder: SliverPaintOrder.lastIsTop,
                 slivers: [
                   SliverList.list(children: children),
                   if (rest != null)

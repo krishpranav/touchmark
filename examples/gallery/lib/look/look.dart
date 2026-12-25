@@ -9,6 +9,23 @@ class Pair {
   final Color ink;
 }
 
+/// How well [one] reads on [other], from 1 to 21.
+double contrast(Color one, Color other) {
+  final a = one.computeLuminance() + .05;
+  final b = other.computeLuminance() + .05;
+  return a > b ? a / b : b / a;
+}
+
+extension SizedType on TextStyle {
+  /// The same type at another size, its letters as close as before.
+  TextStyle sized(double size) => copyWith(
+    fontSize: size,
+    letterSpacing: letterSpacing == null
+        ? null
+        : letterSpacing! * size / fontSize!,
+  );
+}
+
 /// What a style is made of: colors, type, corners and lines. It never says
 /// what a screen shows or where, so any layout can wear any look.
 ///
@@ -48,7 +65,7 @@ class Look extends ThemeExtension<Look> {
   /// The whole screen, bars included.
   final Color field;
 
-  /// Text and icons: 7 to 1 on [field].
+  /// Text and icons: 6 to 1 on [field], 7 where the color allows it.
   final Color ink;
 
   /// Second-rank text: 4.5 to 1 on [field] and on [raised].
@@ -68,6 +85,22 @@ class Look extends ThemeExtension<Look> {
   final Color signal;
   final Color onSignal;
 
+  static const _readable = 3.0; // For type from 24 points up.
+
+  /// The ink, thinned with the field until it only just reads at [least] to 1.
+  Color thinned(double least) {
+    const step = .02;
+    var share = step;
+    while (share < 1 &&
+        contrast(Color.lerp(field, ink, share)!, field) < least) {
+      share += step;
+    }
+    return Color.lerp(field, ink, share)!;
+  }
+
+  /// The signal as large type on [field]. Where it would be too weak, the ink.
+  Color get accent => contrast(signal, field) < _readable ? ink : signal;
+
   /// Something failed. 4.5 to 1 on [field].
   final Color fault;
 
@@ -78,6 +111,14 @@ class Look extends ThemeExtension<Look> {
   /// field, and parts them by a line.
   Pair pairAt(int index) =>
       pairs.isEmpty ? Pair(field, ink) : pairs[index % pairs.length];
+
+  static const _apart = 2.5; // Less, and two areas look like one.
+
+  /// The button's color on a [ground] that isn't the look's own. The two of
+  /// the ground, turned over, where the button would melt into it.
+  Pair fillOn(Pair ground) => contrast(fill, ground.field) < _apart
+      ? Pair(ground.ink, ground.field)
+      : Pair(fill, onFill);
 
   /// From 60 points up: a number, a name, a time.
   final TextStyle figure;

@@ -38,12 +38,18 @@ Widget _column(List<Widget> children) => Align(
       ),
     );
 
-/// A dark shape on nothing. [bleeds] runs it into the picture's right side.
-Future<ui.Image> _shape({required bool bleeds, int size = 600}) {
+/// A dark shape on nothing. [bleeds] runs it into the picture's right side, or
+/// up to [short] pixels from it, where a soft edge has faded.
+Future<ui.Image> _shape({
+  required bool bleeds,
+  int size = 600,
+  double short = 0,
+}) {
   final recorder = ui.PictureRecorder();
   final side = size.toDouble();
   Canvas(recorder).drawRect(
-    Rect.fromLTRB(side * .2, side * .2, bleeds ? side : side * .8, side * .8),
+    Rect.fromLTRB(
+        side * .2, side * .2, bleeds ? side - short : side * .8, side * .8),
     Paint()..color = _ink,
   );
   return recorder.endRecording().toImage(size, size);
@@ -276,9 +282,10 @@ void main() {
       int size = 600,
       Alignment at = Alignment.topLeft,
       double width = 200,
+      double short = 0,
     }) async {
       final image = await tester.runAsync(
-        () => _shape(bleeds: bleeds, size: size),
+        () => _shape(bleeds: bleeds, size: size, short: short),
       );
       return Align(
         alignment: at,
@@ -292,6 +299,11 @@ void main() {
     testWidgets('finds a thing with a side cut straight', (t) async {
       expect(await rules(t, await shown(t, bleeds: true)), {'cut-side'});
       expect(await rules(t, await shown(t, bleeds: false)), isEmpty);
+    });
+
+    testWidgets('finds a cut whose last pixels have faded', (t) async {
+      final screen = await shown(t, bleeds: true, short: 2);
+      expect(await rules(t, screen), contains('cut-side'));
     });
 
     testWidgets('accepts the cut at the edge of the screen', (t) async {
@@ -316,6 +328,35 @@ void main() {
       expect(await rules(t, screen), isEmpty);
     });
 
+    testWidgets('does not take the thing\'s own shadow for a line', (t) async {
+      final thing = await shown(
+        t,
+        bleeds: true,
+        at: Alignment.center,
+      );
+      final screen = Stack(
+        children: [
+          Center(
+            child: Container(
+              width: 200,
+              height: 200,
+              decoration: const BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: Color(0xCC000000),
+                    blurRadius: 34,
+                    offset: Offset(0, 14),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          thing,
+        ],
+      );
+      expect(await rules(t, screen), contains('cut-side'));
+    });
+
     testWidgets('finds a dark thing on a dark ground', (t) async {
       final thing = await shown(t, bleeds: false);
       Widget on(Color ground) => ColoredBox(color: ground, child: thing);
@@ -324,6 +365,54 @@ void main() {
         contains('sunken-picture'),
       );
       expect(await rules(t, on(const Color(0xFFFFC629))), isEmpty);
+    });
+
+    /// Two things one above the other, the second [apart] below the first.
+    /// The shape leaves a fifth of its picture free on every side.
+    Future<Widget> pile(
+      WidgetTester tester, {
+      required double apart,
+      Color second = _paper,
+    }) async {
+      const free = 40.0;
+      final thing = await shown(tester, bleeds: false);
+      return Stack(
+        children: [
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 180,
+            bottom: 0,
+            child: ColoredBox(color: second),
+          ),
+          thing,
+          Positioned(left: 0, top: 200 - free * 2 + apart, child: thing),
+        ],
+      );
+    }
+
+    testWidgets('finds things piled on one another', (t) async {
+      expect(await rules(t, await pile(t, apart: -30)), {'crowded'});
+      expect(await rules(t, await pile(t, apart: 2)), {'crowded'});
+      expect(await rules(t, await pile(t, apart: 24)), isEmpty);
+    });
+
+    testWidgets('lets a thing lean over the edge of another color', (t) async {
+      const band = Color(0xFFFFC629);
+      final screen = await pile(t, apart: 10, second: band);
+      expect(await rules(t, screen), isEmpty);
+    });
+
+    testWidgets('finds a label that a thing nearly touches', (t) async {
+      final thing = await shown(t, bleeds: false);
+      Widget labelled(double left) => Stack(
+            children: [
+              thing,
+              Positioned(left: left, top: 80, child: _text('Done')),
+            ],
+          );
+      expect(await rules(t, labelled(162)), {'crowded'});
+      expect(await rules(t, labelled(180)), isEmpty);
     });
 
     testWidgets('finds a picture too small for its place', (t) async {

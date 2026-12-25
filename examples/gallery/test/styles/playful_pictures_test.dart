@@ -18,5 +18,4 @@ void main() {
     dark: Playful.dark(1),
     screen: () => BookScreen(onNext: () {}),
   );
-  takeLayouts('playful', light: Playful.light(), dark: Playful.dark());
 }

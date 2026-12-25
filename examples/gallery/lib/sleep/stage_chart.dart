@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../look/look.dart';
 import '../look/parts.dart' show isTextLarge;
-import 'daybreak.dart';
 import 'night.dart';
 import 'words.dart';
 
@@ -73,27 +73,30 @@ class _StageLabel extends StatelessWidget {
   final Duration spent;
 
   @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: Align(
-      alignment: Alignment.centerLeft,
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              stage.label,
-              style: Daybreak.small.copyWith(
-                color: Daybreak.ink,
-                fontWeight: FontWeight.w600,
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return MergeSemantics(
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                stage.label,
+                style: look.label.copyWith(
+                  color: look.ink,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
-            Text(length(spent), style: Daybreak.small),
-          ],
+              Text(length(spent), style: look.label.copyWith(color: look.soft)),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _Plot extends StatelessWidget {
@@ -120,7 +123,11 @@ class _Plot extends StatelessWidget {
           _read(context, details.localPosition),
       child: CustomPaint(
         size: Size.infinite,
-        painter: StagePainter(night: night, selected: selected),
+        painter: StagePainter(
+          night: night,
+          selected: selected,
+          look: Look.of(context),
+        ),
       ),
     ),
   );
@@ -143,8 +150,20 @@ List<(Phase, Rect)> layOutPhases(Night night, Size size, double thickness) {
   ];
 }
 
+/// Warm when awake, darker the deeper the sleep.
+Color colorOf(Stage stage) => switch (stage) {
+  Stage.awake => const Color(0xFFDD5529),
+  Stage.rem => const Color(0xFF4C8AD6),
+  Stage.light => const Color(0xFF2E61A8),
+  Stage.deep => const Color(0xFF11294F),
+};
+
 class StagePainter extends CustomPainter {
-  const StagePainter({required this.night, required this.selected});
+  const StagePainter({
+    required this.night,
+    required this.selected,
+    required this.look,
+  });
 
   static const _thickness = 24.0;
   static const _corner = Radius.circular(4);
@@ -153,11 +172,12 @@ class StagePainter extends CustomPainter {
 
   final Night night;
   final Phase? selected;
+  final Look look;
 
   @override
   void paint(Canvas canvas, Size size) {
     final rowHeight = size.height / Stage.values.length;
-    final hairline = Paint()..color = Daybreak.hairline;
+    final hairline = Paint()..color = look.line;
     for (var row = 0; row <= Stage.values.length; row++) {
       canvas.drawRect(
         Rect.fromLTWH(0, row * rowHeight - .5, size.width, 1),
@@ -166,7 +186,7 @@ class StagePainter extends CustomPainter {
     }
     final bars = layOutPhases(night, size, _thickness);
     final line = Paint()
-      ..color = Daybreak.ink.withValues(alpha: selected == null ? .5 : .2)
+      ..color = look.ink.withValues(alpha: selected == null ? .5 : .2)
       ..strokeWidth = _connector;
     for (var i = 1; i < bars.length; i++) {
       final from = bars[i - 1].$2;
@@ -182,7 +202,7 @@ class StagePainter extends CustomPainter {
       canvas.drawRRect(
         RRect.fromRectAndRadius(bar.inflate(_connector / 2), _corner),
         Paint()
-          ..color = Daybreak.stage(phase.stage)
+          ..color = colorOf(phase.stage)
               .withValues(alpha: isQuiet ? _unselected : 1),
       );
     }
@@ -190,7 +210,7 @@ class StagePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(StagePainter old) =>
-      old.night != night || old.selected != selected;
+      old.night != night || old.selected != selected || old.look != look;
 }
 
 /// Bedtime and getting up at the ends, and round hours where they fit.
@@ -214,26 +234,32 @@ class _TimeAxis extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: MediaQuery.withClampedTextScaling(
-      maxScaleFactor: 1.2,
-      child: SizedBox(
-        height: 20,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            for (final moment in [
-              night.start,
-              if (!isTextLarge(context)) ..._hours,
-              night.end,
-            ])
-              Align(
-                alignment: Alignment(night.shareOf(moment) * 2 - 1, 0),
-                child: Text(clock(moment), style: Daybreak.small),
-              ),
-          ],
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return ExcludeSemantics(
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.2,
+        child: SizedBox(
+          height: 20,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              for (final moment in [
+                night.start,
+                if (!isTextLarge(context)) ..._hours,
+                night.end,
+              ])
+                Align(
+                  alignment: Alignment(night.shareOf(moment) * 2 - 1, 0),
+                  child: Text(
+                    clock(moment),
+                    style: look.label.copyWith(color: look.soft),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

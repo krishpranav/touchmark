@@ -31,7 +31,7 @@ class BookScreen extends StatelessWidget {
           child: Text(
             'I can spell',
             textScaler: headlineScaler(context),
-            style: look.headline.copyWith(fontSize: 56, color: look.ink),
+            style: look.headline.sized(56).copyWith(color: look.ink),
           ),
         ),
         for (var row = 0; row < Prize.book.length; row += columns)

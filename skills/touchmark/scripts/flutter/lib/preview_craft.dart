@@ -30,6 +30,8 @@ Future<List<PreviewFinding>> _craft(
       ..._cutSides(picture, screen, pixels),
       ..._sunkenPicture(picture, screen, pixels),
     ],
+    ..._piledPictures(pictures, screen, pixels),
+    ..._crowdedText(lines, pictures, screen),
     ..._splitStatusBar(condition, pixels),
   ];
   return [
@@ -380,6 +382,13 @@ class _Picture {
 
   /// Points on the edge of the thing and the way out of it, on the screen.
   final List<(Offset, Offset)> outline;
+
+  /// Whether the edge of the thing comes closer to [box] than [distance].
+  bool isWithin(double distance, Rect box) {
+    final around = box.inflate(distance);
+    return around.overlaps(place) &&
+        outline.any((step) => around.contains(step.$1));
+  }
 }
 
 Future<List<_Picture>> _pictures(WidgetTester tester, Rect screen) async {
@@ -406,13 +415,13 @@ Future<List<_Picture>> _pictures(WidgetTester tester, Rect screen) async {
     );
     if (!place.overlaps(screen) || place.width < 60) continue;
     final shape = (await tester.runAsync(() => _Shape.of(image)))!;
+    final window = _window(render, screen); // The rest lies under a bar.
     found.add(
       _Picture(place, image.width, shape.sides, [
         for (final (point, way) in shape.outline)
-          (
-            place.topLeft + point * (place.width / image.width),
-            way,
-          ),
+          if (place.topLeft + point * (place.width / image.width)
+              case final spot when window.contains(spot))
+            (spot, way),
       ]),
     );
   }
@@ -446,13 +455,19 @@ class _Shape {
     double share(int count, bool Function(int) test) =>
         [for (var i = 0; i < count; i++) test(i)].where((hit) => hit).length /
         count;
+    // The edge of a cut-out fades over its last pixels, a cut one too.
+    final deep = [for (var i = 0; i < _depth(image.width); i++) i];
+    final high = [for (var i = 0; i < _depth(image.height); i++) i];
     return [
-      share(image.height, (y) => _isPainted(0, y)),
-      share(image.width, (x) => _isPainted(x, 0)),
-      share(image.height, (y) => _isPainted(right, y)),
-      share(image.width, (x) => _isPainted(x, bottom)),
+      share(image.height, (y) => deep.any((d) => _isPainted(d, y))),
+      share(image.width, (x) => high.any((d) => _isPainted(x, d))),
+      share(image.height, (y) => deep.any((d) => _isPainted(right - d, y))),
+      share(image.width, (x) => high.any((d) => _isPainted(x, bottom - d))),
     ];
   }
+
+  /// How many pixels from the border still count as the border.
+  static int _depth(int length) => math.max(1, (length * .005).round());
 
   /// The outermost painted pixels, on rows and columns spread over the picture.
   List<(Offset, Offset)> get outline {
@@ -506,7 +521,7 @@ Iterable<_Problem> _cutSides(
   Rect screen,
   _Pixels pixels,
 ) sync* {
-  const tolerated = .1;
+  const tolerated = .15; // A round thing touches its border too.
   if (picture.sides.isEmpty) return;
   final place = picture.place;
   final checks = [
@@ -567,9 +582,87 @@ Iterable<_Problem> _sunkenPicture(
   );
 }
 
-/// Whether the ground beside the picture changes color where its side is.
+/// Things that touch or cover each other on one ground, where they read as a
+/// pile. On grounds of different colors, leaning over the edge looks meant.
+Iterable<_Problem> _piledPictures(
+  List<_Picture> pictures,
+  Rect screen,
+  _Pixels pixels,
+) sync* {
+  const air = 8.0;
+  for (final (index, a) in pictures.indexed) {
+    for (final b in pictures.skip(index + 1)) {
+      if (!a.place.inflate(air).overlaps(b.place)) continue;
+      final (groundA, groundB) = (_groundOf(a, pixels), _groundOf(b, pixels));
+      if (groundA == null || groundB == null) continue;
+      if (_distance(groundA, groundB) > .04) continue;
+      final near = b.place.inflate(air);
+      final isClose = a.outline
+          .map((step) => step.$1)
+          .where((point) => near.contains(point) && screen.contains(point))
+          .any((point) => b.isWithin(air, Rect.fromPoints(point, point)));
+      if (!isClose) continue;
+      yield (
+        'crowded',
+        'two cut-outs touch on the same ground; leave ${air.round()} points '
+            'between them, or give each a ground of its own color',
+      );
+    }
+  }
+}
+
+/// The color most of a thing stands on.
+Color? _groundOf(_Picture picture, _Pixels pixels) {
+  const outside = 3.0;
+  final counts = <Color, int>{};
+  for (final (point, way) in picture.outline) {
+    final color = pixels.at(point + way * outside);
+    if (color != null) counts.update(color, (n) => n + 1, ifAbsent: () => 1);
+  }
+  if (counts.isEmpty) return null;
+  return counts.entries.reduce((a, b) => b.value > a.value ? b : a).key;
+}
+
+/// A label squeezed against a thing. A figure may stand behind one on purpose.
+Iterable<_Problem> _crowdedText(
+  Iterable<_Line> lines,
+  List<_Picture> pictures,
+  Rect screen,
+) sync* {
+  const air = 6.0;
+  const leading = .2; // Of a row's height: the air above and below its letters.
+  for (final line in lines) {
+    if (line.size >= _display) continue;
+    if (ModalRoute.of(line.element)?.isCurrent == false) continue;
+    final toScreen = line.paragraph.getTransformTo(null);
+    final window = _window(line.paragraph, screen);
+    final isSqueezed = line
+        .rows(0, line.text.length)
+        .map((row) => MatrixUtils.transformRect(toScreen, row))
+        .where(window.overlaps)
+        .map(
+          (row) => Rect.fromLTRB(
+            row.left,
+            row.top + row.height * leading,
+            row.right,
+            row.bottom - row.height * leading,
+          ),
+        )
+        .any((row) => pictures.any((picture) => picture.isWithin(air, row)));
+    if (!isSqueezed) continue;
+    yield (
+      'crowded',
+      '${line.name} is squeezed against a picture; keep ${air.round()} points '
+          'between them',
+    );
+  }
+}
+
+/// Whether the ground beside the picture changes color where its side is. A
+/// line does so from one point to the next, a shadow over many.
 bool _isOnLine(Rect place, Offset middle, Axis axis, _Pixels pixels) {
-  const reach = 5.0;
+  const reach = 5; // Points a thing may stand off its line.
+  const step = .03;
   final ends = switch (axis) {
     Axis.vertical => [
         Offset(place.left - 3, middle.dy),
@@ -581,10 +674,16 @@ bool _isOnLine(Rect place, Offset middle, Axis axis, _Pixels pixels) {
       ],
   };
   final across =
-      axis == Axis.vertical ? const Offset(0, reach) : const Offset(reach, 0);
+      axis == Axis.vertical ? const Offset(0, 1) : const Offset(1, 0);
   return ends.any((end) {
-    final (before, after) = (pixels.at(end - across), pixels.at(end + across));
-    return before != null && after != null && _distance(before, after) > .04;
+    final ground = [
+      for (var i = -reach; i <= reach; i++)
+        pixels.at(end + across * i.toDouble()),
+    ].nonNulls.toList();
+    return [
+      for (var i = 1; i < ground.length; i++)
+        _distance(ground[i - 1], ground[i]),
+    ].any((change) => change > step);
   });
 }
 

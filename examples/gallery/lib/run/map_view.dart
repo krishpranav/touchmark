@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../look/look.dart';
 import 'city_map.dart';
-import 'homestretch.dart';
 
 /// Where the map sits on its canvas.
 @immutable
@@ -52,7 +52,7 @@ class MapView extends StatelessWidget {
       // The city never changes while the runner moves.
       RepaintBoundary(
         child: CustomPaint(
-          painter: _CityPainter(map: map, place: place),
+          painter: _CityPainter(map: map, place: place, look: Look.of(context)),
         ),
       ),
       CustomPaint(
@@ -61,6 +61,7 @@ class MapView extends StatelessWidget {
           place: place,
           metresRun: metresRun,
           width: routeWidth,
+          look: Look.of(context),
         ),
       ),
     ],
@@ -68,10 +69,18 @@ class MapView extends StatelessWidget {
 }
 
 class _CityPainter extends CustomPainter {
-  const _CityPainter({required this.map, required this.place});
+  const _CityPainter({
+    required this.map,
+    required this.place,
+    required this.look,
+  });
 
   final CityMap map;
   final MapPlacement Function(Size size) place;
+  final Look look;
+
+  /// A little of the ink on the field, for what lies between the streets.
+  Color _shade(double share) => Color.lerp(look.field, look.ink, share)!;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -83,21 +92,21 @@ class _CityPainter extends CustomPainter {
       ..strokeWidth = width
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
-      ..color = Homestretch.street;
+      ..color = look.raised;
 
     canvas
       ..clipRect(Offset.zero & size)
-      ..drawColor(Homestretch.pink, BlendMode.src)
-      ..drawPath(map.parks.transform(view), fill(Homestretch.park))
-      ..drawPath(map.ponds.transform(view), fill(Homestretch.pond))
+      ..drawColor(look.field, BlendMode.src)
+      ..drawPath(map.parks.transform(view), fill(_shade(.06)))
+      ..drawPath(map.ponds.transform(view), fill(_shade(.16)))
       ..drawPath(map.lanes.transform(view), line(1))
       ..drawPath(map.streets.transform(view), line(1.8))
       ..drawPath(map.avenues.transform(view), line(3))
-      ..drawPath(map.lakes.transform(view), fill(Homestretch.wine));
+      ..drawPath(map.lakes.transform(view), fill(look.fill));
   }
 
   @override
-  bool shouldRepaint(_CityPainter old) => old.map != map;
+  bool shouldRepaint(_CityPainter old) => old.map != map || old.look != look;
 }
 
 class _RoutePainter extends CustomPainter {
@@ -106,12 +115,14 @@ class _RoutePainter extends CustomPainter {
     required this.place,
     required this.metresRun,
     required this.width,
+    required this.look,
   });
 
   final CityMap map;
   final MapPlacement Function(Size size) place;
   final double? metresRun;
   final double width;
+  final Look look;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -121,7 +132,7 @@ class _RoutePainter extends CustomPainter {
       ..strokeWidth = width
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
-      ..color = Homestretch.white;
+      ..color = look.signal;
     final metres = metresRun;
     canvas.clipRect(Offset.zero & size);
     if (metres == null) {
@@ -132,17 +143,20 @@ class _RoutePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = width / 3
       ..strokeJoin = StrokeJoin.round
-      ..color = Homestretch.white;
+      ..color = look.signal;
     canvas
       ..drawPath(map.routeAfter(metres).transform(matrix.storage), ahead)
       ..drawPath(map.routeUntil(metres).transform(matrix.storage), line);
     final runner = MatrixUtils.transformPoint(matrix, map.pointAt(metres));
     canvas
-      ..drawCircle(runner, 13, Paint()..color = Homestretch.white)
-      ..drawCircle(runner, 8, Paint()..color = Homestretch.wine);
+      ..drawCircle(runner, 13, Paint()..color = look.signal)
+      ..drawCircle(runner, 8, Paint()..color = look.fill);
   }
 
   @override
   bool shouldRepaint(_RoutePainter old) =>
-      old.metresRun != metresRun || old.map != map || old.width != width;
+      old.metresRun != metresRun ||
+      old.map != map ||
+      old.width != width ||
+      old.look != look;
 }

@@ -1,120 +1,153 @@
-# Touchmark
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/hero.jpg">
+    <img src="docs/images/hero.webp" width="100%" alt="The command /touchmark:flutter, followed by one word after another: retro, minimalist, brutalist, luxury and eight more. With each word, the phone beside it shows a different app in that style.">
+  </picture>
+</p>
 
-**A design skill for coding agents that build mobile screens.**
+<h1 align="center">Touchmark</h1>
 
-Ask an AI for an app screen and you tend to get the same one every time. A pale background, a grid of rounded cards, a purple button, "Welcome back, John". It works, and nobody remembers it.
+<p align="center">
+  <b>Say one word. Get an app people remember.</b><br>
+  A design skill for coding agents like Claude Code. Flutter first.
+</p>
 
-Touchmark gives your agent better habits. It shows one real thing, big. It keeps the layout familiar, so people know where to tap. It commits to one look and carries it all the way through, down to the error message and the switch in the settings.
+<p align="center">
+  <a href="#pick-a-word">Twelve styles</a> &nbsp;·&nbsp;
+  <a href="#try-it">Try it</a> &nbsp;·&nbsp;
+  <a href="#the-honest-part">The honest part</a>
+</p>
 
-![Eight Flutter screens in four styles: a tea timer in black and white, a travel magazine on pink paper, an energy meter in display green, and a spelling game with stickers](skills/touchmark/references/styles.jpg)
+<br>
 
-These are real Flutter screens, rendered by Flutter itself. The code is in [`examples/gallery`](examples/gallery).
+## You already know this app
 
-## Pick a style by saying its name
+Imagine asking an AI for a retro bakery app. Don't scroll yet. Picture it.
 
-In Claude Code, put the word in front of what you want:
+Cream background? Boxes with borders? A row of filters, and an emoji where the bread should be?
 
+We asked Claude Haiku, a small and cheap model. Then we installed Touchmark and asked the same model for the same thing.
+
+<table align="center">
+  <tr>
+    <th>Without</th>
+    <th>With Touchmark</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/built/bakery-without.webp" width="300" alt="A bakery app on cream: a striped awning, four filter buttons, bordered cards with small emoji of bread, eight time buttons, a name field and a pale order button"></td>
+    <td><img src="docs/images/built/bakery-with.webp" width="300" alt="A bakery app on turquoise: Birthday layers in fat italic letters, a large photo of a cake with sprinkles on a blue stand, its price, and mustard and orange stripes with the next cakes"></td>
+  </tr>
+</table>
+
+The left one isn't broken. It even asks for your name. You've just seen it a hundred times.
+
+The right one makes you want cake.
+
+## Why they all look alike
+
+Left alone, an agent gives you the average of every app it has seen. Nobody hates the average. Nobody remembers it either.
+
+Touchmark holds it to three rules:
+
+1. **Show the real thing.** If the app is about cake, show cake.
+2. **Make it big.** One thing you notice first, not six things of the same size.
+3. **Commit.** One look, all the way down to the error message.
+
+That's the whole idea. What's left is choosing how it should feel.
+
+## Pick a word
+
+Each one is a complete style, with its own type, colors and manners. Click any of them to see more of it.
+
+<p align="center">
+  <a href="skills/touchmark/references/styles/retro.jpg"><img src="docs/images/styles/retro.webp" width="32.5%" title="Food, bars, cinemas, radio" alt="Retro: a burger, fries and a drink on mustard, orange and tomato stripes"></a>
+  <a href="skills/touchmark/references/styles/minimalist.jpg"><img src="docs/images/styles/minimalist.webp" width="32.5%" title="Timers, habits, one-purpose tools" alt="Minimalist: a porcelain teapot on plain white"></a>
+  <a href="skills/touchmark/references/styles/brutalist.jpg"><img src="docs/images/styles/brutalist.webp" width="32.5%" title="Second-hand, music, zines" alt="Brutalist: a motorcycle in a cell with a thick black rule"></a>
+  <a href="skills/touchmark/references/styles/luxury.jpg"><img src="docs/images/styles/luxury.webp" width="32.5%" title="Jewelry, art, hotels" alt="Luxury: a gold watch with pearls on pale pink stone"></a>
+  <a href="skills/touchmark/references/styles/playful.jpg"><img src="docs/images/styles/playful.webp" width="32.5%" title="Children, learning, games" alt="Playful: a birthday cake cut out like a sticker, on green"></a>
+  <a href="skills/touchmark/references/styles/swiss.jpg"><img src="docs/images/styles/swiss.webp" width="32.5%" title="Timetables, museums, architecture" alt="Swiss: a mountain printed in red and black"></a>
+  <a href="skills/touchmark/references/styles/soft.jpg"><img src="docs/images/styles/soft.webp" width="32.5%" title="Pets, care, family" alt="Soft: a grey and white cat lying on apricot"></a>
+  <a href="skills/touchmark/references/styles/bold.jpg"><img src="docs/images/styles/bold.webp" width="32.5%" title="Food, shops, markets" alt="Bold: a bowl of bibimbap running off a bright yellow field"></a>
+  <a href="skills/touchmark/references/styles/technical.jpg"><img src="docs/images/styles/technical.webp" width="32.5%" title="Energy, money, sensors" alt="Technical: a bar chart of prices on display green"></a>
+  <a href="skills/touchmark/references/styles/editorial.jpg"><img src="docs/images/styles/editorial.webp" width="32.5%" title="Stories, travel, recipes" alt="Editorial: tiny skaters on a frozen lake under pink paper"></a>
+  <a href="skills/touchmark/references/styles/sporty.jpg"><img src="docs/images/styles/sporty.webp" width="32.5%" title="Running, cycling, live scores" alt="Sporty: a blue sneaker stepping into hot pink"></a>
+  <a href="skills/touchmark/references/styles/atmospheric.jpg"><img src="docs/images/styles/atmospheric.webp" width="32.5%" title="Sleep, weather, journals" alt="Atmospheric: a pale morning sky over calm water"></a>
+</p>
+
+Can't decide? Leave the word out. Touchmark picks what suits your app and tells you what else would have worked.
+
+## Now watch what the word does
+
+Here is one reminder form, four times. **Not one line of the screen's code is different.** The first wears Flutter's default theme. The others wear Swiss, Soft and Retro.
+
+<p align="center"><img src="docs/images/same-form.webp" width="100%" alt="The same reminder form four times: in Flutter's pale purple default, then white on red, then dark plum on apricot with round corners, then dark brown on turquoise with fat italic letters"></p>
+
+In your app, that comes down to two lines:
+
+```dart
+MaterialApp(
+  theme: Retro.light().theme,
+  darkTheme: Retro.dark().theme,
+  home: const ReminderScreen(),
+)
 ```
-/touchmark:flutter minimalist habit tracker
+
+Buttons, text fields, switches, tabs and sheets all follow. If you change your mind next week, change the word.
+
+## It checks its own work
+
+Touchmark draws every screen before you see it: light and dark, on a small phone, on Android, and with very large text. Then it gets out the ruler.
+
+It even caught us. This macaw sat in our own examples, and we hadn't noticed that its left side was cut off dead straight:
+
+<p align="center"><img src="docs/images/caught.webp" width="100%" alt="The same row of a bird app, twice. On the left, a red bar marks where the macaw's body ends in a straight line. On the right, the macaw is mirrored, so that side meets the edge of the screen."></p>
+
+> **cut-side:** a cut-out has a straight left side in the open; let it run off the screen there, stand it on an edge, or take another
+
+So we turned the bird around.
+
+It also finds text three points off the margin, a lonely word on the last line, a price hidden under a button, and a black chair lost on a black screen. You can point it at any screen of your own:
+
+```dart
+import 'preview.dart';
+
+void main() => previewTest('reminders', app: (_) => const MyApp());
 ```
 
-If you don't name one, Touchmark picks what suits the app and tells you what else would have worked.
+## Try it
 
-### Minimalist
-
-Black, white and one photograph. Good for timers, single-purpose tools and anything that should feel calm.
-
-![A tea timer: a list of teas in large type and a glass teapot, in light and dark](docs/images/minimalist.jpg)
-
-### Editorial
-
-Colored paper, a tall narrow serif, and photos as wide as the phone. Good for stories, travel, recipes and journals.
-
-![A travel magazine: a front page with skaters on a frozen lake, and a story with a drop cap, in light and dark](docs/images/editorial.jpg)
-
-### Technical
-
-The grey-green of an old display and numbers you can trust. Good for energy, money, sensors and training data.
-
-![An energy app: the price of electricity through the day as bars, and a table of circuits, in light and dark](docs/images/technical.jpg)
-
-### Playful
-
-Bright colors, soft fat letters, and photos cut out like stickers. Good for kids, learning, games and pets.
-
-![A spelling game: a cake with a missing letter, and a book of stickers, in light and dark](docs/images/playful.jpg)
-
-## See the difference
-
-### The same form, five ways
-
-The first one is Flutter's default theme. The other four are Touchmark's styles. **The screen's code is identical in all five.** Only the theme changed.
-
-![The same reminder form five times: in Flutter's default purple theme, then in Minimalist, Editorial, Technical and Playful](docs/images/same-form.jpg)
-
-### The same layout, four styles
-
-A style never decides where things go, so any layout works in any style. The top row is a chair shop by day, the bottom row an electricity bill by night.
-
-![A chair shop in four styles in light mode, and an electricity screen in four styles in dark mode](docs/images/same-layout.jpg)
-
-There are nine layouts to start from, seven of them with code you can copy. Here they are, each in colors of its own. They're described in [`openings.md`](skills/touchmark/references/openings.md).
-
-![Nine layouts: a chair shop, a bird log, an energy meter, a parking timer, a cake shop, a weather app, a cinema ticket, a food menu and a running app](skills/touchmark/references/openings.jpg)
-
-### The same prompt, with and without
-
-The pictures above are our own examples, so here is what an agent makes. We gave Claude Haiku, a small and cheap model at its low effort setting, the same short request each time: a minimalist habit tracker, the home screen, with sample data. The left one is without Touchmark. The other two are two separate tries with it. Nothing was touched up.
-
-![Three habit trackers: a plain list with circles, then a huge 12 with a lamp beside four habits, then four large habits with a bicycle, dumbbells, a pineapple and a teapot](docs/images/same-prompt.jpg)
-
-They aren't perfect. In the middle one, the lamp crowds a label and its shadow stops short above the button. That shadow was a bug of ours, and it's fixed now. The right one packs its pictures too tightly, and our own check still flagged one of them on a small phone. The plain one is tidy, but it has no dark mode and some of its grey text is too faint to read comfortably.
-
-This is three builds, not a study. A bigger test comes later.
-
-## Try it in Flutter
-
-**1. Install it.** As a Claude Code plugin, which gives you the `/touchmark:flutter` command:
+In Claude Code:
 
 ```
 /plugin marketplace add krishpranav/touchmark
 /plugin install touchmark@touchmark
 ```
 
-Or as a skill, for Claude Code and other agents:
+Then say what you want:
+
+```
+/touchmark:flutter retro burger menu
+```
+
+<details>
+<summary><b>I use another agent</b></summary>
+
+<br>
 
 ```sh
 npx skills add krishpranav/touchmark
 ```
 
-**2. Ask for a screen.** Some to start with:
+There's no slash command then, so ask in a sentence: "Use touchmark to build a retro burger menu in Flutter."
 
-```
-/touchmark:flutter minimalist tea timer
-/touchmark:flutter editorial front page for a hiking magazine
-/touchmark:flutter technical dashboard for my solar panels
-/touchmark:flutter playful spelling game for a six-year-old
-```
+</details>
 
-If you installed it as a skill, say it in a sentence: "Use touchmark to build a playful spelling game in Flutter."
+<details>
+<summary><b>I want to write screens myself, in the same style</b></summary>
 
-**3. Dress the rest of the app.** Each style is one Dart file that rests on a small shared folder. Your agent copies them into your project, and then your whole app wears it:
+<br>
 
-```dart
-MaterialApp(
-  theme: Minimalist.light().theme,
-  darkTheme: Minimalist.dark().theme,
-  home: const TeaScreen(),
-)
-```
-
-Not a fan of black? Every style has other colors ready:
-
-```dart
-theme: Minimalist.light(Minimalist.pine).theme,
-```
-
-Buttons, text fields, switches, tabs and sheets all follow. In your own screens, ask the look for what you need instead of typing colors and font sizes:
+Ask the look for what you need instead of typing colors and font sizes. Then your screen fits all twelve styles:
 
 ```dart
 class TeaScreen extends StatelessWidget {
@@ -139,40 +172,50 @@ class TeaScreen extends StatelessWidget {
 }
 ```
 
-**4. Let it check itself.** One short test renders your screen in light and dark, on a small phone, on Android and with very large text:
+Every style has other colors ready too, such as `Minimalist.light(Minimalist.pine)`. They're all listed in [`styles.md`](skills/touchmark/references/styles.md).
 
-```dart
-import 'preview.dart';
+</details>
 
-void main() => previewTest('tea', app: (_) => const MyApp());
-```
+## The honest part
 
-It fails on the usual things, like text that overflows or can't be read. It also fails on what a designer would spot: text three points off the margin, one word alone on the last line, a price hidden under a button, a black chair lost on a black screen.
+Here are two more screens by the same small model. Nobody touched them up. The second one has a mistake in it. Can you find it?
 
-## What works today
+<table align="center">
+  <tr>
+    <th>"swiss bike rental"</th>
+    <th>"minimalist habit tracker"</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/built/bike.webp" width="300" alt="A bike rental app: 12 min in huge white letters on red, the cost so far, a bicycle standing where red meets white, and a red button, End ride and lock bike"></td>
+    <td><img src="docs/images/built/habits.webp" width="300" alt="A habit tracker in black and white: a huge 11, days in a row, two iron dumbbells, a habit called Strength, three more habits, and a white button that says Mark walk done"></td>
+  </tr>
+</table>
 
-Touchmark is young, and Flutter comes first.
+<details>
+<summary><b>Show me the mistake</b></summary>
 
-| | Flutter | SwiftUI, UIKit, Compose, Android Views, React Native |
-| --- | --- | --- |
-| Design rules and guides | yes | yes |
-| Library of free photos (52 things, 17 places) | yes | yes |
-| Four styles as code | yes | not yet |
-| Seven layouts as code | yes | not yet |
-| Preview and checks | yes | not yet |
+<br>
 
-A few honest notes:
+The habit is called Strength, but the button says "Mark walk done". The agent renamed one and forgot the other. The skill now tells it to read every word again at the end.
 
-- Apart from the three habit trackers, the screens on this page were made for this repo, to show the agent what good looks like. What you get depends on your prompt and your model, so expect to go a round or two.
-- We've tested in Flutter's own renderer, not on physical phones yet.
-- Next up: eight more styles (Swiss, Luxury, Soft, Brutalist, Retro, Atmospheric, Bold and Sporty), then Swift, Kotlin and React Native.
+</details>
 
-## Credits
+So, before you install it:
 
-Inspired by [Hallmark](https://github.com/Nutlope/hallmark), which does this for websites. Touchmark is a separate project and isn't affiliated with it.
+- **Expect to go a round or two.** The first try isn't always the best one. On our first bakery, the bread had a cut-off edge. That's how we found a gap in our check, and the cake above is from the run after we fixed it.
+- **It takes longer and costs more.** The bakery took about five minutes and 30 cents, against two minutes and 2 cents without Touchmark.
+- **Flutter is ready, the rest isn't.** Flutter has twelve styles, seven layouts and the checks, all as code. SwiftUI, UIKit, Compose, Android Views and React Native only get the design guide so far.
+- **The screens in the banner are ours.** We made them for this repo, to show your agent what good looks like.
+- **No physical phones yet.** Every picture here comes from Flutter's own renderer.
 
-The photos come from Wikimedia Commons and the map data from OpenStreetMap. Everyone is named in the credits for [the library](skills/touchmark/library/CREDITS.md), [the older looks](skills/touchmark/references/looks/CREDITS.md) and [the examples](examples/gallery/CREDITS.md).
+## Your turn
 
-## License
+You've read this far, so you probably have an app in mind.
 
-[MIT](LICENSE) for the code and the text. The photos, the map data and the typefaces keep their own licenses.
+What's the word for it?
+
+<br>
+
+---
+
+<sub>Inspired by <a href="https://github.com/Nutlope/hallmark">Hallmark</a>, which does this for websites. Touchmark is a separate project and isn't affiliated with it. Code and text are under the <a href="LICENSE">MIT license</a>. The photos come from Wikimedia Commons and the Cleveland Museum of Art, the map data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. They and the typefaces keep their own licenses. Everyone is named in the credits for <a href="skills/touchmark/library/CREDITS.md">the library</a>, <a href="skills/touchmark/references/CREDITS.md">the styles</a>, <a href="examples/gallery/CREDITS.md">the examples</a> and <a href="docs/images/CREDITS.md">this page</a>.</sub>

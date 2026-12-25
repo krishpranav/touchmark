@@ -28,7 +28,7 @@ Ask what people would point at if you met them where they use this app. That is 
 
 - **A number alone is a poster with nothing on it.** Only times, seats, scores and words may stand without a picture, on a Wall.
 - **A count is not the thing.** "4 plants", "12 words" and "3 tasks" say how many. If the app is about plants, show the plants.
-- **Pictures come with this skill.** Open [`library/objects.jpg`](../library/objects.jpg): 52 things already cut out, free to use. [`library/places.jpg`](../library/places.jpg) has places and skies. What isn't there you can fetch and cut out yourself: [`pictures.md`](pictures.md).
+- **Pictures come with this skill.** Open [`library/objects.jpg`](../library/objects.jpg): 56 things already cut out, free to use. [`library/places.jpg`](../library/places.jpg) has places and skies. What isn't there you can fetch and cut out yourself: [`pictures.md`](pictures.md).
 - **Real, not drawn.** No illustration standing in for a photo, no gradient where a picture should be, no empty picture box. [`pictures.md`](pictures.md) says where free ones come from. If you can't get one, let the number or the words be the big thing.
 - **Never turn data into an invented object.** No carved bowls, petals, rings of dots or landscapes made from numbers. Nobody can read them, and they look odd.
 - **No fake material.** No clay, bevels, paper grain, glass or stitched edges.
@@ -45,13 +45,7 @@ Charts are the ones people know: bars, a line, rows of blocks over time. Name ea
 
 **The opening** is how the big thing sits on the first screen. Look at [`openings.jpg`](openings.jpg) and take one from [`openings.md`](openings.md). A flat color with a large number, thin lines and a wide button is the plainest answer, not a design: it needs a reason.
 
-**The style** is color, type, corners and voice. The project has a design system: use that. The person named a style: use that. Otherwise choose one from [`styles.md`](styles.md), minimalist, editorial, technical or playful, or one of the three older looks:
-
-| Look | Feels like | Takes well to |
-| --- | --- | --- |
-| [Daybreak](looks/daybreak.md) | a calm sky and quiet type | sleep, weather, breathing, journals |
-| [Larder](looks/larder.md) | one bright field and real things on it | food, groceries, shops, markets |
-| [Homestretch](looks/homestretch.md) | loud color and huge narrow figures | running, cycling, live scores, timers |
+**The style** is color, type, corners and voice. The project has a design system: use that. The person named a style: use that. Otherwise choose one of the twelve in [`styles.md`](styles.md).
 
 - It has to fit the subject and the moment. A bank in hot pink is a costume.
 - Say in one line where the color comes from. If that line would fit any app, choose again.

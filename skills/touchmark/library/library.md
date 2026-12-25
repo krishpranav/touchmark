@@ -1,8 +1,8 @@
 # The library
 
-52 things and 17 places, all released without conditions (CC0). Look at [`objects.jpg`](objects.jpg) and [`places.jpg`](places.jpg) first; this list adds what the pictures can't show.
+56 things and 17 places, all released without conditions (CC0). Look at [`objects.jpg`](objects.jpg) and [`places.jpg`](places.jpg) first; this list adds what the pictures can't show.
 
-Things are in `objects/<name>.webp`, up to 1000 px, with a transparent background. "Cut off at" names the sides with a straight edge: put those against the edge of the screen, a bar or the next field.
+Things are in `objects/<name>.webp`, up to 1000 px, with a transparent background. "Cut off at" names the sides with a straight edge, marked by a red bar in the picture: put those against the edge of the screen, a bar or the next field. When nothing is there to hide the cut, take a thing without a red bar.
 
 | Thing | What it is | Cut off at |
 | --- | --- | --- |
@@ -29,7 +29,11 @@ Things are in `objects/<name>.webp`, up to 1000 px, with a transparent backgroun
 | `iced_tea` | iced tea with orange, from above | no side |
 | `coffee_cream` | coffee with cream in a white cup | no side |
 | `affogato` | coffee with ice cream in a dark cup | no side |
-| `teapot` | glass teapot | no side |
+| `teapot` | porcelain teapot with blue bamboo and a brass handle | no side |
+| `teacup` | blue and white porcelain teacup | no side |
+| `enamel_watch` | back of a pocket watch: gold, blue enamel, pearls | no side |
+| `flower_scent_bottle` | clear glass bottle painted with flowers | no side |
+| `green_scent_bottle` | sea-green glass bottle with a gold handle and a gold cross on top | no side |
 | `mug` | hand holding an enamel mug | left, bottom |
 | `akita` | akita, standing, facing you | no side |
 | `boxer` | boxer, smiling | right, bottom |
@@ -42,7 +46,7 @@ Things are in `objects/<name>.webp`, up to 1000 px, with a transparent backgroun
 | `sparrow` | house sparrow | no side |
 | `bee_eater` | bee-eater with a blue head | no side |
 | `lorikeet` | rainbow lorikeet | bottom |
-| `macaw` | blue and yellow macaw | left, bottom |
+| `macaw` | blue and yellow macaw | right, bottom |
 | `shell_chair` | black shell chair | bottom |
 | `floor_lamp` | black floor lamp, tall | bottom |
 | `camera` | black SLR camera | no side |

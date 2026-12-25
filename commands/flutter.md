@@ -1,6 +1,6 @@
 ---
 description: Build a Flutter screen that looks made, not generated
-argument-hint: "[minimalist | editorial | technical | playful] <what the screen is for>"
+argument-hint: "[style] <what the screen is for>, such as: retro burger menu"
 disable-model-invocation: true
 ---
 
@@ -11,9 +11,9 @@ The skill folder is `${CLAUDE_PLUGIN_ROOT}/skills/touchmark`; every path the ski
 1. `${CLAUDE_PLUGIN_ROOT}/skills/touchmark/SKILL.md`
 2. `${CLAUDE_PLUGIN_ROOT}/skills/touchmark/references/openings.jpg`, the level to reach
 3. `${CLAUDE_PLUGIN_ROOT}/skills/touchmark/library/objects.jpg`, what you have to reach it with
-4. `${CLAUDE_PLUGIN_ROOT}/skills/touchmark/references/styles.md` and `styles.jpg` beside it
+4. `${CLAUDE_PLUGIN_ROOT}/skills/touchmark/references/styles.md` and `styles.jpg` beside it, then `styles/<name>.jpg` for the one you take
 
-If the request names a style from `styles.md`, that is the style. If it names none, choose one, and tell the user which other would suit.
+The styles are minimalist, editorial, swiss, luxury, soft, playful, brutalist, retro, technical, atmospheric, bold and sporty. When the request starts with one of these words, that word is the style and nothing else: "swiss bike rental" is a bike rental in the Swiss style, not a rental in Switzerland, and "bold bakery" is not a bakery called Bold. The same when it says "in the retro style". If it names none, choose one, and tell the user which other would suit.
 
 Then follow the skill's Build flow from start to finish.
 

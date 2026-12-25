@@ -5,8 +5,9 @@ import '../look/parts.dart';
 
 /// Bands: a short list in which every row is a poster in its own color.
 ///
-/// Good for two to six things people know by sight. Each one leans over the
-/// top of its band, so the rows hold together.
+/// Good for two to six things people know by sight. Where the bands differ in
+/// color, each thing leans over the top of its own, so the rows hold together.
+/// On one plain ground that would be a pile, so there each keeps to its row.
 class Bands extends StatelessWidget {
   const Bands({required this.onOpen, super.key});
 
@@ -25,28 +26,30 @@ class Bands extends StatelessWidget {
     final look = Look.of(context);
     final size = MediaQuery.sizeOf(context);
     final top = MediaQuery.paddingOf(context).top;
+    Widget band(int index) => _Band(
+      _rows[index],
+      pair: look.pairAt(index),
+      height: (size.height - top - _heading) / _rows.length,
+      onTap: () => onOpen(_rows[index].name),
+    );
+    final heading = look.fillOn(look.pairAt(0));
     return Field(
-      top: look.fill,
+      top: heading.field,
       color: look.pairAt(_rows.length - 1).field,
+      rest: band(_rows.length - 1),
       children: [
         ColoredBox(
-          color: look.fill,
+          color: heading.field,
           child: Padding(
             padding: EdgeInsets.fromLTRB(look.margin, 14, look.margin, 72),
             child: Text(
               '16 birds before breakfast',
               textScaler: headlineScaler(context),
-              style: look.headline.copyWith(color: look.onFill),
+              style: look.headline.copyWith(color: heading.ink),
             ),
           ),
         ),
-        for (final (index, bird) in _rows.indexed)
-          _Band(
-            bird,
-            pair: look.pairAt(index),
-            height: (size.height - top - _heading) / _rows.length,
-            onTap: () => onOpen(bird.name),
-          ),
+        for (var index = 0; index < _rows.length - 1; index++) band(index),
       ],
     );
   }
@@ -77,14 +80,18 @@ class _Band extends StatelessWidget {
   final VoidCallback onTap;
 
   static const _lean = 46.0;
+  static const _air = 12.0;
+  static const _nameSize = .73; // Of a headline: a name has half the width.
 
   @override
   Widget build(BuildContext context) {
     final look = Look.of(context);
     final width = MediaQuery.sizeOf(context).width;
+    final isPlain = look.pairs.isEmpty;
+    final isWhole = isPlain || isTextLarge(context);
     return Material(
       color: pair.field,
-      shape: look.pairs.isEmpty ? Border(top: look.rule) : null,
+      shape: isPlain ? Border(top: look.rule) : null,
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(
@@ -93,13 +100,13 @@ class _Band extends StatelessWidget {
             clipBehavior: Clip.none,
             children: [
               Positioned(
-                right: 0,
-                top: -_lean,
+                right: isPlain ? look.margin : 0,
+                top: isPlain ? _air : -_lean,
                 bottom: 0,
                 width: width * (isTextLarge(context) ? .36 : bird.width),
                 child: FittedBox(
                   alignment: Alignment.bottomRight,
-                  fit: isTextLarge(context) ? BoxFit.contain : BoxFit.cover,
+                  fit: isWhole ? BoxFit.contain : BoxFit.fitWidth,
                   clipBehavior: Clip.none,
                   child: Image.asset(
                     'assets/objects/${bird.file}.webp',
@@ -111,7 +118,7 @@ class _Band extends StatelessWidget {
                 padding: EdgeInsets.fromLTRB(
                   look.margin,
                   24,
-                  width * (isTextLarge(context) ? .3 : .46),
+                  width * (isTextLarge(context) ? .3 : bird.width),
                   24,
                 ),
                 child: Column(
@@ -120,10 +127,9 @@ class _Band extends StatelessWidget {
                     Text(
                       bird.name,
                       textScaler: headlineScaler(context),
-                      style: look.headline.copyWith(
-                        fontSize: 32,
-                        color: pair.ink,
-                      ),
+                      style: look.headline
+                          .sized(look.headline.fontSize! * _nameSize)
+                          .copyWith(color: pair.ink),
                     ),
                     const SizedBox(height: 6),
                     Text(bird.seen, style: look.body.copyWith(color: pair.ink)),
