@@ -14,6 +14,7 @@ const _failed = 1;
 /// What every project gets, from the skill's folder to the project's.
 const _tools = {
   'scripts/flutter/lib/preview.dart': 'test/touchmark/preview.dart',
+  'scripts/flutter/lib/preview_craft.dart': 'test/touchmark/preview_craft.dart',
   'references/review.md': 'build/touchmark/review.md',
   'references/openings.jpg': 'build/touchmark/openings.jpg',
 };
