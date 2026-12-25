@@ -62,7 +62,13 @@ class StyleTile extends StatelessWidget {
         ),
       ),
     ],
-    'editorial' => [_photo('assets/places/frozen_lake.jpg', height: 190)],
+    'editorial' => [
+      _photo(
+        'assets/places/frozen_lake.jpg',
+        height: 200,
+        at: const Alignment(0, .36),
+      ),
+    ],
     'swiss' => [
       Positioned.fill(
         child: Duotone(
@@ -111,14 +117,20 @@ class StyleTile extends StatelessWidget {
       Positioned(
         left: 26,
         right: 26,
-        top: 58,
-        child: PriceChart(
-          tariff: Tariff.sample,
-          now: 19,
-          read: 19,
-          cheap: 25,
-          cheapLength: 4,
-          onRead: (_) {},
+        top: 86,
+        height: 204,
+        child: FittedBox(
+          child: SizedBox(
+            width: 430, // As wide for its height as the space it gets.
+            child: PriceChart(
+              tariff: Tariff.sample,
+              now: 19,
+              read: 19,
+              cheap: 25,
+              cheapLength: 4,
+              onRead: (_) {},
+            ),
+          ),
         ),
       ),
     ],
@@ -136,13 +148,17 @@ class StyleTile extends StatelessWidget {
     _ => throw ArgumentError.value(style, 'style', 'has no tile'),
   };
 
-  Widget _photo(String file, {double? height}) => Positioned(
+  Widget _photo(
+    String file, {
+    double? height,
+    Alignment at = Alignment.center,
+  }) => Positioned(
     left: 0,
     right: 0,
     top: height == null ? 0 : null,
     bottom: 0,
     height: height,
-    child: Image.asset(file, fit: BoxFit.cover),
+    child: Image.asset(file, fit: BoxFit.cover, alignment: at),
   );
 
   List<Widget> _cell(Look look) => [

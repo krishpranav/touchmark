@@ -122,6 +122,7 @@ Fix these. When one is meant, say why, and the reason is kept in the report: `al
 
 - [ ] `flutter analyze` finds nothing, and all tests pass
 - [ ] every sheet was opened after the last change
+- [ ] every word on the last picture was read again: when a name changed on the way, the button, the picture and the numbers changed with it
 - [ ] someone who saw only the pictures has judged them, and the faults are fixed
 - [ ] every control does something, with a finger and with a screen reader
 - [ ] sample data is marked as sample, pictures are credited, and what isn't connected is said out loud

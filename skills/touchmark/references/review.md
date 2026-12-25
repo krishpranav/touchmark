@@ -30,7 +30,7 @@ You have never seen this app. Open `openings.jpg` next to this file first: it is
 4. **No courage.** Everything middle-sized, pale or grey. The big thing could be twice as big. White is not a fault in a minimalist screen, nor paper in an editorial one: judge the style by how well it is done, and don't ask for another.
 5. **Not crisp.** Edges that nearly line up, text touching a shape, words broken or alone on a line, half-cut rows, uneven gaps, a clock you can't read, a stretched or soft picture.
 6. **Breaks elsewhere.** The small phone, Android, large text, loading, empty and failed pictures on the sheet.
-7. **Doesn't add up.** Totals, times or names that disagree with each other or with the picture.
+7. **Doesn't add up.** Totals, times or names that disagree with each other or with the picture. A button that names something else than the screen shows.
 
 **Answer in this form, at most seven faults, worst first:**
 
