@@ -18,6 +18,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 part 'preview_craft.dart';
+part 'preview_sheet.dart';
 
 enum PreviewState { full, loading, empty, error }
 
@@ -90,6 +91,7 @@ void previewTest(
       outDir: outDir,
     );
     expect(report.findings, isEmpty, reason: report.findings.join('\n'));
+    debugPrint(nextStep(report));
   });
 }
 
@@ -481,7 +483,7 @@ Future<List<PreviewFinding>> _measure(
         ? iOSTapTargetGuideline
         : androidTapTargetGuideline,
     'control-name': labeledTapTargetGuideline,
-    'contrast': textContrastGuideline,
+    'contrast': _RestingContrast(_leaving(tester)),
   };
   final findings = <PreviewFinding>[];
   for (final MapEntry(key: rule, value: guideline) in rules.entries) {
@@ -500,6 +502,39 @@ Future<List<PreviewFinding>> _measure(
     ..._cutText(tester, condition),
     ..._brokenWords(tester, condition),
   ];
+}
+
+/// Flutter's own check, without the words that are on their way out of sight.
+// ignore: invalid_use_of_visible_for_testing_member, this file is for tests.
+class _RestingContrast extends MinimumTextContrastGuideline {
+  _RestingContrast(Iterable<RenderParagraph> leaving)
+      : _words = {for (final text in leaving) text.text.toPlainText()};
+
+  final Set<String> _words;
+
+  @override
+  bool shouldSkipNode(SemanticsData data) =>
+      _words.contains(data.label) || super.shouldSkipNode(data);
+}
+
+/// Words at the lower end of a list that goes on. They may fade there: a
+/// finger brings them up, and the picture of the end shows them clear.
+Set<RenderParagraph> _leaving(WidgetTester tester) {
+  const fade = 44.0;
+  final leaving = <RenderParagraph>{};
+  for (final element in find.byType(RichText).evaluate()) {
+    final list = Scrollable.maybeOf(element, axis: Axis.vertical);
+    final window = list?.context.findRenderObject();
+    final text = element.renderObject;
+    if (list == null || window is! RenderBox || text is! RenderParagraph) {
+      continue;
+    }
+    if (!text.hasSize || list.position.extentAfter <= 1) continue;
+    final end = window.localToGlobal(Offset(0, window.size.height)).dy;
+    final bottom = text.localToGlobal(Offset(0, text.size.height)).dy;
+    if (bottom > end - fade) leaving.add(text);
+  }
+  return leaving;
 }
 
 Iterable<RenderParagraph> _paragraphs(WidgetTester tester) => find
@@ -556,7 +591,9 @@ Iterable<PreviewFinding> _sunkenText(
   _Condition condition,
   _Pixels pixels,
 ) sync* {
+  final leaving = _leaving(tester);
   for (final paragraph in _paragraphs(tester)) {
+    if (leaving.contains(paragraph)) continue;
     final style = paragraph.text.style;
     final ink = style?.color;
     final text = paragraph.text.toPlainText();
@@ -650,6 +687,7 @@ Future<void> _loadFonts() async {
   if (_areFontsLoaded) return;
   _areFontsLoaded = true;
   await _loadProjectFonts();
+  await _loadTrialFonts();
   await _loadSystemFonts();
 }
 
@@ -730,69 +768,4 @@ InlineSpan _named(InlineSpan span, String family) {
     locale: span.locale,
     spellOut: span.spellOut,
   );
-}
-
-// Contact sheet --------------------------------------------------------------
-
-TextPainter _label(String text, double size, Color color, FontWeight weight) =>
-    TextPainter(
-      textDirection: TextDirection.ltr,
-      text: TextSpan(
-        text: text,
-        style: TextStyle(
-          fontFamily: 'Roboto',
-          fontSize: size,
-          color: color,
-          fontWeight: weight,
-        ),
-      ),
-    )..layout();
-
-Future<ui.Image> _sheet(List<_Shot> shots) async {
-  const columns = 5;
-  const gap = 36.0;
-  const caption = 44.0;
-  const cell = Size(412, 915);
-  final rows = (shots.length / columns).ceil();
-  final across = shots.length < columns ? shots.length : columns;
-  final size = Size(
-    gap + across * (cell.width + gap),
-    gap + rows * (cell.height + caption + gap),
-  );
-  final recorder = ui.PictureRecorder();
-  final canvas = Canvas(recorder)
-    ..drawRect(Offset.zero & size, Paint()..color = const Color(0xFF8A9094));
-  for (final (index, shot) in shots.indexed) {
-    final origin = Offset(
-      gap + index % columns * (cell.width + gap),
-      gap + index ~/ columns * (cell.height + caption + gap),
-    );
-    _label(
-      shot.condition.label,
-      22,
-      const Color(0xFF101416),
-      FontWeight.w500,
-    ).paint(canvas, origin);
-    final frame = (origin + const Offset(0, caption)) & shot.condition.size;
-    canvas
-      ..save()
-      ..clipRRect(RRect.fromRectAndRadius(frame, const Radius.circular(28)))
-      ..drawImageRect(
-        shot.image,
-        Offset.zero & (shot.condition.size * _pixelRatio),
-        frame,
-        Paint()..filterQuality = FilterQuality.medium,
-      )
-      ..restore();
-  }
-  final picture = recorder.endRecording();
-  final image = await picture.toImage(size.width.ceil(), size.height.ceil());
-  picture.dispose();
-  return image;
-}
-
-Future<void> _writePng(ui.Image image, String path) async {
-  final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-  if (bytes == null) throw StateError('Could not encode $path');
-  await File(path).writeAsBytes(bytes.buffer.asUint8List());
 }

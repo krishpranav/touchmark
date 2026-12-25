@@ -16,7 +16,7 @@ class Bands extends StatelessWidget {
   static const _rows = [
     _Bird('House sparrow', '3 seen, 08:10', 'sparrow', .50),
     _Bird('Rainbow lorikeet', '12 seen, 08:42', 'lorikeet', .56),
-    _Bird('Blue macaw', '1 seen, 09:15', 'macaw', .48),
+    _Bird('Blue macaw', '1 seen, 09:15', 'macaw', .48, isCut: true),
   ];
 
   static const _heading = 176.0;
@@ -56,7 +56,13 @@ class Bands extends StatelessWidget {
 }
 
 class _Bird {
-  const _Bird(this.name, this.seen, this.file, this.width);
+  const _Bird(
+    this.name,
+    this.seen,
+    this.file,
+    this.width, {
+    this.isCut = false,
+  });
 
   final String name;
   final String seen;
@@ -64,6 +70,10 @@ class _Bird {
 
   /// How much of the screen's width the picture takes.
   final double width;
+
+  /// Whether the photo ended before the bird did. That side has to stand
+  /// against the edge of the screen.
+  final bool isCut;
 }
 
 class _Band extends StatelessWidget {
@@ -100,7 +110,7 @@ class _Band extends StatelessWidget {
             clipBehavior: Clip.none,
             children: [
               Positioned(
-                right: isPlain ? look.margin : 0,
+                right: isPlain && !bird.isCut ? look.margin : 0,
                 top: isPlain ? _air : -_lean,
                 bottom: 0,
                 width: width * (isTextLarge(context) ? .36 : bird.width),

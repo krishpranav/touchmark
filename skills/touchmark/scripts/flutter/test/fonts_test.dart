@@ -60,7 +60,11 @@ void main() {
   });
 
   test('prints the pubspec entry', () {
-    expect(pubspecEntry('Zen Maru Gothic', [400, 700], 'fonts'), '''
+    expect(
+        pubspecEntry({
+          'Zen Maru Gothic': [400, 700]
+        }, 'fonts'),
+        '''
   fonts:
     - family: ZenMaruGothic
       fonts:
@@ -69,5 +73,16 @@ void main() {
         - asset: fonts/ZenMaruGothic-700.ttf
           weight: 700
 ''');
+  });
+
+  test('lists two families under one heading', () {
+    final entry = pubspecEntry({
+      'Bellefair': [400],
+      'Hanken Grotesk': [400],
+    }, 'fonts');
+
+    expect(
+        RegExp(r'^  fonts:$', multiLine: true).allMatches(entry), hasLength(1));
+    expect(entry, contains('fonts/HankenGrotesk-400.ttf'));
   });
 }

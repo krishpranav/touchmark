@@ -4,13 +4,13 @@ Read this after [`design.md`](../design.md). Checked with Flutter 3.50 and Dart 
 
 ## Before you write
 
-- Once you know which pictures the screen will show, run this **in the project's folder**, as one command, with their names from the library:
+- Once you know the style and the pictures, run this **in the project's folder**, as one command, with the pictures' names from the library:
 
   ```sh
-  dart <skill folder>/scripts/flutter/bin/start.dart floor_lamp loaves
+  dart <skill folder>/scripts/flutter/bin/start.dart --style technical floor_lamp loaves
   ```
 
-  It copies the pictures, the preview tool and what the judge needs, and prints what to add to `pubspec.yaml`. It also names the pictures that have a straight cut side, and which: heed that before you plan the layout around one. Without names it copies the tools only.
+  It copies the style with its fonts, the pictures, the preview tool and what the judge needs, and prints what to add to `pubspec.yaml` and to `MaterialApp`. Don't copy these files by hand. Files that are there already stay as they are. Leave out `--style` when the project has a design system of its own. It also names the pictures that have a straight cut side, and which: heed that before you plan the layout around one. Without names it copies no pictures.
 - Read `pubspec.yaml`, the theme, one existing screen and its test. Follow the project's state management, routing and folders. Add no package that one screen could do without.
 - Import what the project imports. New projects use `package:material_ui/material_ui.dart`; older ones use `package:flutter/material.dart`. Never mix the two.
 
@@ -35,7 +35,7 @@ lib/
 - **State** that loads is a sealed class: loading, ready, empty, failed. The `switch` in the screen then can't forget one.
 - **Wording** lives in functions, not inside `build`. Lengths, times and plurals are where screens go wrong.
 - **Geometry** of anything painted is a pure function from data and size to shapes. The painter only draws them.
-- **The style** is one file. No hex value and no `TextStyle` with a font size outside it. Copy it from [`styles/`](styles/) with the folder [`look/`](look/), as [`styles.md`](../styles.md) shows. `Look.of(context)` gives a screen its colors and type, and its `theme` dresses Flutter's own controls.
+- **The style** is one file. No hex value and no `TextStyle` with a font size outside it. It comes from [`styles/`](styles/), with the folder [`look/`](look/) it rests on. `Look.of(context)` gives a screen its colors and type, and its `theme` dresses Flutter's own controls.
 - **Another size of a type** is `look.headline.sized(60)`, not `copyWith(fontSize: 60)`: the letters move with it, or small text runs together.
 - **The signal color as type** is `look.accent`. It turns into the ink where the signal would be too faint to read. On a field that isn't the look's own, `look.fillOn(pair)` gives a button that can be seen.
 - Spacing, radii and durations are named constants. A number that appears once and explains itself can stay.
@@ -45,7 +45,7 @@ lib/
 ## Showing the big thing
 
 - **A photo** goes in an `Image` widget, not a `DecorationImage`, so it can be waited for. Give it `semanticLabel`, or `excludeFromSemantics` when it only sets the mood. `precacheImage` the next ones in `didChangeDependencies`, with the same size settings the widget uses.
-- **The openings** are ready to adapt in [`openings/`](openings/): read [`look/parts.dart`](look/parts.dart) and the one you take. `Field` there is the whole page: one color, a pinned button, and nothing that scrolls under the clock. They take every color and size from the look, so they need no change to fit a style. What you pass as `rest` fills the page down to the button and lies on top of what is above it.
+- **The openings** are ready to adapt in [`openings/`](openings/): read [`look/parts.dart`](look/parts.dart) and the one you take. `Field` there is the whole page: one color, a pinned button, and nothing that scrolls under the clock. Rows fade above the button by themselves. **It gives no margin at the sides,** because pictures run to the edge: wrap words in a `Padding` of `look.margin`. They take every color and size from the look, so they need no change to fit a style. What you pass as `rest` fills the page down to the button and lies on top of what is above it.
 - **A cut-out** is a WebP with a transparent background, drawn by `Cutout` from `parts.dart`: its shadow has its own shape and a darker shade of the field. By night it is lit from behind instead. If it stands on a button or an edge, pass `isStanding: true`, or its shadow is cut off there in a straight line.
 - **A round thing** in an ordinary photo is a `ClipOval` inside a `DecoratedBox` that carries the shadows and the color of the empty shape.
 - **Off the edge:** a `Stack` with `clipBehavior: Clip.none` and a `Positioned` with a negative side. Sizes are shares of the width from a `LayoutBuilder`.
@@ -96,10 +96,13 @@ It also measures what a designer would find with a ruler:
 
 | Rule | It found |
 | --- | --- |
+| `margin` | words that touch the side of the screen |
 | `edge`, `baseline` | text a few points off the margin, or off the baseline of its neighbor |
 | `type-sizes`, `type-weights` | more than five sizes below 40 pt, or more than three weights |
 | `lonely-word` | one word alone on the last row: use `Balanced` |
+| `capitals` | a small label in capitals: use sentence case |
 | `hole` | more than a quarter of the screen with nothing on it, between two things |
+| `poster` | three or more giant lines across the screen: keep one, set the others in ordinary type |
 | `covered-text` | text that lies under a button |
 | `crowded` | two cut-outs that nearly touch, or small text against the outline of one: give them 8 pt, or let them overlap clearly on fields of their own |
 | `cut-side`, `soft-picture`, `sunken-picture` | a thing whose straight cut side shows, a picture too small for its place, a dark thing lost on a dark field |
@@ -116,12 +119,13 @@ Fix these. When one is meant, say why, and the reason is kept in the report: `al
 
 **Widget tests need the real fonts.** Without them every letter is a wide square, and taps land beside their targets. Load the families from `FontManifest.json` with `FontLoader` before the first pump.
 
-**Passing is not the finish line.** Look at the sheet as a designer would, then have it judged: [`review.md`](../review.md).
+**Passing is not the finish line.** Look at the sheet as a designer would, find the answer to each of your questions on it, then have it judged: [`review.md`](../review.md).
 
 ## Done
 
 - [ ] `flutter analyze` finds nothing, and all tests pass
 - [ ] every sheet was opened after the last change
+- [ ] every question from the plan is answered on the first screen, in words
 - [ ] every word on the last picture was read again: when a name changed on the way, the button, the picture and the numbers changed with it
 - [ ] someone who saw only the pictures has judged them, and the faults are fixed
 - [ ] every control does something, with a finger and with a screen reader

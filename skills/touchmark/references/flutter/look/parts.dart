@@ -56,18 +56,85 @@ class Field extends StatelessWidget {
             ),
             ?bar,
             Expanded(
-              child: CustomScrollView(
-                // A picture in the rest may rise over what is above it.
-                paintOrder: SliverPaintOrder.lastIsTop,
-                slivers: [
-                  SliverList.list(children: children),
-                  if (rest != null)
-                    SliverFillRemaining(hasScrollBody: false, child: rest),
-                ],
+              child: _SoftEnd(
+                color: action == null ? null : field,
+                child: CustomScrollView(
+                  // A picture in the rest may rise over what is above it.
+                  paintOrder: SliverPaintOrder.lastIsTop,
+                  slivers: [
+                    SliverList.list(children: children),
+                    if (rest != null)
+                      SliverFillRemaining(hasScrollBody: false, child: rest),
+                  ],
+                ),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Lets a list run out into [color] above a pinned button instead of cutting a
+/// row in two, as long as there is more to scroll to.
+class _SoftEnd extends StatefulWidget {
+  const _SoftEnd({required this.child, this.color});
+
+  final Widget child;
+
+  /// Null when nothing is pinned below.
+  final Color? color;
+
+  @override
+  State<_SoftEnd> createState() => _SoftEndState();
+}
+
+class _SoftEndState extends State<_SoftEnd> {
+  static const _height = 24.0; // Higher, and a row looks switched off.
+  bool _hasMore = false;
+
+  bool _onMove(Notification notification) {
+    final metrics = switch (notification) {
+      ScrollMetricsNotification(depth: 0, :final metrics) => metrics,
+      ScrollUpdateNotification(depth: 0, :final metrics) => metrics,
+      _ => null,
+    };
+    if (metrics == null || metrics.axis != Axis.vertical) return false;
+    final hasMore = metrics.extentAfter > 1;
+    if (hasMore != _hasMore) setState(() => _hasMore = hasMore);
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final color = widget.color;
+    return NotificationListener<Notification>(
+      onNotification: _onMove,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          widget.child,
+          if (color != null && _hasMore)
+            Positioned(
+              key: const ValueKey('more below'),
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: _height,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [color.withValues(alpha: 0), color],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -256,6 +323,10 @@ class PinnedAction extends StatelessWidget {
                 backgroundColor: fill,
                 foregroundColor: ink,
                 minimumSize: Size.fromHeight(look.controlHeight),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
               ),
               onPressed: onPressed,
               child: Text(label, textAlign: TextAlign.center),

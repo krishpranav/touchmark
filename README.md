@@ -65,7 +65,7 @@ Each one is a complete style, with its own type, colors and manners. Click any o
   <a href="skills/touchmark/references/styles/brutalist.jpg"><img src="docs/images/styles/brutalist.webp" width="32.5%" title="Second-hand, music, zines" alt="Brutalist: a motorcycle in a cell with a thick black rule"></a>
   <a href="skills/touchmark/references/styles/luxury.jpg"><img src="docs/images/styles/luxury.webp" width="32.5%" title="Jewelry, art, hotels" alt="Luxury: a gold watch with pearls on pale pink stone"></a>
   <a href="skills/touchmark/references/styles/playful.jpg"><img src="docs/images/styles/playful.webp" width="32.5%" title="Children, learning, games" alt="Playful: a birthday cake cut out like a sticker, on green"></a>
-  <a href="skills/touchmark/references/styles/swiss.jpg"><img src="docs/images/styles/swiss.webp" width="32.5%" title="Timetables, museums, architecture" alt="Swiss: a mountain printed in red and black"></a>
+  <a href="skills/touchmark/references/styles/swiss.jpg"><img src="docs/images/styles/swiss.webp" width="32.5%" title="Stations, museums, architecture" alt="Swiss: a mountain printed in red and black"></a>
   <a href="skills/touchmark/references/styles/soft.jpg"><img src="docs/images/styles/soft.webp" width="32.5%" title="Pets, care, family" alt="Soft: a grey and white cat lying on apricot"></a>
   <a href="skills/touchmark/references/styles/bold.jpg"><img src="docs/images/styles/bold.webp" width="32.5%" title="Food, shops, markets" alt="Bold: a bowl of bibimbap running off a bright yellow field"></a>
   <a href="skills/touchmark/references/styles/technical.jpg"><img src="docs/images/styles/technical.webp" width="32.5%" title="Energy, money, sensors" alt="Technical: a bar chart of prices on display green"></a>
@@ -129,6 +129,15 @@ Then say what you want:
 /touchmark:flutter retro burger menu
 ```
 
+That's the one you'll use most. Four more, for other moments:
+
+| Type this | When |
+| --- | --- |
+| `/touchmark:flutter-design watch repair` | You don't know yet how it should feel. See your app in three looks, then pick one. |
+| `/touchmark:flutter-redesign lib/cart` | You're tired of a screen. It gets a new look, and every button, field and route stays. |
+| `/touchmark:flutter-audit lib/cart` | You want to know what's wrong with it, worst first. Nothing gets changed. |
+| `/touchmark:flutter-preview lib/cart` | You want to see it everywhere at once: light, dark, small phone, huge text. |
+
 <details>
 <summary><b>I use another agent</b></summary>
 
@@ -138,7 +147,7 @@ Then say what you want:
 npx skills add krishpranav/touchmark
 ```
 
-There's no slash command then, so ask in a sentence: "Use touchmark to build a retro burger menu in Flutter."
+There are no slash commands then, so ask in a sentence: "Use touchmark to build a retro burger menu in Flutter", or "Use touchmark to redesign lib/cart."
 
 </details>
 

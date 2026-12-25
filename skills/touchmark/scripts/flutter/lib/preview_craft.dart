@@ -17,9 +17,12 @@ Future<List<PreviewFinding>> _craft(
   final lines = _lines(tester).where((line) => line.box.overlaps(screen));
   final pictures = await _pictures(tester, screen);
   final problems = [
+    ..._margins(lines, screen),
     ..._edges(lines.toList(), pixels),
     ..._baselines(lines.toList()),
     ..._typeRange(lines),
+    ..._posters(lines, screen),
+    ..._capitals(lines),
     ..._lonelyWords(lines),
     if (!condition.isAtEnd) ...[
       ..._holes(condition, pixels),
@@ -77,6 +80,15 @@ class _Line {
   Iterable<Rect> rows(int from, int to) => paragraph
       .getBoxesForSelection(TextSelection(baseOffset: from, extentOffset: to))
       .map((box) => box.toRect());
+
+  /// The part of [box] that holds words, on the screen.
+  Rect get extent {
+    final own = Offset.zero & paragraph.size;
+    final words = rows(0, text.trimRight().length)
+        .map(own.intersect)
+        .reduce((all, row) => all.expandToInclude(row));
+    return MatrixUtils.transformRect(paragraph.getTransformTo(null), words);
+  }
 
   int get rowCount =>
       {for (final row in rows(0, text.length)) row.bottom.round()}.length;
@@ -229,6 +241,60 @@ Iterable<_Problem> _typeRange(Iterable<_Line> lines) sync* {
   }
 }
 
+/// Line upon line as wide as the screen. One of them answers a question; three
+/// are a front page, and nobody can tell which one they came for.
+Iterable<_Problem> _posters(Iterable<_Line> lines, Rect screen) sync* {
+  const most = 2;
+  const share = .8; // Of the screen, so margins of up to 39 still count.
+  final wide = [
+    for (final line in lines)
+      if (line.size >= _display &&
+          line.control == null &&
+          line.rowCount == 1 &&
+          line.box.width >= screen.width * share)
+        line,
+  ];
+  if (wide.length <= most) return;
+  yield (
+    'poster',
+    '${wide.map((line) => line.name).join(', ')} are all as wide as the '
+        'screen; keep the one people came for and set the others in ordinary '
+        'type, with the details they need',
+  );
+}
+
+/// Labels in capitals: the first thing a generated screen puts over a heading.
+Iterable<_Problem> _capitals(Iterable<_Line> lines) sync* {
+  const least = 8; // Letters, so that REM and LHR pass.
+  for (final line in lines) {
+    final letters = line.text.replaceAll(RegExp(r'\P{L}', unicode: true), '');
+    if (line.size >= _display || letters.length < least) continue;
+    if (letters != letters.toUpperCase()) continue;
+    if (letters == letters.toLowerCase()) continue; // Has no capitals at all.
+    yield ('capitals', '${line.name} is all capitals; use sentence case');
+  }
+}
+
+/// Words that touch the side of the screen. What runs off it does so on purpose.
+Iterable<_Problem> _margins(Iterable<_Line> lines, Rect screen) sync* {
+  const least = 10.0; // The narrowest margin of a look is 16.
+  const whole = -1.0; // A hair over the side still counts as touching it.
+  final touching = [
+    for (final line in lines)
+      if (line.control == null && line.hasWords)
+        if (line.extent case final words)
+          if (words.left >= whole && words.right <= screen.right - whole)
+            if (words.left < least || words.right > screen.right - least) line,
+  ];
+  if (touching.isEmpty) return;
+  final more = touching.length > 1 ? ' and ${touching.length - 1} more' : '';
+  yield (
+    'margin',
+    '${touching.first.name}$more: words touch the side of the screen; give '
+        'them the margin the button has, 16 to 24',
+  );
+}
+
 /// A single word on the last row of something longer.
 Iterable<_Problem> _lonelyWords(Iterable<_Line> lines) sync* {
   const short = .4; // Of the box: a longer word fills its row well enough.
@@ -262,8 +328,11 @@ Iterable<_Problem> _coveredText(
     if (ModalRoute.of(line.element)?.isCurrent == false) continue;
     final toScreen = line.paragraph.getTransformTo(null);
     final window = _window(line.paragraph, screen);
+    // The space that ends a row may hang out of the text's own box.
+    final box = Offset.zero & line.paragraph.size;
     final isCovered = line
         .rows(0, line.text.length)
+        .map(box.intersect)
         .map((row) => MatrixUtils.transformRect(toScreen, row).deflate(1))
         .expand((row) => [row.centerLeft, row.center, row.centerRight])
         .where(window.contains)
