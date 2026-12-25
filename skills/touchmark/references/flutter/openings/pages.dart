@@ -1,7 +1,7 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'parts.dart';
+import '../look/look.dart';
+import '../look/parts.dart';
 
 /// Pages: one thing to a page, each on its own color, the next one in sight.
 ///
@@ -23,18 +23,12 @@ class _PagesState extends State<Pages> {
       'Six colors of sponge, serves 14',
       '£38',
       'party_cake',
-      Color(0xFF7FD6FF),
-      Color(0xFF05263B),
-      Color(0x99227AA8),
     ),
     _Cake(
       'Dark chocolate',
       'Three layers, no nuts, serves 10',
       '£32',
       'chocolate_cake',
-      Color(0xFFFFB3C9),
-      Color(0xFF3A0716),
-      Color(0x99B24A6B),
     ),
   ];
 
@@ -49,27 +43,28 @@ class _PagesState extends State<Pages> {
 
   @override
   Widget build(BuildContext context) {
-    final cake = _cakes[_index];
+    final field = Look.of(context).pairAt(_index).field;
     return AnnotatedRegion(
-      value: SystemUiOverlayStyle.dark,
+      value: clockOn(field),
       child: Scaffold(
         extendBody: true,
-        backgroundColor: cake.field,
+        backgroundColor: field,
         bottomNavigationBar: PinnedAction(
           'Order for Saturday',
-          field: isTextLarge(context) ? cake.field : Colors.transparent,
-          fill: cake.ink,
-          ink: Colors.white,
-          style: _words(16, FontWeight.w700, Colors.white),
-          onPressed: () => widget.onOrder(cake.name),
+          field: isTextLarge(context) ? field : Colors.transparent,
+          onPressed: () => widget.onOrder(_cakes[_index].name),
         ),
-        body: PageView.builder(
-          controller: _pages,
-          padEnds: false,
-          clipBehavior: Clip.none,
-          itemCount: _cakes.length,
-          onPageChanged: (index) => setState(() => _index = index),
-          itemBuilder: (context, index) => _Page(_cakes[index]),
+        // Pages start below the clock, so no edge runs behind the battery.
+        body: SafeArea(
+          bottom: false,
+          child: PageView.builder(
+            controller: _pages,
+            padEnds: false,
+            clipBehavior: Clip.none,
+            itemCount: _cakes.length,
+            onPageChanged: (index) => setState(() => _index = index),
+            itemBuilder: (context, index) => _Page(_cakes[index], index: index),
+          ),
         ),
       ),
     );
@@ -77,71 +72,73 @@ class _PagesState extends State<Pages> {
 }
 
 class _Cake {
-  const _Cake(
-    this.name,
-    this.line,
-    this.price,
-    this.file,
-    this.field,
-    this.ink,
-    this.shadow,
-  );
+  const _Cake(this.name, this.line, this.price, this.file);
 
   final String name;
   final String line;
   final String price;
   final String file;
-  final Color field;
-  final Color ink;
-  final Color shadow;
 }
 
 class _Page extends StatelessWidget {
-  const _Page(this.cake);
+  const _Page(this.cake, {required this.index});
 
   final _Cake cake;
+  final int index;
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
-    return ColoredBox(
-      color: cake.field,
-      child: ListView(
-        padding: EdgeInsets.fromLTRB(
-          20,
-          MediaQuery.paddingOf(context).top + 16,
-          20,
-          16,
-        ),
-        children: [
-          Text(
-            cake.name,
-            textScaler: headlineScaler(context, most: 1.1),
-            style: _words(40, FontWeight.w700, cake.ink),
-          ),
-          const SizedBox(height: 18),
-          SizedBox(
-            height: height * .42,
-            child: Cutout(
-              AssetImage('assets/objects/${cake.file}.webp'),
-              shadow: cake.shadow,
+    final look = Look.of(context);
+    final pair = look.pairAt(index);
+    final under = MediaQuery.paddingOf(context).bottom; // Where the button is.
+    final isParted = look.pairs.isEmpty && index > 0;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: pair.field,
+        border: isParted ? Border(left: look.rule) : null,
+      ),
+      child: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(look.margin, 12, look.margin, 0),
+            sliver: SliverFillRemaining(
+              hasScrollBody: false,
+              child: Padding(
+                padding: EdgeInsets.only(bottom: under + 20),
+                child: _content(context, look, pair),
+              ),
             ),
           ),
-          const SizedBox(height: 30),
-          Text(cake.price, style: _words(32, FontWeight.w700, cake.ink)),
-          const SizedBox(height: 4),
-          Text(cake.line, style: _words(15, FontWeight.w500, cake.ink)),
         ],
       ),
     );
   }
-}
 
-TextStyle _words(double size, FontWeight weight, Color ink) => TextStyle(
-  fontFamily: 'Unbounded',
-  fontSize: size,
-  fontWeight: weight,
-  height: size > 28 ? 1.08 : 1.45,
-  letterSpacing: size > 28 ? -2 : -.3,
-  color: ink,
-);
+  Widget _content(BuildContext context, Look look, Pair pair) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        cake.name,
+        textScaler: headlineScaler(context, most: 1.1),
+        style: look.headline.copyWith(color: pair.ink),
+      ),
+      Expanded(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          child: Center(
+            child: Cutout(
+              AssetImage('assets/objects/${cake.file}.webp'),
+              shadow: look.pairs.isEmpty ? null : shadeOf(pair.field),
+            ),
+          ),
+        ),
+      ),
+      Text(
+        cake.price,
+        style: look.headline.copyWith(fontSize: 32, color: pair.ink),
+      ),
+      const SizedBox(height: 4),
+      Text(cake.line, style: look.body.copyWith(color: pair.ink)),
+    ],
+  );
+}

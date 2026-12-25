@@ -17,6 +17,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+part 'preview_craft.dart';
+
 enum PreviewState { full, loading, empty, error }
 
 /// Builds the whole app, themes included, showing the screen in [state].
@@ -50,24 +52,32 @@ class PreviewReport {
     required this.screen,
     required this.conditions,
     required this.findings,
+    this.allowed = const {},
   });
 
   final String screen;
   final List<String> conditions;
   final List<PreviewFinding> findings;
 
+  /// The rules this screen breaks on purpose, each with its reason.
+  final Map<String, String> allowed;
+
   Map<String, Object> toJson() => {
         'screen': screen,
         'conditions': conditions,
         'findings': [for (final finding in findings) finding.toJson()],
+        'allowed': allowed,
       };
 }
 
 /// Registers a test that renders [app] and fails when a check does.
+///
+/// [allow] lets a screen break a rule on purpose: the rule, and the reason.
 void previewTest(
   String name, {
   required PreviewBuilder app,
   Set<PreviewState> states = const {...PreviewState.values},
+  Map<String, String> allow = const {},
   String outDir = 'build/touchmark',
 }) {
   testWidgets('preview of $name', (tester) async {
@@ -76,6 +86,7 @@ void previewTest(
       name: name,
       app: app,
       states: states,
+      allow: allow,
       outDir: outDir,
     );
     expect(report.findings, isEmpty, reason: report.findings.join('\n'));
@@ -87,6 +98,7 @@ Future<PreviewReport> renderPreview(
   required String name,
   required PreviewBuilder app,
   Set<PreviewState> states = const {...PreviewState.values},
+  Map<String, String> allow = const {},
   String outDir = 'build/touchmark',
 }) async {
   await tester.runAsync(_loadFonts);
@@ -100,7 +112,9 @@ Future<PreviewReport> renderPreview(
       final result = await _renderOne(tester, condition, app);
       if (result == null) continue;
       shots.add(result.$1);
-      findings.addAll(result.$2);
+      findings.addAll(
+        result.$2.where((finding) => !allow.containsKey(finding.rule)),
+      );
     }
   } finally {
     semantics.dispose();
@@ -109,6 +123,7 @@ Future<PreviewReport> renderPreview(
     screen: name,
     conditions: [for (final shot in shots) shot.condition.name],
     findings: List.unmodifiable(findings),
+    allowed: allow,
   );
   await tester.runAsync(() async {
     for (final shot in shots) {
@@ -238,7 +253,8 @@ Future<(_Shot, List<PreviewFinding>)?> _renderOne(
     final clockInk = _clockInk(tester, condition);
     findings
       ..addAll(_sunkenText(tester, condition, pixels))
-      ..addAll(_hiddenClock(condition, pixels, clockInk));
+      ..addAll(_hiddenClock(condition, pixels, clockInk))
+      ..addAll(await _craft(tester, condition, pixels));
     final image = await tester.runAsync(
       () => _withSystemBars(condition, pixels, clockInk),
     );

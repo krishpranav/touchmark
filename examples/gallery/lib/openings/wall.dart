@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'parts.dart';
+import '../look/look.dart';
+import '../look/parts.dart';
 
 /// Wall: three or four facts, each set as wide as the screen.
 ///
@@ -11,59 +12,39 @@ class Wall extends StatelessWidget {
 
   final VoidCallback onShow;
 
-  static const _field = Color(0xFF1C2BD9);
-  static const _loud = Color(0xFFFFE3D6);
-  static const _warm = Color(0xFFFF8A5C);
+  static const _facts = ['The Third Man', '20:45', 'Screen 3', 'Row F, 12'];
+  static const _now = 1; // The fact that matters first.
 
   @override
-  Widget build(BuildContext context) => Field(
-    color: _field,
-    action: PinnedAction(
-      'Show the code at the door',
-      field: _field,
-      fill: _loud,
-      ink: _field,
-      style: _words(18, FontWeight.w700, _field),
-      onPressed: onShow,
-    ),
-    children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
+  Widget build(BuildContext context) {
+    final look = Look.of(context);
+    return Field(
+      action: PinnedAction('Show the code at the door', onPressed: onShow),
+      // The facts share what height there is, whatever the typeface leaves.
+      rest: Padding(
+        padding: EdgeInsets.fromLTRB(look.margin, 10, look.margin, 12),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Poster('The Third Man', style: _wide),
-            const SizedBox(height: 12),
-            Poster('20:45', style: _wide.copyWith(color: _warm)),
-            const SizedBox(height: 12),
-            const Poster('Screen 3', style: _wide),
-            const SizedBox(height: 12),
-            const Poster('Row F, 12', style: _wide),
-            const SizedBox(height: 20),
-            Text(
+            for (final (index, fact) in _facts.indexed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Poster(
+                  fact,
+                  style: look.figure.copyWith(
+                    color: index == _now ? look.signal : look.ink,
+                  ),
+                ),
+              ),
+            Balanced(
               'Doors open at 20:30. You are 11 minutes away on foot.',
-              style: _words(17, FontWeight.w500, _loud),
+              style: look.body.copyWith(color: look.ink),
             ),
           ],
         ),
       ),
-    ],
-  );
-
-  static const _wide = TextStyle(
-    fontFamily: 'LeagueGothic',
-    fontSize: 200,
-    height: .78,
-    letterSpacing: -2,
-    color: _loud,
-  );
-
-  static TextStyle _words(double size, FontWeight weight, Color ink) =>
-      TextStyle(
-        fontFamily: 'SofiaSans',
-        fontSize: size,
-        fontWeight: weight,
-        height: 1.35,
-        color: ink,
-      );
+      children: const [],
+    );
+  }
 }

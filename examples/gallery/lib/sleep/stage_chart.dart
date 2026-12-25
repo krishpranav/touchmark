@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../text_size.dart';
+import '../look/parts.dart' show isTextLarge;
 import 'daybreak.dart';
 import 'night.dart';
 import 'words.dart';
@@ -85,7 +85,6 @@ class _StageLabel extends StatelessWidget {
               stage.label,
               style: Daybreak.small.copyWith(
                 color: Daybreak.ink,
-                fontSize: 15,
                 fontWeight: FontWeight.w600,
               ),
             ),

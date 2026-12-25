@@ -96,3 +96,31 @@ flutter:
           weight: 500
         - asset: fonts/rethink_sans/RethinkSans-800.ttf
           weight: 800
+    - family: HostGrotesk
+      fonts:
+        - asset: fonts/host_grotesk/HostGrotesk-400.ttf
+          weight: 400
+        - asset: fonts/host_grotesk/HostGrotesk-500.ttf
+          weight: 500
+    - family: LibreCaslonCondensed
+      fonts:
+        - asset: fonts/libre_caslon_condensed/LibreCaslonCondensed-500.ttf
+          weight: 500
+    - family: Newsreader
+      fonts:
+        - asset: fonts/newsreader/Newsreader-400.ttf
+          weight: 400
+        - asset: fonts/newsreader/Newsreader-600.ttf
+          weight: 600
+    - family: B612
+      fonts:
+        - asset: fonts/b612/B612-400.ttf
+          weight: 400
+        - asset: fonts/b612/B612-700.ttf
+          weight: 700
+    - family: SourGummy
+      fonts:
+        - asset: fonts/sour_gummy/SourGummy-600.ttf
+          weight: 600
+        - asset: fonts/sour_gummy/SourGummy-800.ttf
+          weight: 800

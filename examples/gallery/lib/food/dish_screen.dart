@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../text_size.dart';
+import '../look/parts.dart' show headlineScaler, isTextLarge;
 import 'bowl.dart';
 import 'larder.dart';
 import 'menu.dart';

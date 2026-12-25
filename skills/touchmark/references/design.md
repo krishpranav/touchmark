@@ -41,11 +41,11 @@ Take the layout for this kind of screen from [`screens.md`](screens.md). People 
 
 Charts are the ones people know: bars, a line, rows of blocks over time. Name each row or line where it stands, with its value, so no legend is needed. One series carries the strong color. Ticks land on round values.
 
-## 4. Choose the opening and the look
+## 4. Choose the opening and the style
 
 **The opening** is how the big thing sits on the first screen. Look at [`openings.jpg`](openings.jpg) and take one from [`openings.md`](openings.md). A flat color with a large number, thin lines and a wide button is the plainest answer, not a design: it needs a reason.
 
-**The look** is color, type, corners and voice. The project has a design system: use that. Otherwise take the field, ink and typeface from [`openings.md`](openings.md) or one of the three worked-out looks:
+**The style** is color, type, corners and voice. The project has a design system: use that. The person named a style: use that. Otherwise choose one from [`styles.md`](styles.md), minimalist, editorial, technical or playful, or one of the three older looks:
 
 | Look | Feels like | Takes well to |
 | --- | --- | --- |

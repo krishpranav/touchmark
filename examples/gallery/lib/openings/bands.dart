@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'parts.dart';
+import '../look/look.dart';
+import '../look/parts.dart';
 
 /// Bands: a short list in which every row is a poster in its own color.
 ///
@@ -12,57 +13,37 @@ class Bands extends StatelessWidget {
   final ValueChanged<String> onOpen;
 
   static const _rows = [
-    _Bird(
-      'House sparrow',
-      '3 seen, 08:10',
-      'sparrow',
-      Color(0xFFFFC629),
-      Color(0xFF2B1600),
-      .50,
-    ),
-    _Bird(
-      'Rainbow lorikeet',
-      '12 seen, 08:42',
-      'lorikeet',
-      Color(0xFFFF8FB8),
-      Color(0xFF3D0620),
-      .56,
-    ),
-    _Bird(
-      'Blue macaw',
-      '1 seen, 09:15',
-      'macaw',
-      Color(0xFFB9E26B),
-      Color(0xFF13260A),
-      .48,
-    ),
+    _Bird('House sparrow', '3 seen, 08:10', 'sparrow', .50),
+    _Bird('Rainbow lorikeet', '12 seen, 08:42', 'lorikeet', .56),
+    _Bird('Blue macaw', '1 seen, 09:15', 'macaw', .48),
   ];
 
-  static const _sky = Color(0xFF14305E);
   static const _heading = 176.0;
 
   @override
   Widget build(BuildContext context) {
+    final look = Look.of(context);
     final size = MediaQuery.sizeOf(context);
     final top = MediaQuery.paddingOf(context).top;
     return Field(
-      top: _sky,
-      color: _rows.last.field,
+      top: look.fill,
+      color: look.pairAt(_rows.length - 1).field,
       children: [
         ColoredBox(
-          color: _sky,
+          color: look.fill,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 72),
+            padding: EdgeInsets.fromLTRB(look.margin, 14, look.margin, 72),
             child: Text(
               '16 birds before breakfast',
               textScaler: headlineScaler(context),
-              style: _words(44, FontWeight.w800, Colors.white),
+              style: look.headline.copyWith(color: look.onFill),
             ),
           ),
         ),
-        for (final bird in _rows)
+        for (final (index, bird) in _rows.indexed)
           _Band(
             bird,
+            pair: look.pairAt(index),
             height: (size.height - top - _heading) / _rows.length,
             onTap: () => onOpen(bird.name),
           ),
@@ -72,29 +53,26 @@ class Bands extends StatelessWidget {
 }
 
 class _Bird {
-  const _Bird(
-    this.name,
-    this.seen,
-    this.file,
-    this.field,
-    this.ink,
-    this.width,
-  );
+  const _Bird(this.name, this.seen, this.file, this.width);
 
   final String name;
   final String seen;
   final String file;
-  final Color field;
-  final Color ink;
 
   /// How much of the screen's width the picture takes.
   final double width;
 }
 
 class _Band extends StatelessWidget {
-  const _Band(this.bird, {required this.height, required this.onTap});
+  const _Band(
+    this.bird, {
+    required this.pair,
+    required this.height,
+    required this.onTap,
+  });
 
   final _Bird bird;
+  final Pair pair;
   final double height;
   final VoidCallback onTap;
 
@@ -102,9 +80,11 @@ class _Band extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final look = Look.of(context);
     final width = MediaQuery.sizeOf(context).width;
     return Material(
-      color: bird.field,
+      color: pair.field,
+      shape: look.pairs.isEmpty ? Border(top: look.rule) : null,
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(
@@ -129,7 +109,7 @@ class _Band extends StatelessWidget {
               ),
               Padding(
                 padding: EdgeInsets.fromLTRB(
-                  20,
+                  look.margin,
                   24,
                   width * (isTextLarge(context) ? .3 : .46),
                   24,
@@ -140,13 +120,13 @@ class _Band extends StatelessWidget {
                     Text(
                       bird.name,
                       textScaler: headlineScaler(context),
-                      style: _words(32, FontWeight.w800, bird.ink),
+                      style: look.headline.copyWith(
+                        fontSize: 32,
+                        color: pair.ink,
+                      ),
                     ),
                     const SizedBox(height: 6),
-                    Text(
-                      bird.seen,
-                      style: _words(16, FontWeight.w500, bird.ink),
-                    ),
+                    Text(bird.seen, style: look.body.copyWith(color: pair.ink)),
                   ],
                 ),
               ),
@@ -157,12 +137,3 @@ class _Band extends StatelessWidget {
     );
   }
 }
-
-TextStyle _words(double size, FontWeight weight, Color ink) => TextStyle(
-  fontFamily: 'Gabarito',
-  fontSize: size,
-  fontWeight: weight,
-  height: size > 28 ? 1 : 1.35,
-  letterSpacing: size > 28 ? -.8 : 0,
-  color: ink,
-);

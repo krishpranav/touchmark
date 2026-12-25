@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../text_size.dart';
+import '../look/parts.dart' show Balanced, headlineScaler, isTextLarge;
 import 'bowl.dart';
 import 'dish_screen.dart';
 import 'larder.dart';
@@ -104,18 +104,24 @@ class _Address extends StatelessWidget {
   const _Address();
 
   @override
-  Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.fromLTRB(Larder.margin, 6, Larder.margin, 0),
-    child: Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: 12,
-      children: [
-        Text('14 Mill Lane', style: Larder.title),
-        Text('25 to 35 min', style: Larder.body),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    const place = Text('14 Mill Lane', style: Larder.title);
+    const wait = Text('25 to 35 min', style: Larder.body);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Larder.margin, 6, Larder.margin, 0),
+      child: isTextLarge(context)
+          ? const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [place, wait],
+            )
+          : const Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [place, wait],
+            ),
+    );
+  }
 }
 
 class _Kinds extends StatelessWidget {
@@ -249,7 +255,7 @@ class _FirstDish extends StatelessWidget {
               children: [
                 Flexible(
                   fit: isTextLarge(context) ? FlexFit.loose : FlexFit.tight,
-                  child: Text(dish.inside, style: Larder.body),
+                  child: Balanced(dish.inside, style: Larder.body),
                 ),
                 _AddButton(dish: dish, onAdd: onAdd),
               ],
@@ -310,7 +316,7 @@ class _DishBand extends StatelessWidget {
                         textScaler: headlineScaler(context),
                       ),
                       const SizedBox(height: 8),
-                      Text(dish.inside, style: Larder.body),
+                      Balanced(dish.inside, style: Larder.body),
                       const SizedBox(height: 14),
                       Text(pounds(dish.pence), style: Larder.title),
                       const SizedBox(height: 12),

@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../text_size.dart';
+import '../look/parts.dart' show headlineScaler;
 import 'alarm.dart';
 import 'daybreak.dart';
 import 'fill_or_scroll.dart';
@@ -265,7 +265,7 @@ class _Day extends StatelessWidget {
               textScaler: MediaQuery.textScalerOf(context)
                   .clamp(maxScaleFactor: 1.5),
               style: Daybreak.action.copyWith(
-                fontSize: 16,
+                fontSize: 17,
                 color: isSelected ? Daybreak.lamp : Daybreak.nightSoft,
               ),
             ),

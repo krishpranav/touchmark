@@ -20,6 +20,7 @@ void main() {
     prepare(skill: skill, project: project, pictures: []);
 
     expect(has('test/touchmark/preview.dart'), isTrue);
+    expect(has('test/touchmark/preview_craft.dart'), isTrue);
     expect(has('build/touchmark/review.md'), isTrue);
     expect(has('build/touchmark/openings.jpg'), isTrue);
   });
