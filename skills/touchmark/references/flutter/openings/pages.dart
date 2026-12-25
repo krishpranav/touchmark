@@ -43,7 +43,10 @@ class _PagesState extends State<Pages> {
 
   @override
   Widget build(BuildContext context) {
-    final field = Look.of(context).pairAt(_index).field;
+    final look = Look.of(context);
+    final page = look.pairAt(_index);
+    final field = page.field;
+    final button = look.fillOn(page);
     return AnnotatedRegion(
       value: clockOn(field),
       child: Scaffold(
@@ -52,6 +55,8 @@ class _PagesState extends State<Pages> {
         bottomNavigationBar: PinnedAction(
           'Order for Saturday',
           field: isTextLarge(context) ? field : Colors.transparent,
+          fill: button.field,
+          ink: button.ink,
           onPressed: () => widget.onOrder(_cakes[_index].name),
         ),
         // Pages start below the clock, so no edge runs behind the battery.

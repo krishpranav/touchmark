@@ -7,6 +7,7 @@ import 'package:touchmark_gallery/styles/editorial/editorial.dart';
 import 'package:touchmark_gallery/styles/luxury/luxury.dart';
 import 'package:touchmark_gallery/styles/minimalist/minimalist.dart';
 import 'package:touchmark_gallery/styles/playful/playful.dart';
+import 'package:touchmark_gallery/styles/retro/retro.dart';
 import 'package:touchmark_gallery/styles/soft/soft.dart';
 import 'package:touchmark_gallery/styles/sporty/sporty.dart';
 import 'package:touchmark_gallery/styles/swiss/swiss.dart';
@@ -106,6 +107,13 @@ void main() {
         );
       }
     }
+  });
+
+  test('turns a button over where it would melt into the page', () {
+    final look = Retro.dark();
+
+    expect(look.fillOn(look.pairAt(0)).field, Retro.brown);
+    expect(look.fillOn(Pair(look.field, look.ink)).field, Retro.mustard);
   });
 
   test('keeps the letters as close as they were at another size', () {

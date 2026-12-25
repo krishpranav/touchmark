@@ -32,19 +32,20 @@ class Bands extends StatelessWidget {
       height: (size.height - top - _heading) / _rows.length,
       onTap: () => onOpen(_rows[index].name),
     );
+    final heading = look.fillOn(look.pairAt(0));
     return Field(
-      top: look.fill,
+      top: heading.field,
       color: look.pairAt(_rows.length - 1).field,
       rest: band(_rows.length - 1),
       children: [
         ColoredBox(
-          color: look.fill,
+          color: heading.field,
           child: Padding(
             padding: EdgeInsets.fromLTRB(look.margin, 14, look.margin, 72),
             child: Text(
               '16 birds before breakfast',
               textScaler: headlineScaler(context),
-              style: look.headline.copyWith(color: look.onFill),
+              style: look.headline.copyWith(color: heading.ink),
             ),
           ),
         ),

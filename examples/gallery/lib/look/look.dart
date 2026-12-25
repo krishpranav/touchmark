@@ -112,6 +112,14 @@ class Look extends ThemeExtension<Look> {
   Pair pairAt(int index) =>
       pairs.isEmpty ? Pair(field, ink) : pairs[index % pairs.length];
 
+  static const _apart = 2.5; // Less, and two areas look like one.
+
+  /// The button's color on a [ground] that isn't the look's own. The two of
+  /// the ground, turned over, where the button would melt into it.
+  Pair fillOn(Pair ground) => contrast(fill, ground.field) < _apart
+      ? Pair(ground.ink, ground.field)
+      : Pair(fill, onFill);
+
   /// From 60 points up: a number, a name, a time.
   final TextStyle figure;
 
